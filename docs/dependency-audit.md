@@ -222,53 +222,77 @@ Sampling inside every scene: Flux2Scheduler 20 steps, euler, FluxGuidance 4, fix
 | Krea 2 Turbo fp8 (13.1 GB) + TE fp8 (5.2 GB) | Fits with large headroom (**estimate**, not measured) | file sizes |
 | Klein 9B fp8 + Qwen3 8B fp8 + 4 ref latents | BFL: 9B "fits in ~29GB VRAM… RTX 4090 and above" (bf16 pipeline). fp8 needs less | [S20] |
 | Wan 2.2 14B ×2 fp8 (14.3 GB each) | ComfyUI loads one expert at a time. Wan-AI's "80 GB" figure is for the bf16 reference code, not ComfyUI fp8 | [S23] |
-| Krea 2 Raw LoRA training | AI Toolkit defaults: quantize + quantize_te (qfloat8), low_vram on. 48 GB is comfortable (**estimate**). `low_vram` can probably be off. Peak to be measured | `ui.tsx` krea2 card |
+| Krea 2 Raw LoRA training | AI Toolkit defaults: quantize + quantize_te (qfloat8), low_vram on. The creator trained on a 96 GB RTX PRO 6000 with low_vram **off** in ≈ 80 min [S32]. On 48 GB, peak memory and time must be **measured**, not assumed (§7.5) | `ui.tsx` krea2 card, [S32] |
 | Wan 2.2 LoRA training | The example is built for 24 GB (uint4 + ARA). 48 GB allows qfloat8 (**estimate**) | [S14] |
 
 ---
 
-## 7. Mickmumpitz's LoRA training settings
+## 7. LoRA training settings: creator-verified vs official defaults
 
-**Result: exact settings could not be extracted. All are UNVERIFIED.**
+### 7.1 Source status
 
-- The CCC 4.0 tutorial video is linked from his X post ("I also show you how to train Loras for Krea2, Ideogram 4 and Wan 2.2 … AI Toolkit by @ostrisai") [S24]. YouTube refuses automated access from this sandbox, so the transcript couldn't be read.
-- The free post [S1] has no training settings ("captioning with the DATASET-TAGGER workflow, then training").
-- The Advanced post [S25] and the Krea 2 Identity-Edit beta post [S26] are Patreon-locked.
+- **Verified (owner-supplied transcript, CCC 4.0 tutorial 11:30–20:00, received 2026-12-18).** The owner obtained the transcript, and these facts come from it. The video itself still can't be reached from the build sandbox, so they are recorded as owner-verified [S32].
+- The free post [S1] has no training settings. The Advanced [S25] and Beta [S26] posts are Patreon-locked.
 
-What the workflow files do prove:
+### 7.2 Creator's verified settings (from transcript [S32])
 
-| Fact | Evidence | Meaning |
-|---|---|---|
-| Krea LoRA chosen at step **1400** | `Multiple_realistic_02_000001400.safetensors` | AI Toolkit names checkpoints `<name>_<9-digit step>`. He didn't use the final step |
-| Ideogram LoRA checkpoints **1250** and **2000** used together | `…Ideogram_copy_000001250` @ 0.2 (uncond), `…_000002000` @ 0.5 (cond) | Trained to at least 2000 steps |
-| Wan LoRA chosen at step **2500** | `Multiple_Characters_Wan_000002500` | Trained to at least 2500 steps |
-| Krea save interval divides 1400 | 1400 isn't a multiple of 250 | So for the Krea run, `save_every` was **not** the default 250. It was a divisor of 1400 (e.g. 50, 100, 200). Ideogram (1250, 2000) and Wan (2500) are consistent with 250. **Inference only.** |
-| Inference strengths | Krea 0.96. Ideogram 0.5 / 0.2. Wan 1.0 / 1.0 | From loaders |
-| Dataset | Multi-character (3 people) per LoRA | Filenames and tagger examples |
+| Item | Creator (verified) |
+|---|---|
+| Trainer | Ostris AI Toolkit |
+| Architecture / base | Krea 2 **Raw** (LoRA later used on Turbo) |
+| Training steps | **3000** |
+| Samples during training | every **250** steps |
+| Caption format | **TXT** |
+| Rank, single character | Kept the **default** after considering 16. **Exact value UNVERIFIED**. The current AI Toolkit default is 32 (§7.3) |
+| Rank, multiple characters | **64** |
+| GPU | **RTX PRO 6000** (Blackwell, 96 GB GDDR7 [S33]) |
+| Low VRAM mode | **Disabled** on his GPU |
+| Training time | ≈ **80 min** on RTX PRO 6000. **Don't assume the same on RTX 6000 Ada.** Measure in Phase 6 |
+| Checkpoint selection | Evaluate checkpoints **between 1250 and 2000**. Don't take the final one automatically |
+| Demonstrated result | Successful generations from the **1500-step** checkpoint |
+| Prompts | **Simple** prompts for training samples, **detailed** prompts in production |
+| Multi-character datasets | Include both **individual** and **interacting** photos of the characters |
 
-### Official AI Toolkit baseline for Krea 2 Raw (fallback), checked against source
+Consistency with the workflow files: the shipped Krea workflow loads `Multiple_realistic_02_000001400` (step 1400, inside his 1250–2000 window). That LoRA is multi-character, which implies rank 64 per the transcript. Ideogram uses 1250 + 2000 and Wan uses 2500, from separate trainings.
 
-| Parameter | Your brief | AI Toolkit source @ `012d09f` (2026-12-15) | Note |
+### 7.3 Official AI Toolkit defaults (source code @ `012d09f`, 2026-12-15 [S14])
+
+These fill every value the transcript doesn't cover. They are **official defaults, not the creator's settings**.
+
+| Parameter | Official default | Source in AI Toolkit | Creator? |
 |---|---|---|---|
-| Model | Krea 2 Raw | `krea/Krea-2-Raw`, arch `krea2` | ✓ |
-| Network | LoRA | `lora` | ✓ |
-| Rank / alpha | 32 / 32 | `linear: 32, linear_alpha: 32` | ✓ |
-| LR | 1e-4 | `0.0001` | ✓ |
-| **Steps** | **2000** | **3000** (UI default since commit `79c8770`, 2025-04-16). 2000 is the value in the Wan 2.2 example YAML | ⚠ differs |
-| Save every | 250 | `250` | ✓, but finer saves (e.g. 100) are recommended so you can pick a best checkpoint the way he did |
-| **Max saves kept** | — | **`max_step_saves_to_keep: 4`**: older checkpoints are **deleted** | ⚠ must be raised (e.g. 40) to keep intermediates as the brief requires |
-| Batch | 1 | `1` | ✓ |
-| Resolutions | 512/768/1024 | `[512, 768, 1024]` | ✓ |
-| Optimizer | AdamW8bit | `adamw8bit`, weight_decay 1e-4 | ✓ |
-| Grad checkpointing | on | `true` | ✓ |
-| Quantization | on | `quantize: true` (qfloat8), `quantize_te: true` (qfloat8) | ✓ |
-| Low VRAM | on | `low_vram: true` for krea2 | ✓ (optional on 48 GB) |
-| Caption dropout | 0.05 | `0.05` | ✓ |
-| Caption ext | — | `txt` | links to D10 |
-| Timestep type | — | `linear` for krea2 (generic default `sigmoid`) | added |
-| Noise scheduler / dtype | — | `flowmatch` / `bf16` | added |
+| Model / arch | `krea/Krea-2-Raw`, `krea2` | `ui.tsx` krea2 card | ✓ same |
+| Network | `lora` | `jobConfig.ts` | ✓ (LoRA) |
+| Rank / alpha | **32 / 32** | `jobConfig.ts` `linear`, `linear_alpha` | single: "default", value unverified. multi: 64 (alpha unverified) |
+| Learning rate | **1e-4** | `jobConfig.ts` `lr` | not stated |
+| Optimizer | **adamw8bit**, weight_decay 1e-4 | `jobConfig.ts` | not stated |
+| Batch size | **1** (grad. accumulation 1) | `jobConfig.ts` | not stated |
+| Resolutions | **[512, 768, 1024]** | `defaultDatasetConfig` | not stated |
+| Steps | **3000** | `jobConfig.ts` | ✓ 3000 |
+| Save every | **250** | `jobConfig.ts` `save.save_every` | not stated (see note) |
+| Checkpoints kept | **4** (`max_step_saves_to_keep`). Older ones are deleted | `jobConfig.ts` | must be raised to keep 1250–2000 |
+| Sample every | **250**, 1024², 30 steps, guidance 4 | `defaultSamples.ts` | ✓ 250 |
+| Caption ext / dropout | `txt` / 0.05 | `defaultDatasetConfig` | ✓ TXT |
+| Quantization | transformer + text encoder `qfloat8` | `jobConfig.ts` + krea2 card | not stated |
+| Low VRAM | **true** for krea2 | krea2 card | ✗ creator **disabled** it |
+| Timestep type | `linear` for krea2 | krea2 card | not stated |
+| Noise scheduler / dtype | `flowmatch` / bf16 | `jobConfig.ts` | not stated |
+| Gradient checkpointing | true | `jobConfig.ts` | not stated |
 
-The training config itself is a Phase 6 deliverable and will be presented for approval before any training.
+**Note on save frequency.** With the default `save_every: 250` there is no step-1400 checkpoint, yet the creator's workflow loads one. So his save interval was something other than 250, a divisor of 1400 (inference, unverified). The transcript also mentions a 1500-step checkpoint. That fits 250 but not every divisor of 1400 (e.g. 100 or 50 fit both). **Proposal for Phase 6 (needs approval):** `save_every: 100`, `max_step_saves_to_keep: 30`, so every checkpoint from 100 to 3000 is kept and 1250–2000 can be compared at 100-step resolution.
+
+### 7.4 Proposed Phase 6 baseline (for approval in Phase 6, not now)
+
+Creator-verified values wherever they exist, official defaults everywhere else: Krea 2 Raw, LoRA rank 32 / alpha 32 (official default, matches "kept default" but **unverified**), LR 1e-4, adamw8bit, batch 1, [512, 768, 1024], **3000 steps**, samples every 250 with simple prompts, `.txt` captions, dropout 0.05, qfloat8 quantization, `low_vram` decided by measured peak memory on 48 GB, checkpoints saved densely and all kept, and evaluation focused on 1250–2000.
+
+### 7.5 RTX PRO 6000 vs RTX 6000 Ada
+
+| | RTX PRO 6000 (creator) | RTX 6000 Ada (ours) |
+|---|---|---|
+| Architecture | Blackwell, 5th-gen Tensor Cores, FP4 [S33] | Ada Lovelace, 4th-gen Tensor Cores, FP8 [S15] |
+| Memory | 96 GB GDDR7, 1792 GB/s [S33] | 48 GB GDDR6 ECC [S15] |
+
+With identical settings (same model, data, steps, precision), training quality should be equivalent. Results are not bit-identical across GPUs, but should be statistically the same. The differences are **speed** (his ≈ 80 min is not a valid estimate for us) and **memory headroom** (his `low_vram: false` may not fit in 48 GB). `low_vram` changes speed, not results. Quality would change only if 48 GB forced different numerics, such as heavier quantization, lower resolution or a different batch. Not expected for Krea 2 Raw because qfloat8 is already the default. **To be confirmed by measured peak VRAM in Phase 6.**
 
 ---
 
@@ -291,6 +315,6 @@ The training dataset is generated with FLUX.2 klein 9B, which is non-commercial.
 
 1. **Repo visibility.** The repo is public. Under the storage rule, previews of the character, captions and Mickmumpitz's original workflows would be published. His workflows are free downloads, but I found no redistribution licence. Recommend private.
 2. **CCC pilot gaps (D19).** Approve adding or retargeting groups for a true **three-quarter** view and a true **low-angle** shot, and replacing the STYLE prompt (D16).
-3. **Steps baseline.** Use AI Toolkit's current 3000 or your 2000. Either way, keep all checkpoints.
+3. **Steps baseline:** resolved. The creator used 3000 (transcript), which matches the AI Toolkit default. Checkpoint saving and retention go to you in Phase 6 (§7.3).
 4. **Licences (§8).** Acknowledge the non-commercial terms for Klein 9B and Ideogram 4.
 5. **Phase 1 downloads.** Phase 1 itself downloads only code (ComfyUI, nodes). The first weights (18.64 GB for Phase 2) come after Phase 1 is validated.

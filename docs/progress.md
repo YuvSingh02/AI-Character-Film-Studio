@@ -19,9 +19,11 @@
 - Wan workflow silently needs RES4LYF (D27).
 
 **Problems encountered**
-- Mickmumpitz's tutorial video couldn't be read (YouTube blocks automated access), and the Advanced/Beta posts are Patreon-locked. His exact LoRA training settings are therefore **UNVERIFIED**. Checkpoint filenames prove he picked step 1400 (Krea), 1250 + 2000 (Ideogram) and 2500 (Wan).
+- Mickmumpitz's tutorial video couldn't be read (YouTube blocks automated access), and the Advanced/Beta posts are Patreon-locked. The owner later supplied the transcript (see update below). Rank for a single character, LR, optimizer, batch, resolution and save frequency are still not stated by the creator and use official defaults. Checkpoint filenames prove he picked step 1400 (Krea), 1250 + 2000 (Ideogram) and 2500 (Wan).
 - Could not clone ComfyUI-Flux2Klein-Enhancer anonymously. Commit `7b8176a` to be verified in Phase 1.
 - Repository creation from the agent was blocked. The owner created the repo. It is currently public.
+
+**Update 2026-12-18 (owner-supplied transcript, tutorial 11:30–20:00):** training section verified. AI Toolkit, Krea 2 Raw, 3000 steps, samples every 250, TXT captions, multi-character rank 64, single-character rank = default (value unverified), RTX PRO 6000 with low VRAM off, ≈ 80 min, evaluate checkpoints 1250–2000 (1500 demonstrated), simple sample prompts and detailed production prompts. Audit §7 was rewritten to separate creator-verified values from official AI Toolkit defaults.
 
 **Changes made:** none to any workflow.
 

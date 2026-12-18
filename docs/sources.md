@@ -9,7 +9,7 @@ Every important technical decision cites one of these. Hugging Face pages were r
 - **[S25]** Advanced post (Patreon-locked): https://mickmumpitz.ai/posts/advanced-example-164082665. Lists `260720_…CCC_4-01_ADV.json`, `260820_…CCC_4-1_ADV.json`
 - **[S26]** Krea 2 Identity-Edit beta (Patreon-locked): https://mickmumpitz.ai/posts/beta-workflow-4-165149497
 - Post index: https://mickmumpitz.ai/sitemap
-- **Tutorial video: NOT ACCESSED.** YouTube blocks automated access from the build sandbox. Needed to verify the training section.
+- **[S32]** CCC 4.0 tutorial video, training section 11:30–20:00. **Transcript supplied by the project owner on 2026-12-18.** The video itself couldn't be reached from the build sandbox (YouTube blocks automated access). Findings recorded in dependency-audit §7.2.
 
 ## Model cards and file trees (official)
 
@@ -39,6 +39,7 @@ Every important technical decision cites one of these. Hugging Face pages were r
 ## Papers and hardware
 
 - **[S17]** Qwen-Image Technical Report, arXiv 2508.02324: "we adopt the architecture of Wan-2.1-VAE, freeze its encoder, and exclusively fine-tune the image decoder". https://arxiv.org/abs/2508.02324
+- **[S33]** NVIDIA RTX PRO 6000 product page (Blackwell, 96 GB GDDR7 ECC, 1792 GB/s, 5th-gen Tensor Cores with FP4): https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/
 - **[S15]** NVIDIA RTX 6000 Ada Generation product page (48 GB GDDR6 ECC, Ada Lovelace, 4th-gen Tensor Cores with FP8, 300 W): https://www.nvidia.com/en-gb/products/workstations/rtx-6000/
 
 ## Code (cloned 2026-12-18 for static reading only, never executed)
