@@ -1,0 +1,26 @@
+# Cost Tracking
+
+## Spend to date
+
+| Phase | GPU type | GPU hours | GPU cost | Model downloads | Storage | Notes |
+|---|---|---|---|---|---|---|
+| 0 | none | 0 | $0 | 0 GB | 0 | CPU-only audit |
+
+## Projected downloads (from Phase 0 audit)
+
+| Phase | New download | Cumulative |
+|---|---|---|
+| 1 Environment | code only (ComfyUI, nodes, PyTorch ≈ several GB, **estimate**) | — |
+| 2 Krea candidates | 18.64 GB | 18.64 GB |
+| 3 CCC dataset | 18.77 GB | 37.41 GB |
+| 5 Tagger VLM | 8.89 GB | 46.30 GB |
+| 6 Krea training | 35.42 GB (26.54 GB if VLM copy shared) | 81.72 GB |
+| 8 Ideogram (optional) | 29.15 GB + training base (unverified) | — |
+| 9 Wan inference + training | 37.48 GB + ≈ 57.5 GB | ≈ 206 GB |
+
+Recommended instance disk: ≥ 150 GB for Phases 1–7, ≥ 300 GB if Wan training is added.
+
+## Per-image / per-video metrics (filled from Phase 2 onward)
+
+| Phase | Items generated | Accepted | Acceptance rate | GPU-seconds / item | Cost / accepted item |
+|---|---|---|---|---|---|

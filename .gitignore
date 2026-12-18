@@ -1,0 +1,45 @@
+# ---- Secrets: never commit ----
+.env
+.env.*
+*.pem
+*token*
+*secret*
+hf_token*
+.huggingface/
+.cache/huggingface/
+
+# ---- Weights / checkpoints: go to Hugging Face (GitHub blocks files > 100 MiB) ----
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.tar
+models/
+checkpoints/
+
+# ---- Full-resolution media: go to Hugging Face; only small previews stay in git ----
+**/fullres/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.png.full
+*.tif
+*.tiff
+*.exr
+
+# ---- Tool output / environments ----
+ComfyUI/
+ai-toolkit/
+output/
+temp/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log.tmp

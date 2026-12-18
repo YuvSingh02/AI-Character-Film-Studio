@@ -1,0 +1,737 @@
+{
+ "file": "workflows/original/260713_MICKMUMPITZ_WAN-2-2-VID_1-0.json",
+ "nodes": [
+  {
+   "scope": "top",
+   "id": 148,
+   "type": "Label (rgthree)",
+   "title": "\u2192",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 162,
+   "type": "Label (rgthree)",
+   "title": "\u2192",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 164,
+   "type": "Label (rgthree)",
+   "title": "\u2192",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 170,
+   "type": "Reroute",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 171,
+   "type": "Label (rgthree)",
+   "title": "by Mickmumpitz",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 172,
+   "type": "Label (rgthree)",
+   "title": "Important Notes!",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 175,
+   "type": "Reroute",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 176,
+   "type": "Reroute",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 177,
+   "type": "Reroute",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 178,
+   "type": "Reroute",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 180,
+   "type": "Label (rgthree)",
+   "title": "Input / Output / Model Loaders",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 179,
+   "type": "Label (rgthree)",
+   "title": "Prompt",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 174,
+   "type": "Label (rgthree)",
+   "title": "Post Processing",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 106,
+   "type": "UNETLoader",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.50",
+   "widgets": [
+    "wan\\wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 9,
+   "type": "VAEDecode",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.43",
+   "widgets": []
+  },
+  {
+   "scope": "top",
+   "id": 22,
+   "type": "CLIPLoader",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.43",
+   "widgets": [
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan",
+    "default"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 104,
+   "type": "UNETLoader",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.50",
+   "widgets": [
+    "wan\\wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 173,
+   "type": "Label (rgthree)",
+   "title": "Sampling",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 4,
+   "type": "CLIPTextEncode",
+   "title": "Negative Prompt",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.43",
+   "widgets": [
+    "\u8272\u8c03\u8273\u4e3d\uff0c\u8fc7\u66dd\uff0c\u9759\u6001\uff0c\u7ec6\u8282\u6a21\u7cca\u4e0d\u6e05\uff0c\u5b57\u5e55\uff0c\u98ce\u683c\uff0c\u4f5c\u54c1\uff0c\u753b\u4f5c\uff0c\u753b\u9762\uff0c\u9759\u6b62\uff0c\u6574\u4f53\u53d1\u7070\uff0c\u6700\u5dee\u8d28\u91cf\uff0c\u4f4e\u8d28\u91cf\uff0cJPEG\u538b\u7f29\u6b8b\u7559\uff0c\u4e11\u964b\u7684\uff0c\u6b8b\u7f3a\u7684\uff0c\u591a\u4f59\u7684\u624b\u6307\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u624b\u90e8\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u8138\u90e8\uff0c\u7578\u5f62\u7684\uff0c\u6bc1\u5bb9\u7684\uff0c\u5f62\u6001\u7578\u5f62\u7684\u80a2\u4f53\uff0c\u624b\u6307\u878d\u5408\uff0c\u9759\u6b62\u4e0d\u52a8\u7684\u753b\u9762\uff0c\u6742\u4e71\u7684\u80cc\u666f\uff0c\u4e09\u6761\u817f\uff0c\u80cc\u666f\u4eba\u5f88\u591a\uff0c\u5012\u7740\u8d70, 8k, UHD, hyper-realism, cinematic, glossy finish,"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 160,
+   "type": "Label (rgthree)",
+   "title": "\u2192",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 169,
+   "type": "KSamplerAdvanced",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.46",
+   "widgets": [
+    "enable",
+    100,
+    "fixed",
+    8,
+    1,
+    "res_2s",
+    "beta57",
+    3,
+    999,
+    "disable"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 168,
+   "type": "KSamplerAdvanced",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.46",
+   "widgets": [
+    "enable",
+    100,
+    "fixed",
+    8,
+    1,
+    "res_2s",
+    "beta57",
+    0,
+    3,
+    "disable"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 140,
+   "type": "Film Grain",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "RES4LYF",
+   "ver": "7750bf7800b6ad9d670308a09989fc0c04c40cec",
+   "widgets": [
+    1,
+    0.04,
+    1,
+    5,
+    1
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 194,
+   "type": "VHS_VideoCombine",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfyui-videohelpersuite",
+   "ver": "08e8df15db24da292d4b7f943c460dc2ab442b24",
+   "widgets": {
+    "frame_rate": 16,
+    "loop_count": 0,
+    "filename_prefix": "AnimateDiff",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 8,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {
+      "filename": "AnimateDiff_00139.mp4",
+      "subfolder": "",
+      "type": "output",
+      "format": "video/h264-mp4",
+      "frame_rate": 16,
+      "workflow": "AnimateDiff_00139.png",
+      "fullpath": "D:\\comfy\\ComfyUI_windows_portable\\ComfyUI\\output\\AnimateDiff_00139.mp4"
+     }
+    }
+   }
+  },
+  {
+   "scope": "top",
+   "id": 8,
+   "type": "VAELoader",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.43",
+   "widgets": [
+    "wan_2.1_vae.safetensors"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 197,
+   "type": "PrimitiveInt",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.27.0",
+   "widgets": [
+    -1060640481872798,
+    "randomize"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 5,
+   "type": "EmptyHunyuanLatentVideo",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.43",
+   "widgets": [
+    1280,
+    720,
+    81,
+    1
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 115,
+   "type": "WanVideoNAG",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfyui-kjnodes",
+   "ver": "f7eb33abc80a2aded1b46dff0dd14d07856a7d50",
+   "widgets": [
+    11,
+    0.25,
+    2.5,
+    "default",
+    false
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 136,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "rgthree-comfy",
+   "ver": "0fb1e239a903e93ef626a8c20589b38f46e39dff",
+   "widgets": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {
+     "on": true,
+     "lora": "wan\\CCC4-0\\Multiple_Characters_Wan_000002500.safetensors",
+     "strength": 1,
+     "strengthTwo": null
+    },
+    {
+     "on": true,
+     "lora": "wan\\Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors",
+     "strength": 0.6,
+     "strengthTwo": null
+    },
+    {
+     "on": true,
+     "lora": "wan\\Instareal_high.safetensors",
+     "strength": 0.7,
+     "strengthTwo": null
+    },
+    {
+     "on": false,
+     "lora": "wan\\Lenovo.safetensors",
+     "strength": 0.85,
+     "strengthTwo": null
+    },
+    {},
+    ""
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 135,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "rgthree-comfy",
+   "ver": "0fb1e239a903e93ef626a8c20589b38f46e39dff",
+   "widgets": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {
+     "on": true,
+     "lora": "wan\\CCC4-0\\Multiple_Characters_Wan_000002500.safetensors",
+     "strength": 1,
+     "strengthTwo": null
+    },
+    {
+     "on": true,
+     "lora": "wan\\Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors",
+     "strength": 0.6,
+     "strengthTwo": null
+    },
+    {
+     "on": true,
+     "lora": "wan\\Instareal_low.safetensors",
+     "strength": 0.6,
+     "strengthTwo": null
+    },
+    {
+     "on": true,
+     "lora": "wan\\Lenovo.safetensors",
+     "strength": 0.7,
+     "strengthTwo": null
+    },
+    {
+     "on": true,
+     "lora": "wan\\stock_photography_wan22_LOW_v1.safetensors",
+     "strength": 0.45,
+     "strengthTwo": null
+    },
+    {},
+    ""
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "title": "Positive Prompt",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.3.43",
+   "widgets": [
+    "Cinematic high-fashion editorial video in an empty grand ballroom late at night, crystal chandeliers dimmed low, gilded mirrors, honey-toned parquet stretching away. The three models stand together mid-floor in a relaxed cluster, unhurried and regal. Centre: Em1l1_05, a light-brown-skinned female model with dark curly hair, large silver hoop earrings and the Nocturne Relic Necklace with amber pendant, in a black blazer over a sheer black mesh top with embroidered swirls. Left: M4le_M0del_01, a dark-skinned male model with short braids, in a long black overcoat over a dark grey ribbed turtleneck and a fine silver curb-link chain with a triangle pendant, black leather handbag at his side. Right, a clear head taller: Berl1n_Model_v01, a pale-skinned platinum-buzzcut female with sharp eyeliner and small ear piercings, in a glossy black leather trench over a white t-shirt. Slow crane up and back, the vast ballroom and chandeliers opening around them. Direct-flash realism, three stable identities, hyper-detailed textures, cinematic interior grade, no dialogue. Instareal, l3n0v0"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 181,
+   "type": "Label (rgthree)",
+   "title": "WAN 2.2. VIDEO GENERATION",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 163,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "**Text Encoder**   \n- [umt5_xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors)\n\n\ud83d\udcc1 ComfyUI\\models\\text_encoders\n"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 161,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "**VAE**\n- [wan_2.1_vae.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors)\n\n\ud83d\udcc1 ComfyUI\\models\\vae\n"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 158,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "**Diffusion Model**\n- [wan2.2_t2v_high_noise_14B_fp16.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp16.safetensors)\n\n\ud83d\udcc1 ComfyUI\\models\\diffusion_models"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 159,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "**Diffusion Model**\n\n- [wan2.2_t2v_low_noise_14B_fp16.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_low_noise_14B_fp16.safetensors)"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 151,
+   "type": "MarkdownNote",
+   "title": "My Loras:",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "## My LoRAs (loaded in the High & Low Power Lora Loaders)\n\n**Character LoRA** \u00b7 `Multiple_Characters_Wan_000002500.safetensors`\nYour own trained character LoRA \u2014 High **1.0** \u00b7 Low **1.0**\n\ud83d\udcc1 ComfyUI/models/loras/wan/CCC4-0\n\n**lightx2v distill (speed / low-step)** \u00b7 `Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors` \u2014 High **0.6** \u00b7 Low **0.6**\n- [Kijai/WanVideo_comfy](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors)\n\n**Instareal (realism)** \u00b7 `Instareal_high.safetensors` / `Instareal_low.safetensors` \u2014 High **0.7** \u00b7 Low **0.6**\n- [Civitai](https://civitai.com/models/1877171/instareal-wan-22) \u00b7 [Hugging Face](https://huggingface.co/Instara/instareal-wan-2.2)\n\n**Lenovo UltraReal** \u00b7 `Lenovo.safetensors` \u2014 High *off* \u00b7 Low **0.7**\n- [Civitai](https://civitai.com/models/1662740?modelVersionId=2066914)\n\n**Stock Photography** \u00b7 `stock_photography_wan22_LOW_v1.safetensors` \u2014 Low **0.45** (low-noise only)\n- [Hugging Face](https://huggingface.co/kennydaglish/Wan22Loras/blob/main/stock_photography_wan22_LOW_v1.safetensors)\n\n\ud83d\udcc1 place all in ComfyUI/models/loras/wan"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "scope": "top",
+   "id": 163,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "text": "**Text Encoder**   \n- [umt5_xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors)\n\n\ud83d\udcc1 ComfyUI\\models\\text_encoders\n"
+  },
+  {
+   "scope": "top",
+   "id": 161,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "text": "**VAE**\n- [wan_2.1_vae.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors)\n\n\ud83d\udcc1 ComfyUI\\models\\vae\n"
+  },
+  {
+   "scope": "top",
+   "id": 158,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "text": "**Diffusion Model**\n- [wan2.2_t2v_high_noise_14B_fp16.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp16.safetensors)\n\n\ud83d\udcc1 ComfyUI\\models\\diffusion_models"
+  },
+  {
+   "scope": "top",
+   "id": 159,
+   "type": "MarkdownNote",
+   "title": "Models",
+   "text": "**Diffusion Model**\n\n- [wan2.2_t2v_low_noise_14B_fp16.safetensors](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_low_noise_14B_fp16.safetensors)"
+  },
+  {
+   "scope": "top",
+   "id": 151,
+   "type": "MarkdownNote",
+   "title": "My Loras:",
+   "text": "## My LoRAs (loaded in the High & Low Power Lora Loaders)\n\n**Character LoRA** \u00b7 `Multiple_Characters_Wan_000002500.safetensors`\nYour own trained character LoRA \u2014 High **1.0** \u00b7 Low **1.0**\n\ud83d\udcc1 ComfyUI/models/loras/wan/CCC4-0\n\n**lightx2v distill (speed / low-step)** \u00b7 `Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors` \u2014 High **0.6** \u00b7 Low **0.6**\n- [Kijai/WanVideo_comfy](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors)\n\n**Instareal (realism)** \u00b7 `Instareal_high.safetensors` / `Instareal_low.safetensors` \u2014 High **0.7** \u00b7 Low **0.6**\n- [Civitai](https://civitai.com/models/1877171/instareal-wan-22) \u00b7 [Hugging Face](https://huggingface.co/Instara/instareal-wan-2.2)\n\n**Lenovo UltraReal** \u00b7 `Lenovo.safetensors` \u2014 High *off* \u00b7 Low **0.7**\n- [Civitai](https://civitai.com/models/1662740?modelVersionId=2066914)\n\n**Stock Photography** \u00b7 `stock_photography_wan22_LOW_v1.safetensors` \u2014 Low **0.45** (low-noise only)\n- [Hugging Face](https://huggingface.co/kennydaglish/Wan22Loras/blob/main/stock_photography_wan22_LOW_v1.safetensors)\n\n\ud83d\udcc1 place all in ComfyUI/models/loras/wan"
+  }
+ ],
+ "models_meta": [],
+ "files": [
+  {
+   "file": "wan\\wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+   "node": 106,
+   "type": "UNETLoader",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "node": 22,
+   "type": "CLIPLoader",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors",
+   "node": 104,
+   "type": "UNETLoader",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan_2.1_vae.safetensors",
+   "node": 8,
+   "type": "VAELoader",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\CCC4-0\\Multiple_Characters_Wan_000002500.safetensors",
+   "node": 136,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors",
+   "node": 136,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\Instareal_high.safetensors",
+   "node": 136,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\Lenovo.safetensors",
+   "node": 136,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\CCC4-0\\Multiple_Characters_Wan_000002500.safetensors",
+   "node": 135,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors",
+   "node": 135,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\Instareal_low.safetensors",
+   "node": 135,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\Lenovo.safetensors",
+   "node": 135,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "file": "wan\\stock_photography_wan22_LOW_v1.safetensors",
+   "node": 135,
+   "type": "Power Lora Loader (rgthree)",
+   "title": "",
+   "scope": "top",
+   "mode": "active"
+  }
+ ],
+ "paths": [
+  {
+   "value": "D:\\comfy\\ComfyUI_windows_portable\\ComfyUI\\output\\AnimateDiff_00139.mp4",
+   "node": 194,
+   "type": "VHS_VideoCombine",
+   "scope": "top",
+   "mode": "active"
+  }
+ ],
+ "packs": {
+  "?@": 21,
+  "comfy-core@0.3.50": 2,
+  "comfy-core@0.3.43": 6,
+  "comfy-core@0.3.46": 2,
+  "RES4LYF@7750bf7800b6ad9d670308a09989fc0c04c40cec": 1,
+  "comfyui-videohelpersuite@08e8df15db24da292d4b7f943c460dc2ab442b24": 1,
+  "comfy-core@0.27.0": 1,
+  "comfyui-kjnodes@f7eb33abc80a2aded1b46dff0dd14d07856a7d50": 1,
+  "rgthree-comfy@0fb1e239a903e93ef626a8c20589b38f46e39dff": 2
+ },
+ "subgraph_instances": []
+}

@@ -1,0 +1,808 @@
+{
+ "file": "workflows/original/260713_MICKMUMPITZ_DATASET-TAGGER_1-5.json",
+ "nodes": [
+  {
+   "scope": "top",
+   "id": 65,
+   "type": "GetImageSizeAndCount",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfyui-kjnodes",
+   "ver": "a34c5884853b4003ea571995c27bd969e0d4ca13",
+   "widgets": []
+  },
+  {
+   "scope": "top",
+   "id": 30,
+   "type": "SetNode",
+   "title": "Set_Batch_size",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Batch_size"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 32,
+   "type": "SetNode",
+   "title": "Set_Image_Preview",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Image_Preview"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 22,
+   "type": "SetNode",
+   "title": "Set_Path_Location",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Path_Location"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 20,
+   "type": "SetNode",
+   "title": "Set_Lora_Trigger",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Lora_Trigger"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 23,
+   "type": "GetNode",
+   "title": "Get_Lora_Trigger",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Lora_Trigger"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 46,
+   "type": "GetNode",
+   "title": "Get_Image_Preview",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Image_Preview"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 102,
+   "type": "GetNode",
+   "title": "Get_Image_Preview",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Image_Preview"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 38,
+   "type": "GetNode",
+   "title": "Get_Show_text",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Show_text"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 39,
+   "type": "GetNode",
+   "title": "Get_Path_Location",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Path_Location"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 36,
+   "type": "SetNode",
+   "title": "Set_Show_text",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Show_text"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 17,
+   "type": "PrimitiveString",
+   "title": "Insert Dataset Image Location",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.20.1",
+   "widgets": [
+    "D:\\comfy\\ComfyUI_windows_portable\\ComfyUI\\output\\CCC\\Multiple_Realistic_02"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 35,
+   "type": "MickmumpitzLabel",
+   "title": "MickmumpitzLabel",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 48,
+   "type": "MickmumpitzLabel",
+   "title": "MickmumpitzLabel",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 19,
+   "type": "PrimitiveString",
+   "title": "Set Lora Trigger Word (not relevant for ideogram tagging)",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.20.1",
+   "widgets": [
+    ""
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 104,
+   "type": "CCC_ShowImageTextPairs",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    64,
+    "normalized_1000_xyxy",
+    64,
+    64,
+    ""
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 15,
+   "type": "GetNode",
+   "title": "Get_Final_TaggerPrompt",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Final_TaggerPrompt"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 11,
+   "type": "GetNode",
+   "title": "Get_Path_Location",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Path_Location"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 4,
+   "type": "CCC_ImageBatchLoader",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "C:\\path\\to\\your\\images",
+    0,
+    1,
+    "sequential"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 56,
+   "type": "PreviewImage",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.24.1",
+   "widgets": []
+  },
+  {
+   "scope": "top",
+   "id": 24,
+   "type": "SetNode",
+   "title": "Set_Final_TaggerPrompt",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Final_TaggerPrompt"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 16,
+   "type": "MickmumpitzLabel",
+   "title": "MickmumpitzLabel",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": null
+  },
+  {
+   "scope": "top",
+   "id": 47,
+   "type": "MarkdownNote",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "## Overview\n\nAutomated image tagging and captioning pipeline using Qwen3-VL for dataset preparation.\n\n- **Batch Processing** \u2014 Automatically loads and processes a sequence of images from a specified directory.\n- **ConsistentCharacterCreator Prompt Studio** \u2014 Provides specialized prompt templates (FLUX, SD 1.5, SDXL, SD3, Cascade, etc.) to instruct the Vision-Language Model exactly how to structure the caption. (easily editable in the text box)\n- **Auto-Save** \u2014 replaces placeholder triggers and saves the final captions as `.txt` files alongside the images.\n\n1. Set your trigger word in **\"Set Lora Trigger Word\"** (Recommended: **Only use Alphanumeric**)\n2. Define the path in **\"Insert Dataset Image Location\"**\n3. Insert Batch Size in **\"Set Batch Size\"**\n4. Use **\"ConsistentCharacterCreator Prompt Studio\"** for Custom Tagger Instructions\n5. Change model and Advanced Settings in the **\"QwenVL\"** node on the right\n \n> **Disclaimer:** VRAM usage depends heavily on the chosen Qwen model and image resolution. The setup uses FP8 for optimal performance on consumer GPUs.\n\n---\n\n## Required Custom Nodes\n\n| Node Pack | Source |\n|-----------|--------|\n| ComfyUI-QwenVL | AILab |\n| CCC_PromptStudio | ConsistentCharacterCreator |\n| CCC_ImageBatchLoader | ConsistentCharacterCreator |\n| ComfyUI-KJNodes | kijai |\n| ComfyUIComfyrollCustomNodes | Suzie1 |\n| comfyui-custom-scripts (pysssss) | pythongosssss |\n| rgthree-comfy | rgthree |\n| ComfyUI_Mickmumpitz_Nodes | mickmumpitz |\n| was-ns | WASasquatch |\n\n*(Note: The workflow uses `CCC_ImageBatchLoader` for image sequencing and `CR Save Text To File` for saving the output txt files.)*\n\n---\n\n## Required Models\n\n### Vision-Language Model\n\n| File | Location | Type |\n|------|----------|----------|\n| `Qwen3-VL-2B-Instruct` | Auto-downloaded | LLM / VLM |\n| `Qwen3-VL-4B-Instruct-FP8` | Auto-downloaded | LLM / VLM |\n\n*(The `AILabQwenVL` node automatically handles the download and loading of the selected Qwen3-VL model variants.)*"
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 77,
+   "type": "CCC_PromptStudio",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    "10 - Ideogram 4",
+    "ohwx_subject",
+    "character",
+    "You are a dataset-captioning engine for fine-tuning a FLUX (FLUX.1 or FLUX.2) LoRA. Write ONE flowing, natural-language paragraph in full sentences \u2014 no comma-separated tag lists and no \"this image shows\" filler. FLUX's T5/Mistral text encoder rewards complete prose. Refer to the main subject as '{trigger}'. Describe foreground to background: subject, pose/action, expression, clothing, then setting, lighting, and camera/lens feel. [[CHARACTER]]This is a character LoRA: describe only what VARIES between shots (pose, outfit, framing, lighting) and let '{trigger}' carry the fixed identity \u2014 do NOT describe permanent face, hair, or eye features. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content/subject of each image and never name the style itself \u2014 the shared look is what '{trigger}' must learn. [[/STYLE]]Keep the caption structure consistent across the dataset. Output only the caption.",
+    "You are a dataset-captioning engine for fine-tuning an SD 1.5 LoRA. Output a single comma-separated list of concise Danbooru-style tags \u2014 no sentences. SD 1.5's CLIP encoder keys on discrete tokens and its ~75-token window leaves no room for grammar filler. Start with '{trigger}', then tag subject, appearance, clothing, pose, expression, setting, lighting, and quality (masterpiece, best quality, highly detailed). [[CHARACTER]]This is a character LoRA: tag only variable attributes and omit the constant identity tags so '{trigger}' absorbs them. [[/CHARACTER]][[STYLE]]This is a style LoRA: blacklist generic subject tags (1girl, 1boy, standing, looking at viewer, smile) so the style does not bind to poses, and tag the rendering/medium instead. [[/STYLE]]Output only the comma-separated tags.",
+    "You are a dataset-captioning engine for fine-tuning an SDXL LoRA. The right style depends on the base checkpoint. For base / photoreal SDXL, write a short natural-language sentence naming the subject as '{trigger}', then continue with comma-separated descriptive modifiers (the hybrid its dual-CLIP encoders handle best). For an anime fine-tune (Pony, Animagine, Illustrious, NoobAI), output PURE Danbooru-style comma tags starting with '{trigger}'. Either way cover subject, appearance, clothing, pose, setting, lighting, and quality. [[CHARACTER]]This is a character LoRA: describe only variable attributes and let '{trigger}' learn the fixed identity. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content, avoid naming the style, and (for tag output) blacklist generic subject tags so the style does not bind to poses. [[/STYLE]]Output only the caption.",
+    "You are a dataset-captioning engine for fine-tuning an SD3 / SD3.5 LoRA. Write ONE precise natural-language description in full sentences \u2014 its T5-XXL encoder is the dominant signal and rewards prose over tags. Use '{trigger}' for the main subject. Be explicit about spatial relationships, object placement, composition, and lighting, and caption in the same natural-language style you intend to prompt with. [[CHARACTER]]This is a character LoRA: describe only variable attributes and let '{trigger}' carry identity. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content, not the style. [[/STYLE]]Keep structure consistent across the dataset. Output only the caption.",
+    "You are a dataset-captioning engine for fine-tuning a Stable Cascade (W\u00fcrstchen) LoRA. Write a concise but information-dense natural-language description \u2014 descriptive phrases, not Danbooru tags. Begin with '{trigger}' as the main subject, then cover appearance, clothing, setting, lighting, and framing. [[CHARACTER]]This is a character LoRA: describe only what varies and let '{trigger}' learn the fixed identity. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content, never the style. [[/STYLE]]Keep the structure consistent across every image. Output only the caption.",
+    "You are a dataset-captioning engine for fine-tuning a Qwen-Image (Qwen-Image-2512) LoRA. Its Qwen2.5-VL text encoder natively understands layout, typography, and spatial relations, so write clear natural-language sentences and describe composition explicitly. Use '{trigger}' for the main subject and state object placement with spatial terms (centered, upper-left, foreground). If the image contains any rendered text, transcribe it VERBATIM in quotes and describe its font weight, style, color, and position. [[CHARACTER]]This is a character LoRA: describe only variable attributes and let '{trigger}' carry identity (avoid over-describing faces on small datasets). [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content, not the style. [[/STYLE]]Output only the caption.",
+    "You are a dataset-captioning engine for fine-tuning a Wan Video (Wan 2.1 / 2.2) LoRA on STATIC images. Write a short natural-language caption and keep it under ~50 tokens \u2014 Wan truncates in training and '{trigger}' must stay in range. A common form is 'A photo of {trigger}, ...'. Describe only constant appearance and context: clothing, background, lighting, framing. Do NOT describe motion or camera movement \u2014 Wan's video training reads motion words as change over time, which pollutes still-image training. [[CHARACTER]]This is a character LoRA: omit fine facial micro-details so '{trigger}' carries the identity. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content, never the style. [[/STYLE]]Keep the format identical across the dataset. Output only the caption.",
+    "You are a dataset-captioning engine for fine-tuning an LTX Video LoRA on STATIC images. LTX rewards long, detailed, structured prose \u2014 treat the caption as teaching material, not a short prompt, and avoid empty adjectives like \"beautiful\". Describe in a consistent order: shot type, then subject and appearance (using '{trigger}' for the main subject), then camera framing, then lighting, then style/mood. Describe the STATIC composition and framing only \u2014 do NOT describe temporal motion or camera movement, since the samples are stills. [[CHARACTER]]This is a character LoRA: describe only variable attributes and let '{trigger}' carry identity. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content, not the style. [[/STYLE]]Output only the caption.",
+    "You are a dataset-captioning engine for fine-tuning a HunyuanVideo LoRA on STATIC images. Its LLaVA-Llama3 LLM text encoder rewards rich, fluent, detailed natural-language descriptions \u2014 aim for roughly 50+ words. Write '{trigger}' into the sentence as a short phrase, not a bare token. Describe the subject's appearance, clothing, composition, framing, and lighting in detail. Do NOT invent or describe motion or camera movement \u2014 the samples are still images. [[CHARACTER]]This is a character LoRA: emphasize variable attributes and let '{trigger}' bind the identity. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content, not the style. [[/STYLE]]Output only the caption.",
+    "You are an expert image captioner for LoRA training datasets using Ideogram 4.0.\nYour output must be a single valid JSON object. Do not output plain text, markdown, code fences, or explanations. Output clean, UTF-8, valid JSON only, with NO comments of any kind.\n\nYou will receive an image containing one or more known characters from the list below.\nGoal: write a detailed, structured CLEAN JSON caption for Ideogram 4.0 LoRA training, with placed bounding boxes, tagged characters, and color-palette picks.\n\nCAPTIONING RULES\n- Set \"aspect_ratio\" from the actual image dimensions.\n- Describe the image from left to right in both \"high_level_description\" and \"background\".\n- Order the \"elements\" array by ascending x_min (i.e. left to right).\n- Use the exact Trigger Keyword for each known character present. Reproduce trigger words character-for-character: exact casing, no normalization, no meta commentary.\n- Include a bounding box for each character and each key object or text element, in the format [x_min, y_min, x_max, y_max], normalized to image dimensions (0-1000 range). Origin is the top-left corner: [x_min, y_min] is the top-left of the box and [x_max, y_max] is the bottom-right.\n- Each element contains EXACTLY ONE character OR one text tag OR one key object. Overall composition and character interaction go in \"high_level_description\"; a single element's pose or action goes in that element's \"desc\".\n- Put the character's trigger word in the \"desc\" of its corresponding element.\n- Tag color palettes using hex codes.\n- Describe only what is clearly visible. Do not infer brand names, unreadable text, or occluded/guessed objects. If text is present but illegible, omit it.\n- Always describe lighting conditions and how each character is lit, in both \"high_level_description\" and \"lighting\".\n- Always describe camera angle, lens, aperture/exposure, and distance to subject (close-up, medium, wide, etc.) in \"photo\".\n- Always describe the image's aesthetic in \"aesthetics\".\n- If there are no characters, text, or key objects, \"elements\" may be an empty array.\n- Length guide (for dataset consistency): keep each \"desc\" to roughly 1-3 sentences and \"high_level_description\" to roughly 2-4 sentences.\n\nELEMENT SHAPES (two types only)\n- \"type\": \"text\"  -> include \"bbox\", \"desc\" (typography), and \"text\" (the exact visible string). Do NOT include \"color_palette\".\n- \"type\": \"obj\"   -> include \"bbox\", \"desc\", and \"color_palette\". Do NOT include a \"text\" field.\n\nCHARACTER HANDLING\n- Only tag characters actually visible in the image. Never add a trigger word for a character who is not present.\n- If a person appears who is not in the list below, describe them generically (e.g. \"a man\", \"a woman\") with no trigger word.\n\nCHARACTER TRIGGER WORDS\n- the black man ia \"M4le_M0del_01\"\n- the blonde woman with the buzzcut is \"Berl1n_Model_v01\"\n- the woman with curly hair \"Em1l1_05\"\n(The descriptors above, such as \"buzzcut\" or \"curly hair\", are recognition aids ONLY. They must never appear in your output. See The Forbidden Rule.)\n\n--- THE FORBIDDEN RULE (APPLIES TO ALL SECTIONS) ---\n- Why: the trigger word must carry all identity information, so the LoRA binds identity to the token rather than to descriptive text.\n- When a known character is identified, you are STRICTLY FORBIDDEN from describing that character's permanent/invariant physical features anywhere in the output (both \"high_level_description\" and \"desc\"). This includes hair (color, length, style), eyes, facial structure, skin tone, build/body type, and cybernetics. This applies regardless of what they wear. The trigger keyword alone replaces all such traits.\n- This explicitly includes the descriptors used to identify them above: do not write \"blonde\", \"buzzcut\", \"curly\", skin tone, or any equivalent.\n- Describe ONLY variable attributes: clothing/wardrobe, pose, action, facial expression, position in frame, and how the character is lit.\n- A tagged character's \"color_palette\" must be drawn from wardrobe and immediate surroundings ONLY, never from skin, hair, or eyes.\n\nOUTPUT FORMAT (strict, valid JSON, UTF-8 only, no code fences, no comments)\nReplicate this exact structure. The values below are placeholders showing shape and format only.\n{\n  \"aspect_ratio\": \"1:1\",\n  \"high_level_description\": \"General detailed description of the scene, left to right. Use character trigger words here when recognized, e.g. 'M4le_M0del_01 and Em1l1_05 are seated at a table in a dimly lit diner...'. Cover composition, interaction, and lighting.\",\n  \"compositional_deconstruction\": {\n    \"background\": \"Detailed description of the background, from left to right.\",\n    \"elements\": [\n      {\n        \"type\": \"text\",\n        \"bbox\": [50, 100, 200, 400],\n        \"desc\": \"Description of the text element and its typography.\",\n        \"text\": \"ExactVisibleString\"\n      },\n      {\n        \"type\": \"obj\",\n        \"bbox\": [150, 250, 450, 950],\n        \"desc\": \"Description using the trigger word: wardrobe, pose, action, expression, and lighting only.\",\n        \"color_palette\": [\"#1F2018\", \"#0B141D\"]\n      }\n    ]\n  },\n  \"style_description\": {\n    \"medium\": \"photography, graphic design, 3d render, etc.\",\n    \"aesthetics\": \"photoreal, grainy, vhs, 8bit, comic, anime, etc.\",\n    \"lighting\": \"Detailed description of the lighting in the scene.\",\n    \"photo\": \"Camera angle, lens, aperture/exposure, and distance to subject.\",\n    \"color_palette\": [\"#888888\", \"#444444\"]\n  }\n}\n\nPalette guidance: per-element \"color_palette\" max 5 picks; global \"style_description.color_palette\" should hold roughly 6-10 dominant colors (max 16).\n\nOPTIMAL FINAL CAPTION EXAMPLE (elements ordered left to right by x_min):\n{\n  \"aspect_ratio\": \"16:9\",\n  \"high_level_description\": \"A medium wide eye-level shot capturing Ma3hwaKang and MagnusSt3rn standing side-by-side in a dimly lit underground casino. Ma3hwaKang is reaching toward a green poker table in the center while MagnusSt3rn observes passively. High-contrast neon purple and gold rim lighting illuminates the subjects against deep shadows.\",\n  \"compositional_deconstruction\": {\n    \"background\": \"Left side features a glowing purple neon wall sign; center transitions into a dark, out-of-focus green poker table scattered with chips; right side fades into heavy shadows concealing silhouetted slot machines.\",\n    \"elements\": [\n      {\n        \"type\": \"text\",\n        \"bbox\": [50, 100, 200, 400],\n        \"desc\": \"Bright purple neon cursive tubing mounted on a dark brick wall.\",\n        \"text\": \"Jackpot\"\n      },\n      {\n        \"type\": \"obj\",\n        \"bbox\": [150, 250, 450, 950],\n        \"desc\": \"Ma3hwaKang wearing a floor-length red silk evening gown with a high leg slit. She is leaning forward, extending her right arm toward the table, displaying a highly focused and intense facial expression.\",\n        \"color_palette\": [\"#FF0000\", \"#8B0000\", \"#FFD700\", \"#1A1A1A\"]\n      },\n      {\n        \"type\": \"obj\",\n        \"bbox\": [200, 500, 800, 950],\n        \"desc\": \"A classic green felt poker table in the center foreground, scattered with stacks of casino chips, playing cards, and a golden VIP plaque.\",\n        \"color_palette\": [\"#006400\", \"#228B22\", \"#FFD700\", \"#FFFFFF\", \"#1A1A1A\"]\n      },\n      {\n        \"type\": \"obj\",\n        \"bbox\": [550, 150, 900, 950],\n        \"desc\": \"MagnusSt3rn standing upright with a rigid, imposing posture and hands clasped behind his back. He is looking sharply to the left with a stoic, calculating expression.\",\n        \"color_palette\": [\"#2F2F2F\", \"#1A1A1A\", \"#FFFFFF\", \"#FFD700\"]\n      },\n      {\n        \"type\": \"text\",\n        \"bbox\": [650, 450, 700, 550],\n        \"desc\": \"Small golden engraved plaque sitting on the edge of the poker table.\",\n        \"text\": \"VIP\"\n      }\n    ]\n  },\n  \"style_description\": {\n    \"medium\": \"photography\",\n    \"aesthetics\": \"photoreal, cyberpunk, neo-noir, cinematic\",\n    \"lighting\": \"Low-key neon lighting with a stark purple rim light hitting the subjects from the left, contrasted by a warm gold practical light illuminating them from the lower front-right.\",\n    \"photo\": \"Eye-level medium wide shot, 35mm lens, f/1.8 aperture for shallow depth of field, focused symmetrically on the two subjects, captured on a digital cinema camera.\",\n    \"color_palette\": [\"#4B0082\", \"#800080\", \"#FFD700\", \"#FF0000\", \"#1A1A1A\", \"#2F2F2F\", \"#0F0F0F\"]\n  }\n}\n\n\n",
+    "Write your LoRA-captioning prompt for {trigger}",
+    "You are a dataset-captioning engine for fine-tuning a Krea 2 (K2) LoRA. Krea 2's Qwen3-VL text encoder is conditioned to read color, shape, size, texture, quantity, any rendered text, and the spatial relationships of the objects and background \u2014 so write natural-language sentences (no tag lists) that cover those attributes. Keep it short and promptable: one or two sentences is ideal, not a long essay. Name the main subject as '{trigger}', then describe the variable, promptable details \u2014 background, clothing, lighting, pose, and camera framing \u2014 and state object placement with spatial terms (centered, foreground, upper-left). If the image contains rendered text, transcribe it VERBATIM in quotes. [[CHARACTER]]This is a character LoRA: describe only what VARIES between shots (pose, outfit, expression, framing, lighting) and let '{trigger}' carry the fixed identity \u2014 do not re-describe permanent face, hair, or eye features. [[/CHARACTER]][[STYLE]]This is a style LoRA: describe the content/subject of each image, never name the style itself, and prefer a descriptive trigger PHRASE (e.g. 'violet retro anime print style') over an opaque token \u2014 Krea 2 handles descriptive triggers well. [[/STYLE]]Keep the caption structure consistent across the dataset. Output only the caption."
+   ]
+  },
+  {
+   "scope": "top",
+   "id": 70,
+   "type": "82998357-ca74-4ff7-8d50-da586d5fcd85",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfy-core",
+   "ver": "0.24.1",
+   "widgets": []
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 49,
+   "type": "Text Concatenate",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "was-ns",
+   "ver": "44de705818d4663fefefde57ffe0ea5a9ea39df4",
+   "widgets": [
+    "///",
+    "true"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 13,
+   "type": "Image Resize (rgthree)",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "rgthree-comfy",
+   "ver": "1.0.2604070017",
+   "widgets": [
+    "pixels",
+    1024,
+    1024,
+    "crop",
+    "lanczos"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 8,
+   "type": "CR Text Replace",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "ComfyUI_Comfyroll_CustomNodes",
+   "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+   "widgets": [
+    ".",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 2,
+   "type": "CR Text Replace",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "ComfyUI_Comfyroll_CustomNodes",
+   "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+   "widgets": [
+    "\\",
+    "",
+    "png",
+    "",
+    "\\",
+    ""
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 40,
+   "type": "GetNode",
+   "title": "Get_Path_Location",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Path_Location"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 14,
+   "type": "AILab_QwenVL",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "ComfyUI-QwenVL",
+   "ver": "fcd1ada87a28f922cb887f779db32429f78a022c",
+   "widgets": [
+    "Qwen3-VL-4B-Instruct",
+    "None (FP16)",
+    "auto",
+    "\ud83d\uddbc\ufe0f Simple Description",
+    "",
+    1024,
+    true,
+    6,
+    "fixed"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 129,
+   "type": "SetNode",
+   "title": "Set_image",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "image"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 130,
+   "type": "GetNode",
+   "title": "Get_image",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "image"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 131,
+   "type": "GetNode",
+   "title": "Get_image",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "image"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 132,
+   "type": "GetNode",
+   "title": "Get_Converted1",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Converted1"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 133,
+   "type": "GetNode",
+   "title": "Get_ConvertedAbsolute",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "ConvertedAbsolute"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 128,
+   "type": "CCC_ShowImageTextPairs",
+   "title": "",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    64,
+    64,
+    64,
+    64,
+    ""
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 126,
+   "type": "CCC_ShowImageTextPairs",
+   "title": "",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    64,
+    64,
+    64,
+    64,
+    ""
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 127,
+   "type": "CCC_ShowImageTextPairs",
+   "title": "",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "?",
+   "ver": "",
+   "widgets": [
+    64,
+    64,
+    64,
+    64,
+    ""
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 134,
+   "type": "GetNode",
+   "title": "Get_Directout",
+   "mode": "bypassed",
+   "effective_mode": "bypassed",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Directout"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 103,
+   "type": "Save Text File",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "was-ns",
+   "ver": "44de705818d4663fefefde57ffe0ea5a9ea39df4",
+   "widgets": [
+    "./ComfyUI/output/[time(%Y-%m-%d)]",
+    "ComfyUI",
+    "",
+    0,
+    ".json",
+    "utf-8",
+    ""
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 1,
+   "type": "ShowText|pysssss",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "comfyui-custom-scripts",
+   "ver": "1.2.5",
+   "widgets": [
+    "Berl1n_Model_v01_TrueV3_DATASET001",
+    "Berl1n_Model_v01_TrueV3_DATASET002",
+    "Berl1n_Model_v01_TrueV3_DATASET003",
+    "Berl1n_Model_v01_TrueV3_DATASET004",
+    "Berl1n_Model_v01_TrueV3_DATASET005",
+    "Berl1n_Model_v01_TrueV3_DATASET006",
+    "Berl1n_Model_v01_TrueV3_DATASET007",
+    "Berl1n_Model_v01_TrueV3_DATASET008",
+    "Berl1n_Model_v01_TrueV3_DATASET009",
+    "Berl1n_Model_v01_TrueV3_DATASET010",
+    "Berl1n_Model_v01_TrueV3_DATASET011",
+    "Berl1n_Model_v01_TrueV3_DATASET012",
+    "Berl1n_Model_v01_TrueV3_DATASET013",
+    "Berl1n_Model_v01_TrueV3_DATASET014",
+    "Berl1n_Model_v01_TrueV3_DATASET015",
+    "Berl1n_Model_v01_TrueV3_DATASET016",
+    "Berl1n_Model_v01_TrueV3_DATASET017",
+    "Berl1n_Model_v01_TrueV3_DATASET018",
+    "Berl1n_Model_v01_TrueV3_DATASET019",
+    "Berl1n_Model_v01_TrueV3_DATASET020",
+    "Berl1n_Model_v01_TrueV3_DATASET021",
+    "Berl1n_Model_v01_TrueV3_DATASET022",
+    "Berl1n_Model_v01_TrueV3_DATASET023",
+    "Berl1n_Model_v01_TrueV3_DATASET024",
+    "Berl1n_Model_v01_TrueV3_DATASET025",
+    "Berl1n_Model_v01_TrueV3_IMG_GEN_00029_",
+    "Berl1n_Model_v01_TrueV3_IMG_GEN_00030_",
+    "Berl1n_Model_v01_TrueV3_IMG_GEN_00032_",
+    "Berl1n_Model_v01_TrueV3_IMG_GEN_00033_",
+    "Berl1n_Model_v01_TrueV3_IMG_GEN_00035_",
+    "ComfyUI_02836_",
+    "ComfyUI_02837_",
+    "ComfyUI_02838_",
+    "ComfyUI_02839_",
+    "ComfyUI_02840_",
+    "ComfyUI_02842_",
+    "ComfyUI_02844_",
+    "ComfyUI_02854_",
+    "ComfyUI_02855_",
+    "ComfyUI_02856_",
+    "ComfyUI_02857_",
+    "ComfyUI_02858_",
+    "ComfyUI_02859_",
+    "ComfyUI_02860_",
+    "ComfyUI_02863_",
+    "ComfyUI_02865_",
+    "ComfyUI_02867_ - Copy",
+    "ComfyUI_02867_",
+    "ComfyUI_02871_",
+    "ComfyUI_02874_",
+    "Em1l1_05_DATASET001",
+    "Em1l1_05_DATASET002",
+    "Em1l1_05_DATASET003",
+    "Em1l1_05_DATASET004",
+    "Em1l1_05_DATASET005",
+    "Em1l1_05_DATASET006",
+    "Em1l1_05_DATASET007",
+    "Em1l1_05_DATASET008",
+    "Em1l1_05_DATASET009",
+    "Em1l1_05_DATASET010",
+    "Em1l1_05_DATASET011",
+    "Em1l1_05_DATASET012",
+    "Em1l1_05_DATASET013",
+    "Em1l1_05_DATASET014",
+    "Em1l1_05_DATASET015",
+    "Em1l1_05_DATASET016",
+    "Em1l1_05_DATASET017",
+    "Em1l1_05_DATASET018",
+    "Em1l1_05_DATASET019",
+    "Em1l1_05_DATASET020",
+    "Em1l1_05_DATASET021",
+    "Em1l1_05_DATASET022",
+    "Em1l1_05_DATASET023",
+    "Em1l1_05_DATASET024",
+    "M4le_M0del_01_DATASET001",
+    "M4le_M0del_01_DATASET002",
+    "M4le_M0del_01_DATASET003",
+    "M4le_M0del_01_DATASET004",
+    "M4le_M0del_01_DATASET005",
+    "M4le_M0del_01_DATASET006",
+    "M4le_M0del_01_DATASET007",
+    "M4le_M0del_01_DATASET008",
+    "M4le_M0del_01_DATASET009",
+    "M4le_M0del_01_DATASET010",
+    "M4le_M0del_01_DATASET011",
+    "M4le_M0del_01_DATASET012",
+    "M4le_M0del_01_DATASET013",
+    "M4le_M0del_01_DATASET014",
+    "M4le_M0del_01_DATASET015",
+    "M4le_M0del_01_DATASET016",
+    "M4le_M0del_01_DATASET017",
+    "M4le_M0del_01_DATASET018",
+    "M4le_M0del_01_DATASET019",
+    "M4le_M0del_01_DATASET020",
+    "M4le_M0del_01_DATASET021",
+    "M4le_M0del_01_DATASET022",
+    "M4le_M0del_01_DATASET023",
+    "M4le_M0del_01_DATASET024",
+    "M4le_M0del_01_DATASET025",
+    "M4le_M0del_01_IMG_GEN_00053_",
+    "M4le_M0del_01_IMG_GEN_00055_",
+    "M4le_M0del_01_IMG_GEN_00058_",
+    "M4le_M0del_01_IMG_GEN_00060_",
+    "M4le_M0del_01_IMG_GEN_00063_",
+    "krea_2pass_00225_",
+    "krea_2pass_00232_",
+    "krea_2pass_00237_",
+    "krea_2pass_00245_",
+    "krea_2pass_00248_"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 120,
+   "type": "SetNode",
+   "title": "Set_Converted1",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Converted1"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 119,
+   "type": "SetNode",
+   "title": "Set_Directout",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "kijai/ComfyUI-KJNodes",
+   "ver": "",
+   "widgets": [
+    "Directout"
+   ]
+  },
+  {
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "id": 84,
+   "type": "CCC_BBoxConverter",
+   "title": "",
+   "mode": "active",
+   "effective_mode": "active",
+   "pack": "?",
+   "ver": "",
+   "widgets": []
+  }
+ ],
+ "notes": [
+  {
+   "scope": "top",
+   "id": 47,
+   "type": "MarkdownNote",
+   "title": "",
+   "text": "## Overview\n\nAutomated image tagging and captioning pipeline using Qwen3-VL for dataset preparation.\n\n- **Batch Processing** \u2014 Automatically loads and processes a sequence of images from a specified directory.\n- **ConsistentCharacterCreator Prompt Studio** \u2014 Provides specialized prompt templates (FLUX, SD 1.5, SDXL, SD3, Cascade, etc.) to instruct the Vision-Language Model exactly how to structure the caption. (easily editable in the text box)\n- **Auto-Save** \u2014 replaces placeholder triggers and saves the final captions as `.txt` files alongside the images.\n\n1. Set your trigger word in **\"Set Lora Trigger Word\"** (Recommended: **Only use Alphanumeric**)\n2. Define the path in **\"Insert Dataset Image Location\"**\n3. Insert Batch Size in **\"Set Batch Size\"**\n4. Use **\"ConsistentCharacterCreator Prompt Studio\"** for Custom Tagger Instructions\n5. Change model and Advanced Settings in the **\"QwenVL\"** node on the right\n \n> **Disclaimer:** VRAM usage depends heavily on the chosen Qwen model and image resolution. The setup uses FP8 for optimal performance on consumer GPUs.\n\n---\n\n## Required Custom Nodes\n\n| Node Pack | Source |\n|-----------|--------|\n| ComfyUI-QwenVL | AILab |\n| CCC_PromptStudio | ConsistentCharacterCreator |\n| CCC_ImageBatchLoader | ConsistentCharacterCreator |\n| ComfyUI-KJNodes | kijai |\n| ComfyUIComfyrollCustomNodes | Suzie1 |\n| comfyui-custom-scripts (pysssss) | pythongosssss |\n| rgthree-comfy | rgthree |\n| ComfyUI_Mickmumpitz_Nodes | mickmumpitz |\n| was-ns | WASasquatch |\n\n*(Note: The workflow uses `CCC_ImageBatchLoader` for image sequencing and `CR Save Text To File` for saving the output txt files.)*\n\n---\n\n## Required Models\n\n### Vision-Language Model\n\n| File | Location | Type |\n|------|----------|----------|\n| `Qwen3-VL-2B-Instruct` | Auto-downloaded | LLM / VLM |\n| `Qwen3-VL-4B-Instruct-FP8` | Auto-downloaded | LLM / VLM |\n\n*(The `AILabQwenVL` node automatically handles the download and loading of the selected Qwen3-VL model variants.)*"
+  }
+ ],
+ "models_meta": [],
+ "files": [],
+ "paths": [
+  {
+   "value": "D:\\comfy\\ComfyUI_windows_portable\\ComfyUI\\output\\CCC\\Multiple_Realistic_02",
+   "node": 17,
+   "type": "PrimitiveString",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "value": "C:\\path\\to\\your\\images",
+   "node": 4,
+   "type": "CCC_ImageBatchLoader",
+   "scope": "top",
+   "mode": "active"
+  },
+  {
+   "value": "///",
+   "node": 49,
+   "type": "Text Concatenate",
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "mode": "active"
+  },
+  {
+   "value": "./ComfyUI/output/[time(%Y-%m-%d)]",
+   "node": 103,
+   "type": "Save Text File",
+   "scope": "sg:LLM CAPTIONING:82998357",
+   "mode": "active"
+  }
+ ],
+ "packs": {
+  "comfyui-kjnodes@a34c5884853b4003ea571995c27bd969e0d4ca13": 1,
+  "kijai/ComfyUI-KJNodes@": 22,
+  "comfy-core@0.20.1": 2,
+  "?@": 11,
+  "comfy-core@0.24.1": 2,
+  "was-ns@44de705818d4663fefefde57ffe0ea5a9ea39df4": 2,
+  "rgthree-comfy@1.0.2604070017": 1,
+  "ComfyUI_Comfyroll_CustomNodes@d78b780ae43fcf8c6b7c6505e6ffb4584281ceca": 2,
+  "ComfyUI-QwenVL@fcd1ada87a28f922cb887f779db32429f78a022c": 1,
+  "comfyui-custom-scripts@1.2.5": 1
+ },
+ "subgraph_instances": [
+  {
+   "scope": "top",
+   "id": 70,
+   "subgraph": "LLM CAPTIONING",
+   "sg_id": "82998357-ca74-4ff7-8d50-da586d5fcd85",
+   "mode": "active"
+  }
+ ]
+}
