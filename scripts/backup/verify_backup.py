@@ -27,7 +27,7 @@ def sha(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True); ap.add_argument("--prefix", required=True)
-    ap.add_argument("--manifest", required=True); ap.add_argument("--stage", required=True)
+    ap.add_argument("--manifest", required=True); ap.add_argument("--stage")
     a = ap.parse_args()
     tok = os.environ["HF_TOKEN"]; api = HfApi(token=tok)
     private = api.repo_info(a.repo).private
@@ -64,8 +64,9 @@ def main():
               "verified_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     out = REPO / "benchmarks/backup"; out.mkdir(parents=True, exist_ok=True)
     (out / "backup_report.json").write_text(json.dumps(report, indent=2))
-    shutil.copy(a.manifest, out / "MANIFEST.sha256.json")
-    for f in ("comfyui_venv_pip_freeze.txt", "versions.txt", "custom_nodes_commits.tsv", "models_present.tsv"):
+    if Path(a.manifest).resolve() != (out / "MANIFEST.sha256.json").resolve():
+        shutil.copy(a.manifest, out / "MANIFEST.sha256.json")
+    for f in ([] if not a.stage else ("comfyui_venv_pip_freeze.txt", "versions.txt", "custom_nodes_commits.tsv", "models_present.tsv")):
         shutil.copy(Path(a.stage) / "env" / f, out / f)
     shutil.rmtree(ver, ignore_errors=True)
     ok = private and not lfs_mismatch and not not_listed and not missing and not bad and report["remote_manifest_equals_local"]
