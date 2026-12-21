@@ -86,7 +86,8 @@ def main():
             say("dry run: not pressing Run"); b.close(); return
 
         hist_before = set(get(base, "/history").keys())
-        btn = pg.locator("[data-testid=queue-button], button:has-text('Run'), button:has-text('Queue')").first
+        # the visible toolbar Run button (a hidden legacy "Queue Prompt" button also exists in the DOM)
+        btn = pg.locator("button:visible", has_text="Run").first
         btn.click()
         say("pressed Run")
         t0 = time.time()
