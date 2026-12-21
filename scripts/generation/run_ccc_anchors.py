@@ -170,14 +170,25 @@ def main():
             tiles = [("INPUT_FACE (CCC face crop of 09)", face)] + [tuple(c.split("=", 1)) for c in a.compare] + [(r.get("tag", r["name"]), r["file"]) for r in res]
         else:
             tiles = [("F05 master 09", str(MASTER))] + [(r["name"], r["file"]) for r in res] + [("INPUT_FACE (CCC face ref)", face)]
-        th, lab = 900, 46
-        ims = [Image.open(p).convert("RGB") for _, p in tiles]
-        ims = [im.resize((int(im.width * th / im.height), th)) for im in ims]
-        W = sum(im.width for im in ims) + 20 * (len(ims) - 1)
-        sh = Image.new("RGB", (W, th + lab), (24, 24, 24)); d = ImageDraw.Draw(sh); x = 0
-        for (t, _), im in zip(tiles, ims):
-            sh.paste(im, (x, lab)); d.text((x + 8, 8), t, fill=(255, 210, 0), font=f); x += im.width + 20
-        sh.save(out / ("alts_sheet.jpg" if a.seeds else "anchors_sheet.jpg"), quality=90)
+        if a.seeds:   # 3-column grid of equal squares, easier to compare faces
+            cols, S, lab = 3, 640, 46
+            rows = (len(tiles) + cols - 1) // cols
+            sh = Image.new("RGB", (cols * (S + 20), rows * (S + lab)), (24, 24, 24)); d = ImageDraw.Draw(sh)
+            for k, (t, pth) in enumerate(tiles):
+                im = Image.open(pth).convert("RGB").resize((S, S))
+                x, y = (k % cols) * (S + 20), (k // cols) * (S + lab)
+                sh.paste(im, (x, y + lab)); d.text((x + 8, y + 8), t, fill=(255, 210, 0), font=f)
+            sh.save(out / "alts_sheet.jpg", quality=90)
+            tiles = []
+        if tiles:
+            th, lab = 900, 46
+            ims = [Image.open(p).convert("RGB") for _, p in tiles]
+            ims = [im.resize((int(im.width * th / im.height), th)) for im in ims]
+            W = sum(im.width for im in ims) + 20 * (len(ims) - 1)
+            sh = Image.new("RGB", (W, th + lab), (24, 24, 24)); d = ImageDraw.Draw(sh); x = 0
+            for (t, _), im in zip(tiles, ims):
+                sh.paste(im, (x, lab)); d.text((x + 8, 8), t, fill=(255, 210, 0), font=f); x += im.width + 20
+            sh.save(out / "anchors_sheet.jpg", quality=90)
         (out / "manifest.json").write_text(json.dumps({"master": str(MASTER), "style": STYLE, "clothes": CLOTHES, "deviations": DEVIATIONS,
                                                        "input_face": face, "results": res}, indent=2))
         print("ANCHORS_OK")
