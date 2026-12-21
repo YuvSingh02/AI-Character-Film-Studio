@@ -19,7 +19,7 @@
 
 **Round 2:** owner rejected 01–24. 12 new women (25–48, `configs/phase2_candidates_round2.json`) with body shape first, soft smile, warmer light. 24/24 OK, ≈ 14.5 min GPU (≈ $0.16). Expressions/light improved; bodies slightly curvier, still slim-leaning. `character/candidates/round2/`.
 
-**Owner decision:** image **09** (F05, seed 2603051) chosen from 48 candidates. Frozen in `character/approved/master.json` (prompt, seed, models with SHA-256, sampler, workflow, software) with a preview; full-resolution PNG (sha256 `7b497080…4538`) on the instance at `character/approved/`, to be uploaded to the private HF repo.
+**Owner decision:** image **09** (F05, seed 2603051) chosen from 48 candidates. Frozen in `character/approved/master.json` (prompt, seed, models with SHA-256, sampler, workflow, software) with a preview; full-resolution PNG (sha256 `7b497080…4538`, 2,957,152 bytes) backed up to the **private** HF repo `yuvraj1205/ai-character-film-studio-private` (commit `8116103`); HF-side SHA-256 matches, anonymous access returns 401.
 
 **Next proposed action (Phase 3, needs approval):** download the CCC 4.01 set (18.77 GB per the audit: FLUX.2 klein 9B FP8, Qwen3 8B, FLUX.2 VAE, consistency LoRA V2) and run a small pilot with this master as the reference.
 

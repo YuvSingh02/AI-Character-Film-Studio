@@ -38,7 +38,12 @@
     "image_number": 10,
     "seed": 2603052
   },
-  "todo": [
-    "upload the full-resolution PNG to the private Hugging Face repo (not committed to public GitHub)"
-  ]
+  "private_backup": {
+    "repo": "https://huggingface.co/yuvraj1205/ai-character-film-studio-private (private, anonymous access 401)",
+    "path": "character/approved/master_F05_s2603051.png",
+    "sha256_on_hf": "7b497080280b295deeb1f163d4680bf18637786bb00541cba7cf638ef2a64538",
+    "bytes": 2957152,
+    "commit": "81161031aaa43f4969023187dd090fc054980b32",
+    "verified": "2026-12-21"
+  }
 }
