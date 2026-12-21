@@ -8,7 +8,12 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 BASE="${1:-/workspace/acfs-env}"          # everything we install lives here
 COMFY="$BASE/ComfyUI"
-PORT=8288                                  # avoid the template's own ComfyUI port
+PORT="${ACFS_PORT:-}"                      # empty = pick the first free port from 8388 up
+# (8288 was a bad default: on Vast.ai templates Caddy already listens on 8188/8288 and
+#  fronts the template's own ComfyUI, so a busy port silently pointed the checks at it)
+port_busy() { ss -ltn "( sport = :$1 )" 2>/dev/null | grep -q LISTEN; }
+if [ -z "$PORT" ]; then for p in $(seq 8388 8399); do port_busy "$p" || { PORT=$p; break; }; done; fi
+[ -n "$PORT" ] || { echo "no free port in 8388-8399"; exit 1; }
 EV="$REPO/benchmarks/phase1-gpu"           # evidence folder (committed to git)
 mkdir -p "$EV" "$BASE"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
@@ -62,25 +67,44 @@ grep -q "available True" "$EV/G3_gpu.txt" && grep -q "sm_89" "$EV/G3_gpu.txt" &&
   && gate G3 PASS "$(grep device "$EV/G3_gpu.txt"), FP8 ok" || gate G3 FAIL "see G3_gpu.txt"
 
 # --- start isolated ComfyUI (GPU) on $PORT, downloads blocked
+port_busy "$PORT" && { gate G4 FAIL "port $PORT already in use before start"; }
 cd "$COMFY"
 HF_HUB_OFFLINE=1 nohup venv/bin/python main.py --listen 127.0.0.1 --port $PORT --disable-auto-launch > "$EV/comfy_start.log" 2>&1 &
 CPID=$!
-for i in $(seq 1 90); do curl -s -o /dev/null "http://127.0.0.1:$PORT/object_info" && break; sleep 4; done
+OURS=0   # ready = OUR process still alive, its log says it serves on $PORT, and /object_info answers 200
+for i in $(seq 1 90); do
+  kill -0 $CPID 2>/dev/null || break
+  grep -q "127.0.0.1:$PORT" "$EV/comfy_start.log" && curl -sf -o /dev/null "http://127.0.0.1:$PORT/object_info" && { OURS=1; break; }
+  sleep 4
+done
+# second proof the server is ours: /system_stats echoes the launching argv, which must carry our --port
+curl -sf "http://127.0.0.1:$PORT/system_stats" > "$EV/system_stats.json" 2>/dev/null
+grep -Eq "\"--port\", ?\"$PORT\"" "$EV/system_stats.json" 2>/dev/null || OURS=0
+echo "isolated ComfyUI on port $PORT, pid $CPID, ours=$OURS"
 cd "$REPO"
 
-# --- G4 import failures
+# --- G4 import failures (only meaningful if our server really started)
+NMOD="$(grep -c 'seconds: .*custom_nodes' "$EV/comfy_start.log")"
 grep -n "IMPORT FAILED" "$EV/comfy_start.log" > "$EV/G4_import_failed.txt"
-[ -s "$EV/G4_import_failed.txt" ] && gate G4 FAIL "see G4_import_failed.txt" || gate G4 PASS "no IMPORT FAILED ($(grep -c 'seconds: ' "$EV/comfy_start.log") modules timed)"
+if [ "$OURS" != 1 ]; then gate G4 FAIL "isolated ComfyUI did not start on $PORT (see comfy_start.log)"
+elif [ -s "$EV/G4_import_failed.txt" ]; then gate G4 FAIL "see G4_import_failed.txt"
+elif [ "$NMOD" -lt 15 ]; then gate G4 FAIL "only $NMOD custom-node import lines (expected >= 15)"
+else gate G4 PASS "no IMPORT FAILED ($NMOD custom-node import lines, port $PORT)"; fi
 
 # --- G5 node + combo check of all six originals against the live server
 "$COMFY/venv/bin/python" scripts/validation/check_workflow_nodes.py --url "http://127.0.0.1:$PORT" workflows/original/*.json > "$EV/G5_nodes.txt" 2>&1
+G5RC=$?
+NREP="$(grep -c 'missing_nodes=' "$EV/G5_nodes.txt")"   # one summary line per workflow, so 6 when it ran fully
 MISS="$(grep -o 'missing_nodes=[0-9]*' "$EV/G5_nodes.txt" | cut -d= -f2 | awk '{s+=$1} END {print s+0}')"
-[ "$MISS" = 0 ] && gate G5 PASS "missing_nodes=0 in 6/6 (MISSING_FILE expected, no weights)" || gate G5 FAIL "missing_nodes=$MISS"
+if [ "$OURS" != 1 ]; then gate G5 FAIL "not run against our server"
+elif grep -q Traceback "$EV/G5_nodes.txt" || [ "$NREP" != 6 ]; then gate G5 FAIL "check crashed or incomplete ($NREP/6 reports, rc=$G5RC)"
+elif [ "$MISS" = 0 ]; then gate G5 PASS "missing_nodes=0 in 6/6 (MISSING_FILE expected, no weights)"
+else gate G5 FAIL "missing_nodes=$MISS"; fi
 
 # --- G6 frontend load of each workflow (headless Chromium, screenshots, missing-node dialog check; never queues)
 "$COMFY/venv/bin/pip" install -q playwright==1.58.0 >/dev/null 2>&1 && "$COMFY/venv/bin/python" -m playwright install --with-deps chromium > "$EV/playwright_install.log" 2>&1
 "$COMFY/venv/bin/python" scripts/validation/frontend_load_check.py --url "http://127.0.0.1:$PORT" --out "$EV/G6_frontend" workflows/original/*.json > "$EV/G6_frontend.txt" 2>&1
-grep -q "ALL_LOADED_NO_MISSING" "$EV/G6_frontend.txt" && gate G6 PASS "6/6 loaded in frontend, no missing-node dialog (screenshots)" || gate G6 FAIL "see G6_frontend.txt"
+[ "$OURS" = 1 ] && grep -q "ALL_LOADED_NO_MISSING" "$EV/G6_frontend.txt" && gate G6 PASS "6/6 loaded in frontend, no missing-node dialog (screenshots)" || gate G6 FAIL "see G6_frontend.txt"
 
 # --- G7 tagger naming
 "$COMFY/venv/bin/python" scripts/validation/tagger_filename_dryrun.py > "$EV/G7_tagger_naming.txt" 2>&1 && gate G7 PASS "convention cases pass" || gate G7 FAIL "see G7_tagger_naming.txt"
