@@ -1,0 +1,5 @@
+# hf_repo	path_in_repo	models_subdir	expected_bytes (Phase 0 audit)
+black-forest-labs/FLUX.2-klein-9b-fp8	flux-2-klein-9b-fp8.safetensors	diffusion_models	9433061528
+Comfy-Org/Flux-2-Klein-9B	split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors	text_encoders	8664848742
+Comfy-Org/Flux-2-Dev	split_files/vae/flux2-vae.safetensors	vae	336213556
+dx8152/Flux2-Klein-9B-Consistency	Flux2-Klein-9B-consistency-V2.safetensors	loras	331379608
