@@ -1,6 +1,6 @@
 # Progress Log
 
-## Phase 2 — Character candidates (2026-12-21) · status: weights downloaded and verified, **descriptions awaiting owner review, nothing generated**
+## Phase 2 — Character candidates (2026-12-21) · status: **24 candidates generated, awaiting owner selection**
 
 **Owner decisions:** Phase 1 approved. GPU price $0.654/h. Repo stays public. Download only the 18.6 GB Krea set. Bypass the creator's character LoRA. Show descriptions before generating. No dataset generation or training yet.
 
@@ -13,7 +13,11 @@
 
 **GPU usage so far:** instance up since ~06:20 UTC at $0.654/h. **Downloads:** 18.64 GB.
 
-**Next proposed action:** owner reviews/edits the 12 descriptions and the framing question, then generate the 12 candidates.
+**Update — generation (owner brief v2):** 12 fictional women aged 23–28 × 2 seeds, 1088×1440, identical body/clothing/light prompt. Script `scripts/generation/run_phase2_candidates.py` (UI→API conversion via `/object_info`, asserts the LoRA is bypassed and the KSampler takes the UNET directly). 24/24 succeeded, 852 s GPU time (≈ $0.15). Listing and previews: `character/candidates/`.
+- Identities are distinct and stable across the two seeds; framing, clothing and light follow the prompt.
+- **Body-shape adherence is weak:** all candidates render a similar slim build, not the requested curvy hourglass.
+
+**Next proposed action:** owner selects a candidate (or asks for a body-shape revision round), then the approved master is frozen with prompt, seed and settings.
 
 ## Owner decisions (2026-12-21)
 
