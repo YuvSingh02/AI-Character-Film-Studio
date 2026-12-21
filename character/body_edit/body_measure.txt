@@ -1,0 +1,10 @@
+image | leggings top y | waistband width px | max hip width px | hip/waist
+ORIGINAL 09 | 925 | 534 | 588 | 1.101
+V1 | 927 | 449 | 586 | 1.305  (hip -0.3%, waist -15.9%)
+V2 | 927 | 448 | 581 | 1.297  (hip -1.2%, waist -16.1%)
+V3 | 926 | 532 | 585 | 1.100  (hip -0.5%, waist -0.4%)
+V4 | 927 | 449 | 582 | 1.296  (hip -1.0%, waist -15.9%)
+V5 | 926 | 530 | 586 | 1.106  (hip -0.3%, waist -0.7%)
+V6 | 925 | 531 | 586 | 1.104  (hip -0.3%, waist -0.6%)
+V7 | 927 | 450 | 580 | 1.289  (hip -1.4%, waist -15.7%)
+V8 | 926 | 448 | 582 | 1.299  (hip -1.0%, waist -16.1%)

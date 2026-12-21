@@ -1,6 +1,6 @@
 # Progress Log
 
-## Phase 3 pre-step — body edit of master 09 (2026-12-21) · status: **blocked on gated model access**
+## Phase 3 pre-step — body edit of master 09 (2026-12-21) · status: **8 variations done; face preserved, body change too weak — awaiting owner decision**
 
 **Owner decisions:** keep F05 / image 09 as the facial identity; change the body to a natural hourglass (full natural bust, slim waist, fuller hips, realistic proportions); masked editing below the neck preferred; 8 variations shown next to the original with face crops; no dataset or training until a new master is approved. Phase 3 downloads approved.
 
@@ -9,7 +9,13 @@
 - `scripts/generation/run_body_edit.py`: CCC 4.01's own edit chain (klein 9B FP8 → consistency LoRA 0.35 → IdentityGuidance 0.3/0.2–0.8/adaptive on the reference latent → ReferenceLatent → FluxGuidance 4 → euler, Flux2Scheduler 20 steps) plus `SetLatentNoiseMask` (only body/background regenerated) and `ImageCompositeMasked` (original head, hair and collar pasted back through a feathered mask, so they stay pixel-identical). Unprotected decodes are saved too, to show raw face drift.
 - Mask checked visually: `character/body_edit/mask_overlay_preview.jpg` (red = regenerated).
 
-**Blocker:** `black-forest-labs/FLUX.2-klein-9b-fp8` (9.43 GB) is gated; HF returned 403 for account `yuvraj1205` ("not in the authorized list"). Owner must accept the FLUX Non-Commercial licence on the model page.
+**Blocker resolved:** owner accepted the FLUX Non-Commercial licence; `flux-2-klein-9b-fp8` downloaded and all four Phase 3 files re-verified (`benchmarks/phase3-downloads/downloads.md`, 18.77 GB).
+
+**Results (`character/body_edit/`):** 8/8 OK, 10.6 min GPU (≈ $0.12).
+- Face/hair preserved: final images differ from image 09 by ≤ 2/255 in the protected region (`face_identity_check.txt`).
+- Body: hips unchanged (±1.5%), waistband ~16% narrower in V1/V2/V4/V7/V8, unchanged in V3/V5/V6 (`body_measure.txt`, crude). Visually only a mild change; the requested hourglass is not reached. Cause (likely): the reference latent is the original full-body image, which anchors the silhouette.
+
+**Next proposed action:** round 2 of the body edit with the reference latent restricted to the head (face crop) so the original body no longer anchors the result; same masks and paste-back. Awaiting approval.
 
 ## Phase 2 — Character candidates (2026-12-21) · status: **master approved: image 09 (F05, seed 2603051)**
 

@@ -1,0 +1,10 @@
+protected core pixels 152617 | face-box pixels inside core 130158
+variant | final: max/mean abs diff in protected core | raw: mean abs diff in face box | raw: max
+V1 seed 2605001 | 1 / 0.404 | 4.78 | 61
+V2 seed 2605002 | 1 / 0.367 | 5.06 | 66
+V3 seed 2605003 | 2 / 0.499 | 5.14 | 85
+V4 seed 2605004 | 1 / 0.385 | 4.95 | 66
+V5 seed 2605005 | 1 / 0.435 | 4.78 | 62
+V6 seed 2605006 | 2 / 0.475 | 5.08 | 79
+V7 seed 2605007 | 1 / 0.383 | 4.71 | 53
+V8 seed 2605008 | 1 / 0.382 | 4.85 | 66
