@@ -71,6 +71,17 @@ def main():
             if any(k in txt.lower() for k in ("missing", "not found", "error")):
                 say("STOP: editor reported missing nodes/models; not queuing")
                 b.close(); sys.exit(2)
+        # toasts (the editor reports missing required inputs as a toast, not a dialog)
+        toasts = pg.locator(".p-toast-message")
+        for i in range(toasts.count()):
+            say("TOAST:", toasts.nth(i).inner_text().replace("\n", " | ")[:400])
+        smi = pg.locator("button:has-text('Show missing inputs')")
+        if smi.count():
+            smi.first.click(); time.sleep(3)
+            pg.screenshot(path=str(ev / "02c_missing_inputs.png"))
+            panel = pg.locator("body").inner_text()
+            (ev / "02c_page_text_after_show_missing.txt").write_text(panel)
+            say("clicked Show missing inputs; page text saved")
         if a.dry:
             say("dry run: not pressing Run"); b.close(); return
 
