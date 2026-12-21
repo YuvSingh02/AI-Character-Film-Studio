@@ -1,6 +1,8 @@
 # Progress Log
 
-## Phase 3 — CCC anchor references (2026-12-21) · status: **T-POSE + CLOSE-FRONT generated, awaiting owner approval**
+## Phase 3 — CCC anchor references (2026-12-21) · status: **T-POSE approved; 4 CLOSE-FRONT alternatives awaiting choice**
+
+**Update:** owner approved T-POSE and asked for 4 CLOSE-FRONT alternatives (seeds 2608001–4, settings otherwise original). Recommendation: 2608003 (closest age, skin, hair colour), runner-up 2608001 (closest face shape). `character/anchors/close_front_alts/`. ≈ $0.05.
 
 Owner approved recommendation 1 limited to the two anchors, following CCC's reference chain exactly. Both rebuilt node-for-node from the original graph (face-crop reference via CCC's AutoCropFaces + ImageResizeKJv2, IdentityGuidance, JoinStringMulti, ResolutionSelector, saved seeds/sizes). Deviations D1–D4 in `character/anchors/README.md` (main one: the creator's Pixar STYLE example left empty). ≈ $0.03 GPU. No other scenes generated, no models downloaded, no training.
 
