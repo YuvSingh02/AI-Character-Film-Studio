@@ -1,0 +1,37 @@
+ok  ComfyUI @ 306af3a
+ok  ComfyUI-Manager @ f8e395a
+ok  ComfyUI-KJNodes @ bc8e4ce
+ok  ComfyUI-Easy-Use @ b5e31ef
+ok  ComfyUI-Flux2Klein-Enhancer @ 7b8176a
+ok  ComfyUI-Impact-Pack @ 429d015
+ok  ComfyUI-AutoCropFaces @ b2139db
+ok  was-node-suite-comfyui @ 44de705
+WARNING: opencv-python-headless 5.1.0.95 does not provide the extra 'ffmpeg'
+ok  ComfyUI-Mickmumpitz-Nodes @ fb8fcbf
+ok  ComfyUI-QwenVL @ fcd1ada
+ok  ComfyUI_Comfyroll_CustomNodes @ d78b780
+ok  ComfyUI-Custom-Scripts @ aac13aa
+ok  rgthree-comfy @ 683836c
+ok  RES4LYF @ 7750bf7
+ok  ComfyUI-VideoHelperSuite @ 08e8df1
+ok  Flux2Klein-Enhancer tree verified
+## Environment record 2026-12-21T05:55Z
+- OS: Linux 6.18.44-fc-v3140
+- Python: Python 3.13.18
+- torch: 2.13.0+cu130 (CUDA build 13.0)
+- CUDA available: False
+- ComfyUI: 306af3a8771a8232d26bd20acbfc6b07f862ad2b
+- ComfyUI-AutoCropFaces: b2139db9a8ffb4707832106a58f519bbd04e6118
+- ComfyUI-Custom-Scripts: aac13aa7ce35b07d43633c3bbe654a38c00d74f5
+- ComfyUI-Easy-Use: b5e31ef12ad9d0b187b545c2707735cc7d581c52
+- ComfyUI-Flux2Klein-Enhancer: 7b8176a2c33d43eaccc96ab19a9c655f18863e90
+- ComfyUI-Impact-Pack: 429d0159ad429e64d2b3916e6e7be9c22d025c3c
+- ComfyUI-KJNodes: bc8e4ce4254bcd0050383386ee2f9d753dbf1fa5
+- ComfyUI-Manager: f8e395aefaf14fbd9d6d567c0b0954b9cd838a6b
+- ComfyUI-Mickmumpitz-Nodes: fb8fcbf70f459db63b0b6dc07685f8cab4658491
+- ComfyUI-QwenVL: fcd1ada87a28f922cb887f779db32429f78a022c
+- ComfyUI-VideoHelperSuite: 08e8df15db24da292d4b7f943c460dc2ab442b24
+- ComfyUI_Comfyroll_CustomNodes: d78b780ae43fcf8c6b7c6505e6ffb4584281ceca
+- RES4LYF: 7750bf7800b6ad9d670308a09989fc0c04c40cec
+- rgthree-comfy: 683836c46e898668936c433502504cc0627482c5
+- was-node-suite-comfyui: 44de705818d4663fefefde57ffe0ea5a9ea39df4
