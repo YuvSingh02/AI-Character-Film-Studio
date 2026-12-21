@@ -33,3 +33,15 @@ It is loaded and queued in the ComfyUI editor, not converted by any script of ou
 Note (2026-12-21): the first version of this copy used `acfs/master_F05_s2603051.png`. In ComfyUI 0.28.2 the Load Image list holds only
 top-level files of `input/`, so the editor flagged #535 as a missing input. The same file (sha256 7b497080…) was copied to the top level
 and the value changed to match. This is still change 1 (input image); no other value changed.
+
+## 260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal__closefront-s2608003.json (Phase 3, Option A)
+
+Copy of the F05-photoreal working copy above, with **one** value changed (owner-approved Option A, 2026-12-22):
+
+| Location | Node | Field | Previous run | This copy |
+|---|---|---|---|---|
+| `definitions.subgraphs[0].nodes[2]` (used only by pass instance #2651, CLOSE-FRONT) | #616 RandomNoise | noise_seed | `886` (Mick's) | `2608003` (approved CLOSE-FRONT alternative) |
+
+The structural diff against the previous working copy reports only `/definitions/subgraphs[0]/nodes[2]/widgets_values[0]`. Against Mick's original it reports that seed plus the two earlier changes (#535 input image, #547 STYLE). The seed's mode stays `fixed`.
+
+Note: the approved 2608003 alternative was generated with STYLE empty (anchor deviation D1). This copy keeps the photoreal STYLE of the previous run, so its CLOSE-FRONT will not be pixel-identical to the approved alternative.
