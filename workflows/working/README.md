@@ -9,8 +9,9 @@ Copy of the original Krea 2 workflow with only these changes:
 |---|---|---|---|---|
 | #1 UNETLoader | unet_name | `krea2_turbo_nvfp4.safetensors` | `krea2_turbo_fp8_scaled.safetensors` | D1: NVFP4 needs Blackwell; RTX 6000 Ada supports FP8 |
 | #28 LoraLoaderModelOnly | mode | 0 (active) | 4 (bypassed) | D6: creator's private character LoRA, bypassed for candidate creation |
-| #4 CLIPTextEncode | text | creator's 3-character prompt | candidate C01 prompt (the others are set per run from `configs/phase2_candidates.json`) | D5 |
-| #7 KSampler | seed / control | random / `randomize` | 260201 / `fixed` | reproducibility |
-| #20 SaveImage | filename_prefix | `krea_2pass` | `phase2/C01` | output naming |
+| #4 CLIPTextEncode | text | creator's 3-character prompt | candidate F01 prompt (the others are set per run from `configs/phase2_candidates.json`) | D5 |
+| #6 EmptyLatentImage | width × height | 1920 × 1080 | 1088 × 1440 | owner decision: portrait, head-to-mid-thigh |
+| #7 KSampler | seed / control | random / `randomize` | 2603011 / `fixed` (per-image seeds in config) | reproducibility |
+| #20 SaveImage | filename_prefix | `krea_2pass` | `phase2/<nn>_<id>_s<seed>` | output naming |
 
-Everything else (10 steps, cfg 1, er_sde, simple, 1920x1080, qwen3vl_4b_fp8_scaled, wan_2.1_vae, ImageAddNoise 0.02) is unchanged.
+Everything else (10 steps, cfg 1, er_sde, simple, qwen3vl_4b_fp8_scaled, wan_2.1_vae, ImageAddNoise 0.02) is unchanged.

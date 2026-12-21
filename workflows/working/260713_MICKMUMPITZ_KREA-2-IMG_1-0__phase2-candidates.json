@@ -248,8 +248,8 @@
         "Node name for S&R": "EmptyLatentImage"
       },
       "widgets_values": [
-        1920,
-        1080,
+        1088,
+        1440,
         1
       ]
     },
@@ -350,7 +350,7 @@
         "Node name for S&R": "KSampler"
       },
       "widgets_values": [
-        260201,
+        2603011,
         "fixed",
         10,
         1,
@@ -398,7 +398,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "Photorealistic waist-up photograph of a fictional woman in her late twenties with deep brown skin, an oval face with high cheekbones, close-cropped natural coily black hair, dark brown almond-shaped eyes, a small gap between her front teeth, and a slim athletic build. Facing the camera straight on with a calm, neutral expression, looking directly into the lens, arms relaxed at the sides. Wearing a plain white crew-neck t-shirt. Soft even daylight from a large window on the left, plain light grey wall behind. Natural skin texture with visible pores, fine lines and small imperfections, no retouching, no beauty filter, no makeup glow. Shot on a 50mm lens at f/4, sharp focus on the eyes, true-to-life colour."
+        "Photorealistic full-colour photograph of a fictional 24-year-old woman with deep brown skin, an oval face with high cheekbones, full lips, dark brown eyes, and shoulder-length black box braids. She has a naturally curvy hourglass figure with a full natural bust, a slim defined waist, fuller hips and proportionate thighs, a healthy toned build and realistic natural anatomy without exaggeration. Framed from the top of her head to mid-thigh, she stands straight in a neutral relaxed pose facing the camera, arms relaxed at her sides, looking into the lens with a calm, natural expression. She wears a fitted plain white crew-neck t-shirt and high-waisted black leggings. Eye-level camera, soft natural window light, plain neutral grey studio background. Natural skin texture with visible pores and subtle imperfections, minimal makeup, no beauty filter, no skin smoothing. Shot on a 50mm lens at f/5.6, sharp focus, true-to-life colour."
       ],
       "color": "#d4d4d4",
       "bgcolor": "#c0c0c0"
@@ -522,7 +522,7 @@
         "Node name for S&R": "SaveImage"
       },
       "widgets_values": [
-        "phase2/C01"
+        "phase2/01_F01_s2603011"
       ],
       "color": "#d4d4d4",
       "bgcolor": "#c0c0c0"
