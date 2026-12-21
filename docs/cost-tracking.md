@@ -9,6 +9,7 @@
 | 2 | RTX 6000 Ada (Vast.ai) | 0.24 h generation | ≈$0.16 | 0 GB | — | 24 candidate images (round 2) |
 | 3 | RTX 6000 Ada (Vast.ai) | 0.18 h generation | ≈$0.12 | 18.77 GB | +18.8 GB weights | 8 masked body edits |
 | 3 | RTX 6000 Ada (Vast.ai) | 0.21 h generation | ≈$0.14 | 0 GB | — | 12-image CCC pilot |
+| 3 | RTX 6000 Ada (Vast.ai) | 0.14 h generation | ≈$0.09 | 0 GB | — | 8-image CCC pilot 2 |
 | 1 | RTX 6000 Ada (Vast.ai) | ≈0.25 h of scripts (instance billed from ~06:20 UTC) | $0.654/h (≈$0.16 for the scripts; instance time billed separately) | 0 GB weights | ~15 GB code + packages | 2 runs, run 1 invalid (port clash) |
 
 ## Projected downloads (from Phase 0 audit)

@@ -8,7 +8,9 @@
 
 **Result:** identity, curls and realism hold in all close/medium shots; angles and emotions correct. Wide shots have small faces (lower-confidence identity, P06 weakest); full-body shots add shoes.
 
-**Next proposed action:** owner review. If approved, plan the full ~60-image selection run (per the Phase 4 distribution) — not started.
+**Pilot 2 (8 hard shots, `character/pilot2/`):** 8/8 OK, ≈ 8.5 min GPU (≈ $0.09). Outfits, locations, poses and distances render well; identity holds when the curls are kept (Q07, Q08) but drifts with a strong hairstyle change (Q03 sleek straight) and harsh light (Q06); wide-shot faces too small to verify (Q01, Q04).
+
+**Next proposed action:** owner review. Proposed for the dataset: keep her curls in most images (updos/hat sparingly, no straightened hair), add a face-similarity check to reject drift, generate extra close-ups to anchor identity. Not started.
 
 ## Phase 3 pre-step — body edit of master 09 (2026-12-21) · status: **8 variations done; face preserved, body change too weak — awaiting owner decision**
 
