@@ -1,5 +1,7 @@
 # Where to resume (written 2026-12-21, before the first GPU instance is destroyed)
 
+> **2026-12-21 19:00 UTC: restored on instance 67171033 and verified.** See `benchmarks/restore/README.md`. ComfyUI is running on 127.0.0.1:8388. Nothing has been generated since the restore.
+
 ## State at shutdown
 
 | Item | Status |

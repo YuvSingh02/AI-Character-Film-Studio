@@ -1,5 +1,22 @@
 # Progress Log
 
+## Restore on new instance 67171033 (2026-12-21) · status: **restored and verified, awaiting owner decision**
+
+- `restore_instance.sh --exact-lock` results:
+  - 6/6 original workflows OK;
+  - 14/14 node commits identical;
+  - package lock identical;
+  - 7/7 model SHA-256 OK;
+  - 607 backed-up files restored and re-hashed.
+- Post-restore checks:
+  - 0 missing node types;
+  - working copy unchanged;
+  - master, anchors and the 24 CCC images match;
+  - GPU/FP8 OK;
+  - the editor dry-load is clean.
+- Discrepancies: driver 620.70 (old 595.99); the lock step needed to match exactly; one restore-script bug, fixed. Details: `benchmarks/restore/README.md`.
+- No generation, no training.
+
 ## Phase 3 — Mick's original CCC 4.01 run (2026-12-21) · status: **24 images done, audited — awaiting owner decision**
 
 - **Workflow:** a working copy of CCC 4.01 with only two values changed (input image → F05 master; STYLE → photoreal sentence). Proof: `workflows/working/README.md`.
