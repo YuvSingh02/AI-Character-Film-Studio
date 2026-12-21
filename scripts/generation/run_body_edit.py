@@ -30,12 +30,14 @@ PROMPT = ("Keep this exact woman: her face, facial features, expression, head, c
 SEEDS = [2605001, 2605002, 2605003, 2605004, 2605005, 2605006, 2605007, 2605008]
 
 
-def make_masks(out, head_box, neck_box, feather):
+def make_masks(out, head_box, neck_box, feather, hair_box=None):
     W, H = Image.open(MASTER).size
     prot = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(prot)
     d.ellipse(head_box, fill=255)          # head + curly hair
     d.rectangle(neck_box, fill=255)        # neck down to the collar
+    if hair_box:
+        d.rounded_rectangle(hair_box, radius=60, fill=255)  # lower curls resting on the shoulders
     protect = prot.filter(ImageFilter.GaussianBlur(feather))
     # edit region = everything outside the protected shape, grown a little under the seam
     edit = Image.eval(prot.filter(ImageFilter.MinFilter(2 * (feather // 2) + 1)), lambda v: 255 - v).filter(ImageFilter.GaussianBlur(feather // 2))
@@ -127,13 +129,14 @@ def main():
     ap.add_argument("--out", default=str(REPO / "character/body_edit"))
     ap.add_argument("--head-box", default="300,0,790,470")   # ellipse x0,y0,x1,y1 (1088x1440 master)
     ap.add_argument("--neck-box", default="440,300,650,470")
+    ap.add_argument("--hair-box", default="315,240,780,505")
     ap.add_argument("--face-box", default="330,40,760,520")  # crop for the face sheets
     ap.add_argument("--feather", type=int, default=20)
     ap.add_argument("--mask-only", action="store_true")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    hb, nb, fb = (tuple(int(v) for v in s.split(",")) for s in (a.head_box, a.neck_box, a.face_box))
-    W, H = make_masks(out, hb, nb, a.feather)
+    hb, nb, fb, hrb = (tuple(int(v) for v in s.split(",")) for s in (a.head_box, a.neck_box, a.face_box, a.hair_box))
+    W, H = make_masks(out, hb, nb, a.feather, hrb)
     print("masks + overlay written:", out / "mask_overlay.jpg")
     if a.mask_only:
         return
@@ -180,7 +183,7 @@ def main():
         except TypeError:
             font = ImageFont.load_default()
         sh = sheets(out, results, fb, font)
-        (out / "manifest.json").write_text(json.dumps({"prompt": PROMPT, "master": str(MASTER), "masks": {"head_box": hb, "neck_box": nb, "feather": a.feather},
+        (out / "manifest.json").write_text(json.dumps({"prompt": PROMPT, "master": str(MASTER), "masks": {"head_box": hb, "neck_box": nb, "hair_box": hrb, "feather": a.feather},
                                                        "chain": "CCC 4.01 edit chain + SetLatentNoiseMask + ImageCompositeMasked", "results": results, "sheets": sh}, indent=2))
         print("SHEETS", *sh)
         print("BODY_EDIT_OK", len(results))
