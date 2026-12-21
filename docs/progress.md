@@ -1,5 +1,16 @@
 # Progress Log
 
+## Phase 3 pre-step — body edit of master 09 (2026-12-21) · status: **blocked on gated model access**
+
+**Owner decisions:** keep F05 / image 09 as the facial identity; change the body to a natural hourglass (full natural bust, slim waist, fuller hips, realistic proportions); masked editing below the neck preferred; 8 variations shown next to the original with face crops; no dataset or training until a new master is approved. Phase 3 downloads approved.
+
+**Done**
+- Downloaded and verified (size + HF SHA-256): `qwen_3_8b_fp8mixed` (8.66 GB, now `Comfy-Org/Flux-2-Klein-9B`), `flux2-vae` (336 MB, now `Comfy-Org/Flux-2-Dev`), `Flux2-Klein-9B-consistency-V2` (331 MB). Script `scripts/setup/download_models.py`, list `configs/models_phase3.tsv`.
+- `scripts/generation/run_body_edit.py`: CCC 4.01's own edit chain (klein 9B FP8 → consistency LoRA 0.35 → IdentityGuidance 0.3/0.2–0.8/adaptive on the reference latent → ReferenceLatent → FluxGuidance 4 → euler, Flux2Scheduler 20 steps) plus `SetLatentNoiseMask` (only body/background regenerated) and `ImageCompositeMasked` (original head, hair and collar pasted back through a feathered mask, so they stay pixel-identical). Unprotected decodes are saved too, to show raw face drift.
+- Mask checked visually: `character/body_edit/mask_overlay_preview.jpg` (red = regenerated).
+
+**Blocker:** `black-forest-labs/FLUX.2-klein-9b-fp8` (9.43 GB) is gated; HF returned 403 for account `yuvraj1205` ("not in the authorized list"). Owner must accept the FLUX Non-Commercial licence on the model page.
+
 ## Phase 2 — Character candidates (2026-12-21) · status: **master approved: image 09 (F05, seed 2603051)**
 
 **Owner decisions:** Phase 1 approved. GPU price $0.654/h. Repo stays public. Download only the 18.6 GB Krea set. Bypass the creator's character LoRA. Show descriptions before generating. No dataset generation or training yet.
