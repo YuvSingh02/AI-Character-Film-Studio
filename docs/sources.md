@@ -61,3 +61,5 @@ Every important technical decision cites one of these. Hugging Face pages were r
 ## Third-party (context only, not used for decisions)
 
 - **[S21]** RunComfy CCC 4.0 page (20-step Euler, no training settings): https://www.runcomfy.com/comfyui-workflows/consistent-character-creator-4-0-comfyui-flux-2-dataset
+
+> **Note 2026-12-21:** Hugging Face now redirects `Comfy-Org/Wan_2.2_ComfyUI_Repackaged` to `Comfy-Org/Wan-2.2` (HTTP 307 on both the API and `resolve/` URLs). Same owner and file paths, so every link above that uses the old name still resolves; scripts use the new name.

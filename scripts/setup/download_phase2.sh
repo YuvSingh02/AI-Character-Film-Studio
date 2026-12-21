@@ -16,7 +16,7 @@ PY="$COMFY/venv/bin/python"
 FILES=(
   "Comfy-Org/Krea-2|diffusion_models/krea2_turbo_fp8_scaled.safetensors|diffusion_models|13141730784"
   "Comfy-Org/Krea-2|text_encoders/qwen3vl_4b_fp8_scaled.safetensors|text_encoders|5242467968"
-  "Comfy-Org/Wan_2.2_ComfyUI_Repackaged|split_files/vae/wan_2.1_vae.safetensors|vae|253815318"
+  "Comfy-Org/Wan-2.2|split_files/vae/wan_2.1_vae.safetensors|vae|253815318"   # HF renamed it from Wan_2.2_ComfyUI_Repackaged (307 redirect, seen 2026-12-21)
 )
 
 echo "| File | Bytes | Expected | SHA-256 (HF lfs.oid) | Result | Seconds |" > "$OUT"
@@ -26,7 +26,7 @@ for f in "${FILES[@]}"; do
   IFS='|' read -r hf path sub want <<< "$f"
   name="$(basename "$path")"; dest="$COMFY/models/$sub/$name"; mkdir -p "$(dirname "$dest")"
   dir="$(dirname "$path")"
-  sha="$(curl -sf "https://huggingface.co/api/models/$hf/tree/main/$dir" | "$PY" -c "
+  sha="$(curl -sfL "https://huggingface.co/api/models/$hf/tree/main/$dir" | "$PY" -c "
 import json,sys; n=sys.argv[1]
 for e in json.load(sys.stdin):
     if e.get('path')==n: print((e.get('lfs') or {}).get('oid','')); break" "$path")"
