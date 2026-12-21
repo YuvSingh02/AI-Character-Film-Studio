@@ -1,6 +1,40 @@
 # Progress Log
 
-## Phase 0 — CPU-only workflow audit (2026-12-18) · status: complete, awaiting approval
+## Owner decisions (2026-12-21)
+
+- Phase 0 approved.
+- CCC: replace the STYLE prompt with a photorealism prompt (D16). Add a genuine three-quarter view and a genuine low-angle shot (D19). Applied in the Phase 3 working copy.
+- Krea LoRA training (Phase 6): **3000 steps**, **save every 100 steps, keep all 30 checkpoints**, **samples every 250 steps**.
+- Verify Flux2Klein-Enhancer availability before GPU rental (done, see Phase 1 prep).
+- Proceed with Phase 1 **preparation only**: no GPU rental, no weights, no training.
+
+## Phase 1 — Environment preparation (2026-12-21) · status: prepared, CPU dry-run passed, GPU run not started
+
+**Completed work**
+- `configs/comfyui.lock.tsv`: ComfyUI **v0.28.2** (`306af3a`, 2026-07-18, bundles frontend 1.45.21, the version CCC 4.01 was saved with) + 14 packs at exact commits.
+- PyTorch pinned to **torch 2.13.0 / torchvision 0.28.0 / torchaudio 2.11.1**. torch 2.13.0 was the release current when v0.28.2 shipped. Its Linux PyPI wheels are CUDA 13.0 builds, matching the v0.28.2 README (`--extra-index-url …/whl/cu130`). Needs driver ≥ 580.
+- `scripts/setup/install_comfyui.sh` (pinned, code-only install, stops on any commit mismatch) and `scripts/setup/record_versions.sh`.
+- `scripts/validation/check_workflow_nodes.py`: checks every node and combo value of a workflow against a running ComfyUI's `/object_info` without executing anything.
+- `scripts/validation/tagger_filename_dryrun.py`: Linux simulation of the tagger's caption-file naming.
+- `docs/phase1-runbook.md`: GPU-box procedure and gates G1–G8.
+
+**Actual results (CPU sandbox, evidence in `benchmarks/phase1-cpu-dryrun/`)**
+- All 15 pins checked out exactly. All 15 packs import (one unused optional GGUF module skipped).
+- **All six workflows: `missing_nodes=0`.**
+- Tagger naming: works only with a trailing `/` on the dataset path, `.png` images, and no `.`/`png` in file stems (P1-W2).
+
+**Problems found and fixed**
+- **Flux2Klein-Enhancer:** the original GitHub account `capitan01R` no longer exists (GitHub search: "the listed users and repositories cannot be searched because the resources do not exist"). The exact pinned commit `7b8176a` (2026-05-25, v3.4.1) is preserved in 3 independent forks (jonstreeter, tom-m-2020, AabhasTech), each with the full 199-commit capitan01R history and the same tree hash `9a0238ad57594aaee69e4b28924906f3c16a6bb8`. Git hashes are content-addressed, so the code is byte-identical to the original. The lock uses the jonstreeter fork, and the installer re-checks the tree hash. A source archive is backed up in project files (`backups/ComfyUI-Flux2Klein-Enhancer-7b8176a.tar.gz`, sha256 `6bd75a9e…29ba`) and should also go to the private HF repo. `IdentityGuidance` inputs at this commit (strength, start_percent, end_percent, mode) match the CCC widget values `[0.3, 0.2, 0.8, "adaptive"]`. Licence: **PolyForm Noncommercial 1.0.0**.
+- **Mickmumpitz-Nodes pin:** the commit stamped in the CCC JSON (`a065743`) predates the `CCC_*` dataset nodes (added `46a8468`, 2026-07-13), which left 10 nodes missing in the Tagger and Tag Review. Re-pinned to `fb8fcbf` (v1.3.2, 2026-07-20). `dataset_creation.py` is unchanged between 07-13 and 07-20. A fallback is `c1da969` (07-21, ImageExists/VAE-encode fix), only if Phase 3 shows that bug.
+
+**Open warning:** P1-W1, shifted widget values in the tagger's display-only preview node (runbook §4).
+
+**GPU usage:** 0 h. **Model weights downloaded:** 0 GB (code and Python packages only, in the sandbox).
+
+**Next proposed action:** approve GPU rental for the Phase 1 run on RTX 6000 Ada (driver ≥ 580, ≥ 150 GB disk) and run `docs/phase1-runbook.md` gates G1–G8.
+
+
+## Phase 0 — CPU-only workflow audit (2026-12-18) · status: **APPROVED 2026-12-21**
 
 **Completed work**
 - Archived the six original workflows unchanged with SHA-256 checksums (`workflows/original/SHA256SUMS`). Verified OK.

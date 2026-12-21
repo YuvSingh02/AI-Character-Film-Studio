@@ -1,6 +1,6 @@
 # Phase 0 — Dependency and Workflow Audit
 
-Status: **complete, awaiting approval** · Date: 2026-12-18 · GPU used: **none** · Model weights downloaded: **none**
+Status: **approved 2026-12-21** (Phase 1 prep updates in §2 marked *P1*) · Date: 2026-12-18 · GPU used: **none** · Model weights downloaded: **none**
 
 This audit was done statically on CPU. Every number below comes from the workflow JSON files, the source code of the custom node packs (cloned at the commits listed), or the official model pages. Sources are numbered `[S#]` and listed in [sources.md](sources.md). Anything that could not be verified is marked **UNVERIFIED**.
 
@@ -44,14 +44,14 @@ Pinned commits are the `cnr_id`/`aux_id` + `ver` values the workflows were saved
 
 | Pack | Repo | Used by | Version(s) in JSON | Exists upstream? | Upstream HEAD (2026-12-18) | Recommendation for Phase 1 |
 |---|---|---|---|---|---|---|
-| ComfyUI core | comfyanonymous/ComfyUI | all | nodes saved by up to 0.27.0 | — | `c6350a8` (2026-12-17) | ≥ 0.27.0. Krea 2 needs ≥ 0.26.0 [S6]. All core nodes used (`Ideogram4Scheduler`, `DualModelGuider`, `CFGOverride`, `Flux2Scheduler`, `ResolutionSelector`, `JsonExtractString`, `ComfyMathExpression`, `CustomCombo`, `DrawBBoxes`, etc.) exist at HEAD, and `CLIPLoader` lists `krea2`, `ideogram4`, `flux2`, `wan`. |
+| ComfyUI core | comfyanonymous/ComfyUI | all | nodes saved by up to 0.27.0 | — | `c6350a8` (2026-12-17) | *P1:* pin **v0.28.2** (`306af3a`, frontend 1.45.21 = CCC save version). ≥ 0.27.0. Krea 2 needs ≥ 0.26.0 [S6]. All core nodes used (`Ideogram4Scheduler`, `DualModelGuider`, `CFGOverride`, `Flux2Scheduler`, `ResolutionSelector`, `JsonExtractString`, `ComfyMathExpression`, `CustomCombo`, `DrawBBoxes`, etc.) exist at HEAD, and `CLIPLoader` lists `krea2`, `ideogram4`, `flux2`, `wan`. |
 | ComfyUI-KJNodes | kijai/ComfyUI-KJNodes | CCC, Tagger, Ideogram, Wan | `72a2e59` (06-08), `a34c588` (06-11), `7f43f2c` (06-18), `bc8e4ce` (06-27), `f7eb33a` (2025-06-18) | all 5 ✓ | `01cec8f` | Pin `bc8e4ce` (newest used, needed for `Ideogram4PromptBuilderKJ`). Provides `WanVideoNAG` too. |
 | ComfyUI-Easy-Use | yolain/ComfyUI-Easy-Use | CCC (`easy ifElse` ×96) | 1.3.6 | registry ver | `f552f40` | Install 1.3.6 via Manager |
-| ComfyUI-Flux2Klein-Enhancer | capitan01R/ComfyUI-Flux2Klein-Enhancer | CCC (`IdentityGuidance`) | `7b8176a` | **UNVERIFIED**: anonymous clone was refused from this sandbox [S12] | — | Verify commit in Phase 1 |
+| ComfyUI-Flux2Klein-Enhancer | capitan01R/ComfyUI-Flux2Klein-Enhancer (**account deleted**) | CCC (`IdentityGuidance`) | `7b8176a` (2026-05-25, v3.4.1) | *P1:* ✓ in 3 forks, identical tree `9a0238ad…` [S34] | — | *P1:* install from fork `jonstreeter/ComfyUI-Flux2Klein-Enhancer` @ `7b8176a`, tree hash checked. Licence PolyForm Noncommercial |
 | ComfyUI-Impact-Pack | ltdrdata/ComfyUI-Impact-Pack | CCC (`ImpactInversedSwitch`) | `429d015` (2026-04-20) | ✓ | `cefd6ec` | Pin `429d015` |
 | ComfyUI-AutoCropFaces | liusida/ComfyUI-AutoCropFaces | CCC (`AutoCropFaces` ×2) | `b2139db` | ✓ (= HEAD, 2024-08-13) | same | RetinaFace weights are bundled in the repo (1.8 MB + 3.8 MB), so nothing extra to download. |
 | WAS Node Suite | WASasquatch/was-node-suite-comfyui | CCC (`Image Save`), Tagger + Tag Review (`Save Text File`, `Text Concatenate`) | `44de705` (2026-06-04) | ✓ | `7368857` (2026-12-17) | **Must pin `44de705`.** HEAD has been rewritten: `Save Text File` replaced the free-text `path` input with a `root` combo and sandboxed save paths, so the saved widget values would no longer line up [S13]. |
-| Mickmumpitz-Nodes | mickmumpitz/ComfyUI-Mickmumpitz-Nodes | CCC, Tagger, Tag Review | `0abbce6` (2026-03-09), `a065743` (2026-06-08) | both ✓ | `f96c4f8` (2026-12-15) | Pin `a065743`. Provides `ImageCollect`, `ImageCollectUnpack`, `ImageExists`, all `CCC_*` nodes. `MickmumpitzLabel` is a frontend-only label (web/js/label.js). |
+| Mickmumpitz-Nodes | mickmumpitz/ComfyUI-Mickmumpitz-Nodes | CCC, Tagger, Tag Review | `0abbce6` (2026-03-09), `a065743` (2026-06-08) | both ✓ | `f96c4f8` (2026-12-15) | *P1:* pin **`fb8fcbf`** (v1.3.2, 2026-07-20). `a065743` lacks the `CCC_*` nodes (added 07-13), found by the CPU load test. Provides `ImageCollect`, `ImageCollectUnpack`, `ImageExists`, all `CCC_*` nodes. `MickmumpitzLabel` is a frontend-only label (web/js/label.js). |
 | ComfyUI-QwenVL (AILab) | 1038lab/ComfyUI-QwenVL | Tagger (`AILab_QwenVL`) | `fcd1ada` (2026-02-09) | ✓ | `1b67b44` | Pin `fcd1ada` |
 | ComfyUI_Comfyroll_CustomNodes | Suzie1/… | Tagger, Tag Review (`CR Text Replace`) | `d78b780` | ✓ (= HEAD, 2024-01-24) | same | as is |
 | ComfyUI-Custom-Scripts | pythongosssss/… | Tagger, Tag Review, Ideogram (`ShowText`) | 1.2.5 | registry ver | `609f3af` | 1.2.5 |
@@ -306,6 +306,7 @@ With identical settings (same model, data, steps, precision), training quality s
 | Wan 2.2 | Apache 2.0 [S23] | Permitted |
 | Instareal | Instara Fair Use License | Outputs OK commercially. Don't resell or host the LoRA |
 | Lenovo UltraReal | not stated on Civitai | **UNVERIFIED** |
+| ComfyUI-Flux2Klein-Enhancer (CCC node) | PolyForm Noncommercial 1.0.0 | **Not permitted** commercially |
 
 The training dataset is generated with FLUX.2 klein 9B, which is non-commercial. Before any commercial release, the effect of that licence on the dataset and the LoRAs trained from it needs legal review. **This is not legal advice.**
 

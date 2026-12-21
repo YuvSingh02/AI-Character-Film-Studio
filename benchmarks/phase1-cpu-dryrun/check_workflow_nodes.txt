@@ -1,0 +1,25 @@
+## 260713_MICKMUMPITZ_DATASET-TAGGER_1-5.json: missing_nodes=0 bad_combos=7 missing_files=0
+  BAD_COMBO     CCC_ShowImageTextPairs #126 [sg:82998357] bbox_format='64'
+  BAD_COMBO     CCC_ShowImageTextPairs #126 [sg:82998357] training_resolution='64'
+## 260713_MICKMUMPITZ_IDEOGRAM_1-0.json: missing_nodes=0 bad_combos=0 missing_files=4
+  MISSING_FILE  VAELoader #177 [top] vae_name='flux2-vae.safetensors'
+  MISSING_FILE  CLIPLoader #187 [top] clip_name='qwen3vl_8b_fp8_scaled.safetensors'
+  MISSING_FILE  UNETLoader #203 [top] unet_name='ideogram4_unconditional_fp8_scaled.safetensors'
+  MISSING_FILE  UNETLoader #237 [top] unet_name='ideogram4_fp8_scaled.safetensors'
+## 260713_MICKMUMPITZ_KREA-2-IMG_1-0.json: missing_nodes=0 bad_combos=0 missing_files=4
+  MISSING_FILE  UNETLoader #1 [top] unet_name='krea2_turbo_nvfp4.safetensors'
+  MISSING_FILE  CLIPLoader #2 [top] clip_name='qwen3vl_4b_fp8_scaled.safetensors'
+  MISSING_FILE  VAELoader #3 [top] vae_name='wan_2.1_vae.safetensors'
+  MISSING_FILE  LoraLoaderModelOnly #28 [top] lora_name='krea\\Multiple_realistic_02_000001400.safetensors'
+## 260713_MICKMUMPITZ_TAG-REVIEW-EDIT_1-0.json: missing_nodes=0 bad_combos=0 missing_files=0
+## 260713_MICKMUMPITZ_WAN-2-2-VID_1-0.json: missing_nodes=0 bad_combos=0 missing_files=4
+  MISSING_FILE  VAELoader #8 [top] vae_name='wan_2.1_vae.safetensors'
+  MISSING_FILE  CLIPLoader #22 [top] clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors'
+  MISSING_FILE  UNETLoader #104 [top] unet_name='wan\\wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors'
+  MISSING_FILE  UNETLoader #106 [top] unet_name='wan\\wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors'
+## 260720_MICKMUMPITZ_CCC_4-01_SMPL.json: missing_nodes=0 bad_combos=0 missing_files=5
+  MISSING_FILE  UNETLoader #527 [top] unet_name='flux-2-klein-9b-fp8.safetensors'
+  MISSING_FILE  CLIPLoader #528 [top] clip_name='qwen_3_8b_fp8mixed.safetensors'
+  MISSING_FILE  VAELoader #529 [top] vae_name='flux2-vae.safetensors'
+  MISSING_FILE  LoadImage #535 [top] image='ChatGPT Image Jul 6, 2026, 06_08_48 PM.png'
+  MISSING_FILE  LoraLoaderModelOnly #664 [top] lora_name='Flux2-Klein-9B-consistency-V2.safetensors'

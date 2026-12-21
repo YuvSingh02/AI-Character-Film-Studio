@@ -2,7 +2,7 @@
 
 A reproducible pipeline for realistic, identity-consistent AI characters and cinematic video. It is built on the six ComfyUI workflows Mickmumpitz published with Consistent Character Creator 4.0, plus LoRA training with Ostris AI Toolkit.
 
-**Current phase:** 0, CPU-only audit. **Complete, awaiting approval.** No GPU has been rented, no model weights downloaded, nothing generated or trained.
+**Current phase:** Phase 0 approved 2026-12-21. Phase 1 is **prepared** ([runbook](docs/phase1-runbook.md)), and its CPU dry-run passed with 0 missing nodes in all six workflows. No GPU has been rented, no model weights downloaded, nothing generated or trained.
 
 | Doc | What's in it |
 |---|---|

@@ -53,6 +53,11 @@ Every important technical decision cites one of these. Hugging Face pages were r
 
 - **[S31]** GitHub Docs, "About large files on GitHub": warning above 50 MiB, block above 100 MiB, browser upload 25 MiB, repo ideally < 1 GB, < 5 GB strongly recommended. https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
 
+## Phase 1 preparation
+
+- **[S34]** Flux2Klein-Enhancer status (2026-12-21): `gh api search/repositories q=user:capitan01R` returns 422 "the listed users and repositories cannot be searched either because the resources do not exist…". Forks with commit `7b8176a` and tree `9a0238ad57594aaee69e4b28924906f3c16a6bb8`: https://github.com/jonstreeter/ComfyUI-Flux2Klein-Enhancer, https://github.com/tom-m-2020/ComfyUI-Flux2Klein-Enhancer, https://github.com/AabhasTech/ComfyUI-Flux2Klein-Enhancer. Registry listing: https://comfy.icu/extension/capitan01R__ComfyUI-Flux2Klein-Enhancer
+- **[S35]** ComfyUI v0.28.2 `README.md` and `requirements.txt` (frontend 1.45.21, Python 3.13, cu130 wheels). PyPI release dates for torch/torchvision/torchaudio: https://pypi.org/project/torch/#history
+
 ## Third-party (context only, not used for decisions)
 
 - **[S21]** RunComfy CCC 4.0 page (20-step Euler, no training settings): https://www.runcomfy.com/comfyui-workflows/consistent-character-creator-4-0-comfyui-flux-2-dataset

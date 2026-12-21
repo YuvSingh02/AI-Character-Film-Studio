@@ -1,0 +1,16 @@
+# name	repo_url	commit	phases	note
+ComfyUI	https://github.com/comfyanonymous/ComfyUI.git	306af3a8771a8232d26bd20acbfc6b07f862ad2b	all	tag v0.28.2 (2026-07-18), bundles frontend 1.45.21 = the version CCC 4.01 was saved with
+ComfyUI-Manager	https://github.com/Comfy-Org/ComfyUI-Manager.git	f8e395aefaf14fbd9d6d567c0b0954b9cd838a6b	all	HEAD at audit (2026-12-18), install helper only
+ComfyUI-KJNodes	https://github.com/kijai/ComfyUI-KJNodes.git	bc8e4ce4254bcd0050383386ee2f9d753dbf1fa5	3,5,8,9	newest commit stamped in the workflows (2026-06-27)
+ComfyUI-Easy-Use	https://github.com/yolain/ComfyUI-Easy-Use.git	b5e31ef12ad9d0b187b545c2707735cc7d581c52	3	tag v1.3.6
+ComfyUI-Flux2Klein-Enhancer	https://github.com/jonstreeter/ComfyUI-Flux2Klein-Enhancer.git	7b8176a2c33d43eaccc96ab19a9c655f18863e90	3	original capitan01R repo is gone; fork has the exact commit, tree 9a0238ad57594aaee69e4b28924906f3c16a6bb8
+ComfyUI-Impact-Pack	https://github.com/ltdrdata/ComfyUI-Impact-Pack.git	429d0159ad429e64d2b3916e6e7be9c22d025c3c	3	stamped in CCC
+ComfyUI-AutoCropFaces	https://github.com/liusida/ComfyUI-AutoCropFaces.git	b2139db9a8ffb4707832106a58f519bbd04e6118	3	stamped in CCC (= upstream HEAD)
+was-node-suite-comfyui	https://github.com/WASasquatch/was-node-suite-comfyui.git	44de705818d4663fefefde57ffe0ea5a9ea39df4	3,5	MUST stay pinned: HEAD changed Save Text File inputs
+ComfyUI-Mickmumpitz-Nodes	https://github.com/mickmumpitz/ComfyUI-Mickmumpitz-Nodes.git	fb8fcbf70f459db63b0b6dc07685f8cab4658491	3,5	v1.3.2 (2026-07-20) = day CCC 4.01 was saved. The CCC_* dataset nodes first appear in 46a8468 (2026-07-13), so the stamped a065743 lacks them. Fallback c1da969 (07-21) fixes ImageExists/VAE-encode
+ComfyUI-QwenVL	https://github.com/1038lab/ComfyUI-QwenVL.git	fcd1ada87a28f922cb887f779db32429f78a022c	5	stamped in Tagger
+ComfyUI_Comfyroll_CustomNodes	https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes.git	d78b780ae43fcf8c6b7c6505e6ffb4584281ceca	5	stamped (= upstream HEAD)
+ComfyUI-Custom-Scripts	https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git	aac13aa7ce35b07d43633c3bbe654a38c00d74f5	5,8	registry version 1.2.5
+rgthree-comfy	https://github.com/rgthree/rgthree-comfy.git	683836c46e898668936c433502504cc0627482c5	5,8,9	registry version 1.0.2604070017
+RES4LYF	https://github.com/ClownsharkBatwing/RES4LYF.git	7750bf7800b6ad9d670308a09989fc0c04c40cec	9	stamped in Wan; supplies res_2s, beta57, Film Grain
+ComfyUI-VideoHelperSuite	https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git	08e8df15db24da292d4b7f943c460dc2ab442b24	9	stamped in Wan
