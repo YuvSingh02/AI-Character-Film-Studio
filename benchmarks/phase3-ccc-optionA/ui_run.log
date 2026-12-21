@@ -1,0 +1,17 @@
+# editor console lines removed; full log in private HF phase3/ccc_optionA/evidence/run/ui_run.log
+19:06:26 system_stats ["main.py", "--listen", "127.0.0.1", "--port", "8388", "--disable-auto-launch"]
+19:06:31 editor up
+19:06:39 graph nodes after open: 451
+19:06:39 pressed Run
+19:06:39 job sent by editor: api nodes = 749
+19:11:40 running 301 s
+19:16:41 running 601 s
+19:21:41 running 902 s
+19:25:52 prompt d558e990-e1a0-4394-af87-eb645b436954 status "success" completed True
+19:25:52 output images: 51 elapsed s 1152
+
+# dry-load before the run (Run not pressed): 451 nodes, no toast, no missing inputs; rgthree "corrupt linking data" console warning (same as Mick's original)
+# job diff vs previous run (prompt_sent_by_editor.json from private HF phase3/ccc_original/evidence/run/):
+nodes 749 749 same ids True
+differing nodes: 1
+('2651:616', 'RandomNoise', {'noise_seed': (886, 2608003)})

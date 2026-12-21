@@ -13,6 +13,7 @@
 | 3 | RTX 6000 Ada (Vast.ai) | 0.14 h generation | ≈$0.09 | 0 GB | — | 8-image pilot 2b (hair isolation) |
 | 3 | RTX 6000 Ada (Vast.ai) | 0.39 h generation | ≈$0.25 | 0 GB | — | 20-image chain rerun (reconstructed reference chain) |
 | 3 | RTX 6000 Ada (Vast.ai) | 0.63 h generation (+ ~3 min dry loads) | ≈$0.43 | 0 GB (+101 MB Playwright Chromium) | — | Mick's CCC 4.01 working copy, 24 images, editor-queued |
+| 3 | RTX 6000 Ada (Vast.ai, instance 67171033) | ≈0.35 h restore + 0.32 h generation | ≈$0.44 | 37.4 GB re-download (same pinned models) | +37 GB | Restore + verification; Option A 24-image CCC run |
 | 1 | RTX 6000 Ada (Vast.ai) | ≈0.25 h of scripts (instance billed from ~06:20 UTC) | $0.654/h (≈$0.16 for the scripts; instance time billed separately) | 0 GB weights | ~15 GB code + packages | 2 runs, run 1 invalid (port clash) |
 
 ## Projected downloads (from Phase 0 audit)

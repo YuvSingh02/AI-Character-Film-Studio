@@ -1,5 +1,16 @@
 # Progress Log
 
+## Phase 3 — Option A run (2026-12-21) · status: **24 images, audited — awaiting owner decision**
+
+- **Change:** CLOSE-FRONT seed 886 → 2608003 only. Proven in both the working-copy diff and the editor-sent job diff (1 of 749 nodes differs).
+- **Pixels:** 7 passes changed (CLOSE-FRONT and the 6 that reference it); the other 17 are pixel-identical to the previous run. So the new instance reproduces the old one bit-exactly.
+- **Audit:** 12 PASS / 10 REVIEW / 2 REJECT = **50%** (previous run: 46%). CLOSE-FRONT moved REVIEW → PASS. BACKLIT, CLOSE-SAD and CLOSE-SMILE keep heavy freckling, which points to option C (STYLE wording and lighting); not tested.
+- **Evidence:**
+  - `docs/audit/phase3_ccc_optionA_audit.md`;
+  - `benchmarks/phase3-ccc-optionA/`;
+  - private HF `phase3/ccc_optionA/` (102 files, re-download verified).
+- No training.
+
 ## Restore on new instance 67171033 (2026-12-21) · status: **restored and verified, awaiting owner decision**
 
 - `restore_instance.sh --exact-lock` results:
