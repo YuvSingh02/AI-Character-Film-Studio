@@ -23,6 +23,7 @@ PASSES = [
      "prompt": "Extreme close-up of the character's frontal face against a plain white background, neutral expression, frontal view. The head fills the entire frame, face visible in detail. Match the exact same style, skin tone, hairstyle and facial proportions as the reference. No hands visible. Relaxed pose. Symmetrical front view looking directly into the camera."},
 ]
 DEVIATIONS = [
+    "D5 (only when --seeds is used) the pass's saved seed is replaced by the listed seeds to produce alternatives; nothing else changes.",
     "D1 STYLE field (#547) set to '' instead of its saved value 'A bavarian woman, pixar 3d animation, rendered in octane, stylized cg'. It is an [OPTIONAL] per-character input holding the creator's example; keeping it would stylise a photoreal character. Effect: with KJ JoinStringMulti, string_1='' gives the T-POSE prompt a leading '////' (as the original would with an empty field).",
     "D2 Input image (#535 LoadImage) = our approved master 09 instead of the creator's reference image (expected substitution).",
     "D3 Only the two anchor passes are run, via the ComfyUI API, not the full 24-pass graph. Each pass is rebuilt node-for-node from its subgraph (2779, 2651) with the saved widget values; ImageCollect/preview/save-to-dataset nodes are omitted (output only, no effect on pixels).",
@@ -99,7 +100,7 @@ def build(info, p):
         "latent": {"class_type": "EmptyFlux2LatentImage", "inputs": {"width": L(2903, 0), "height": L(2903, 1), "batch_size": 1}},
         "sca": {"class_type": "SamplerCustomAdvanced", "inputs": {"noise": L("noise"), "guider": L("guider"), "sampler": L("sampler"), "sigmas": L("sched"), "latent_image": L("latent")}},
         "dec": {"class_type": "VAEDecode", "inputs": {"samples": L("sca"), "vae": L(529)}},
-        "save": {"class_type": "SaveImage", "inputs": {"images": L("dec"), "filename_prefix": f"anchors/{p['name']}"}},
+        "save": {"class_type": "SaveImage", "inputs": {"images": L("dec"), "filename_prefix": f"anchors/{p.get('tag', p['name'])}"}},
         "save_face": {"class_type": "SaveImage", "inputs": {"images": L(562), "filename_prefix": "anchors/INPUT_FACE"}},
         "prompt_out": {"class_type": "PreviewAny", "inputs": {"source": L("join")}} if "PreviewAny" in info else None,
     }
@@ -119,6 +120,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI")
     ap.add_argument("--out", default=str(REPO / "character/anchors"))
+    ap.add_argument("--only", help="run only this pass, e.g. CLOSE-FRONT")
+    ap.add_argument("--seeds", help="comma-separated seeds replacing the pass's saved seed (one image per seed)")
+    ap.add_argument("--compare", nargs="*", default=[], help="extra 'label=path' tiles for the sheet (e.g. the original anchor)")
     a = ap.parse_args()
     comfy, out = Path(a.comfy), Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (comfy / "input/acfs").mkdir(parents=True, exist_ok=True)
@@ -140,9 +144,12 @@ def main():
             time.sleep(2)
         info = get(base + "/object_info")
         res, face = [], None
-        for p in PASSES:
+        todo = [p for p in PASSES if not a.only or p["name"] == a.only]
+        if a.seeds:
+            todo = [dict(todo[0], seed=int(x), tag=f"{todo[0]['name']}_s{x}") for x in a.seeds.split(",")]
+        for p in todo:
             g = build(info, p)
-            (out / f"api_{p['name']}.json").write_text(json.dumps(g, indent=2))
+            (out / f"api_{p.get('tag', p['name'])}.json").write_text(json.dumps(g, indent=2))
             t0 = time.time(); h = run(base, g)
             if h["status"].get("status_str") != "success":
                 raise SystemExit(f"{p['name']} failed: {json.dumps(h['status'])[:1500]}")
@@ -153,13 +160,16 @@ def main():
             if "prompt_out" in h["outputs"]:
                 joined = h["outputs"]["prompt_out"].get("text")
             r = dict(p, file=str(comfy / "output" / img["subfolder"] / img["filename"]), seconds=round(time.time() - t0, 1), joined_prompt=joined)
-            res.append(r); print(p["name"], r["seconds"], "s", flush=True)
+            res.append(r); print(p.get("tag", p["name"]), r["seconds"], "s", flush=True)
         # comparison sheet: master | T-POSE | CLOSE-FRONT | INPUT_FACE
         try:
             f = ImageFont.load_default(size=28)
         except TypeError:
             f = ImageFont.load_default()
-        tiles = [("F05 master 09", str(MASTER))] + [(r["name"], r["file"]) for r in res] + [("INPUT_FACE (CCC face ref)", face)]
+        if a.seeds:
+            tiles = [("INPUT_FACE (CCC face crop of 09)", face)] + [tuple(c.split("=", 1)) for c in a.compare] + [(r.get("tag", r["name"]), r["file"]) for r in res]
+        else:
+            tiles = [("F05 master 09", str(MASTER))] + [(r["name"], r["file"]) for r in res] + [("INPUT_FACE (CCC face ref)", face)]
         th, lab = 900, 46
         ims = [Image.open(p).convert("RGB") for _, p in tiles]
         ims = [im.resize((int(im.width * th / im.height), th)) for im in ims]
@@ -167,7 +177,7 @@ def main():
         sh = Image.new("RGB", (W, th + lab), (24, 24, 24)); d = ImageDraw.Draw(sh); x = 0
         for (t, _), im in zip(tiles, ims):
             sh.paste(im, (x, lab)); d.text((x + 8, 8), t, fill=(255, 210, 0), font=f); x += im.width + 20
-        sh.save(out / "anchors_sheet.jpg", quality=90)
+        sh.save(out / ("alts_sheet.jpg" if a.seeds else "anchors_sheet.jpg"), quality=90)
         (out / "manifest.json").write_text(json.dumps({"master": str(MASTER), "style": STYLE, "clothes": CLOTHES, "deviations": DEVIATIONS,
                                                        "input_face": face, "results": res}, indent=2))
         print("ANCHORS_OK")

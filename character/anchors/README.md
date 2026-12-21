@@ -1,4 +1,4 @@
-# CCC anchor references — T-POSE and CLOSE-FRONT (2026-12-21) · awaiting owner approval
+# CCC anchor references — T-POSE and CLOSE-FRONT (2026-12-21) · T-POSE **APPROVED**, CLOSE-FRONT: alternatives requested
 
 Script `scripts/generation/run_ccc_anchors.py` @ 6b580e8. Each anchor is CCC 4.01's own pass, rebuilt node-for-node
 from the original graph with the saved widget values; API prompts saved on the instance (`api_T-POSE.json`,
