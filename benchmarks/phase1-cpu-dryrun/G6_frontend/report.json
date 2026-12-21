@@ -1,0 +1,74 @@
+[
+  {
+    "workflow": "260713_MICKMUMPITZ_DATASET-TAGGER_1-5.json",
+    "ok": true,
+    "load_error": null,
+    "nodes_seen": 45,
+    "subgraphs_seen": 1,
+    "missing_node_types": [],
+    "missing_nodes_dialog": [],
+    "missing_models_dialog_info_only": [],
+    "prompt_posts": [],
+    "page_errors": []
+  },
+  {
+    "workflow": "260713_MICKMUMPITZ_IDEOGRAM_1-0.json",
+    "ok": true,
+    "load_error": null,
+    "nodes_seen": 64,
+    "subgraphs_seen": 0,
+    "missing_node_types": [],
+    "missing_nodes_dialog": [],
+    "missing_models_dialog_info_only": [],
+    "prompt_posts": [],
+    "page_errors": []
+  },
+  {
+    "workflow": "260713_MICKMUMPITZ_KREA-2-IMG_1-0.json",
+    "ok": true,
+    "load_error": null,
+    "nodes_seen": 18,
+    "subgraphs_seen": 0,
+    "missing_node_types": [],
+    "missing_nodes_dialog": [],
+    "missing_models_dialog_info_only": [],
+    "prompt_posts": [],
+    "page_errors": []
+  },
+  {
+    "workflow": "260713_MICKMUMPITZ_TAG-REVIEW-EDIT_1-0.json",
+    "ok": true,
+    "load_error": null,
+    "nodes_seen": 8,
+    "subgraphs_seen": 0,
+    "missing_node_types": [],
+    "missing_nodes_dialog": [],
+    "missing_models_dialog_info_only": [],
+    "prompt_posts": [],
+    "page_errors": []
+  },
+  {
+    "workflow": "260713_MICKMUMPITZ_WAN-2-2-VID_1-0.json",
+    "ok": true,
+    "load_error": null,
+    "nodes_seen": 37,
+    "subgraphs_seen": 0,
+    "missing_node_types": [],
+    "missing_nodes_dialog": [],
+    "missing_models_dialog_info_only": [],
+    "prompt_posts": [],
+    "page_errors": []
+  },
+  {
+    "workflow": "260720_MICKMUMPITZ_CCC_4-01_SMPL.json",
+    "ok": true,
+    "load_error": null,
+    "nodes_seen": 1074,
+    "subgraphs_seen": 24,
+    "missing_node_types": [],
+    "missing_nodes_dialog": [],
+    "missing_models_dialog_info_only": [],
+    "prompt_posts": [],
+    "page_errors": []
+  }
+]
