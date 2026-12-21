@@ -1,0 +1,141 @@
+{
+  "run": "CCC 4.01 working copy, queued in the ComfyUI editor",
+  "master": "character/approved/master_F05_s2603051.png",
+  "criteria": "same as docs/audit/phase3_pilot_audit.md",
+  "duplicates_excluded": 0,
+  "total": 24,
+  "counts": {
+    "PASS": 11,
+    "REVIEW": 11,
+    "REJECT": 2
+  },
+  "pass_rate": 0.458,
+  "pass_rate_face_visible": "9/21",
+  "baseline": {
+    "pilots_all_unique": "9/25 = 36%",
+    "pilots_best_per_scene": "9/20 = 45%",
+    "reject_rate": "7/25 = 28%"
+  },
+  "items": [
+    {
+      "id": "T-POSE",
+      "verdict": "PASS",
+      "reason": "Face shape, eyes, nose, brows and curls match master; A-pose as prompted; barefoot. Hands natural."
+    },
+    {
+      "id": "BACK-VIEW",
+      "verdict": "PASS",
+      "reason": "Face not visible (back view, as prompted); hair volume/colour and hip-waist proportions match. Leggings became jeans (CLOTHES is empty in CCC)."
+    },
+    {
+      "id": "CANYON",
+      "verdict": "PASS",
+      "reason": "Back view as prompted; hair and body proportions match; palms joined overhead (prompt: arms raised) - plausible. Jeans again."
+    },
+    {
+      "id": "CLOSE-PROFILE",
+      "verdict": "PASS",
+      "reason": "Profile matches master's nose and lip line; mild freckles, slightly older skin than master."
+    },
+    {
+      "id": "DECKCHAIR",
+      "verdict": "PASS",
+      "reason": "Recognisable identity, broad smile; hands and arm anatomy correct; hard sun as prompted."
+    },
+    {
+      "id": "FLYING",
+      "verdict": "PASS",
+      "reason": "Identity and proportions consistent; arms stretched as prompted. Face is ~70 px at native size; panel mottling is crop upscaling, not in the image."
+    },
+    {
+      "id": "FLYING-LAVA",
+      "verdict": "PASS",
+      "reason": "Prompt is 'leaning against a car at night' (group name is legacy). Face clean at native size (wavy pattern in panel = upscaling). Barefoot on street is odd but consistent with T-POSE."
+    },
+    {
+      "id": "FOREST",
+      "verdict": "PASS",
+      "reason": "Squat, hand on trunk, looking down as prompted; identity plausible; lighting realistic."
+    },
+    {
+      "id": "HIGH-ANGLE",
+      "verdict": "PASS",
+      "reason": "Surprised expression as prompted, identity strong; only a mild high angle."
+    },
+    {
+      "id": "PARK-SMOKE",
+      "verdict": "PASS",
+      "reason": "Strong identity match, natural smile, hands on sandwich correct."
+    },
+    {
+      "id": "SIDE-WALK",
+      "verdict": "PASS",
+      "reason": "Profile and curvy proportions consistent with master; walking pose natural."
+    },
+    {
+      "id": "CLOSE-FRONT",
+      "verdict": "REVIEW",
+      "reason": "Mick's seed 886 (not the approved 2608003). Same structure as master but much heavier freckling and rougher skin; face slightly longer. This is the reference for 5 close-up passes."
+    },
+    {
+      "id": "BACKLIT",
+      "verdict": "REVIEW",
+      "reason": "Eyes closed, backlit as prompted; identity plausible but heavy freckles and rough skin inherited from CLOSE-FRONT."
+    },
+    {
+      "id": "CLOSE-ANGRY",
+      "verdict": "REVIEW",
+      "reason": "Expression correct; skin strongly aged/blotchy, reads older than 23-28."
+    },
+    {
+      "id": "CLOSE-SAD",
+      "verdict": "REVIEW",
+      "reason": "Rainy street as prompted; very heavy blotchy freckles, wet skin, reads older; rain streaks over face."
+    },
+    {
+      "id": "CLOSE-SMILE",
+      "verdict": "REVIEW",
+      "reason": "Identity plausible; dense freckles and sun-weathered skin not present in master."
+    },
+    {
+      "id": "BEACH",
+      "verdict": "REVIEW",
+      "reason": "Pose and swimwear as prompted; face broader with squint; body plausible. Identity weaker than full-body studio shots."
+    },
+    {
+      "id": "BED",
+      "verdict": "REVIEW",
+      "reason": "Identity plausible with eyes closed; skin texture heavier and face reads older in moody light."
+    },
+    {
+      "id": "COFFEE",
+      "verdict": "REVIEW",
+      "reason": "No face (as prompted). Hands are large, wrinkled and masculine-looking for a 23-28 woman; finger count plausible; wristwatch added."
+    },
+    {
+      "id": "LOW-ANGLE",
+      "verdict": "REVIEW",
+      "reason": "Prompt is couch pose (legacy name). Face narrower, more angular than master."
+    },
+    {
+      "id": "OFFICE",
+      "verdict": "REVIEW",
+      "reason": "Looking at watch as prompted; looking down, nose looks longer, face older; identity uncertain."
+    },
+    {
+      "id": "SKY-LOOKUP",
+      "verdict": "REVIEW",
+      "reason": "Face upturned (unverifiable); torso and waist noticeably heavier than master."
+    },
+    {
+      "id": "NIGHTCLUB",
+      "verdict": "REJECT",
+      "reason": "Clear identity drift: thinner face, different nose, reads mid-30s. Beer bottle and hands fine."
+    },
+    {
+      "id": "RUNNING",
+      "verdict": "REJECT",
+      "reason": "Strained expression turns her into an older woman (40s look, deep lines). Same strain-drift pattern seen in pilots."
+    }
+  ]
+}

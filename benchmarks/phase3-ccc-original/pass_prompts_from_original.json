@@ -1,0 +1,74 @@
+{
+ "CLOSE-FRONT": [
+  "Extreme close-up of the character's frontal face against a plain white background, neutral expression, frontal view. The head fills the entire frame, face visible in detail. Match the exact same style, skin tone, hairstyle and facial proportions as the reference. No hands visible. Relaxed pose. Symmetrical front view looking directly into the camera."
+ ],
+ "BACKLIT": [
+  "A medium close-up: change the lighting to backlit lighting. Hard sunlight shines from behind, leaving the character's face in shadow. The character is meditating with closed eyes.\n\n"
+ ],
+ "FOREST": [
+  "The character squats in a forest in the evening. Low golden sunlight filters through the trees, casting long shadows across the ground. The character touches a tree trunk with one hand and looks down at a frog on the ground. Keep the exact same style, skin tone, hairstyle and clothing as the reference. Do not change the character's appearance."
+ ],
+ "DECKCHAIR": [
+  "The character is laying on a cozy deck chair in a modern luxury apartment. The character has a smile on their face. The sunlight creates hard shadows. Wooden floor. "
+ ],
+ "CLOSE-SMILE": [
+  "A close-up in front of a white background: make the character smile with an open mouth. Do not change the appearance, style or facial structure. Keep the character perfectly consistent. \n\nChange the white background to a sunny flower field with alpine mountains. Adjust the lighting: one side of the face is lit by strong sunlight, the other side is dark."
+ ],
+ "SKY-LOOKUP": [
+  "A full body wide shot of the character looking up into the sky. The sky fills the background. Do not change the appearance, style or facial structure. Keep the character perfectly consistent. Dramatic lighting. Hands on the hips. Surrounded by office buildings. Completely change the perspective.\n\nFULL BODY VISIBLE, SHOES VISIBLE"
+ ],
+ "PARK-SMOKE": [
+  "The character is sitting on a bench in a park, holding a sandwich. Wide shot."
+ ],
+ "CLOSE-SAD": [
+  "A close-up in front of a moody rainy city street: make the character have a sad expression. Do not change the appearance, style or facial structure. Keep the character perfectly consistent."
+ ],
+ "HIGH-ANGLE": [
+  "A high angle wide shot of the character. Make the character surprised. Do not change the appearance, style or facial structure. Keep the character perfectly consistent. Change the mouth to match the surprised expression. Completely change the perspective."
+ ],
+ "BED": [
+  "A frontal high angle close-up view of the character laying in a relaxed pose in a modern hotel room bed, wearing an oversized white t-shirt. Dark moody evening lighting. The character has the eyes closed. "
+ ],
+ "SIDE-WALK": [
+  "Show this character walking relaxed from the right side of the image to the left side in a white studio, medium shot.\n\nFULL BODY PORTRAIT SIDE VIEW"
+ ],
+ "BACK-VIEW": [
+  "Turn the character around to create a back view. Relaxed pose, arms hanging down. Show this exact character in a full body pose from the back.\n\nThe background is neutral white.\n\nFULL BODY BACK VIEW OF THE CHARACTER\n\n(character specific: no chain visible)"
+ ],
+ "OFFICE": [
+  "The character is sitting on an office chair in front of a giant marble table in a big office meeting room.\n\nThe character is looking at their watch. Use the character from the reference image.\n\nMedium shot. Behind the window the London skyline is visible. The image is captured at midday with a neutral gray cloudy sky."
+ ],
+ "FLYING": [
+  "The character is flying in the sky, with the arms stretched away from the body. Neutral, confident expression."
+ ],
+ "NIGHTCLUB": [
+  "Candid scene of the character in front of a night club. The character holds a bottle of beer. The background is dark. Match style, skin, hairstyle and clothes exactly. Completely change the perspective to a medium shot showing the upper body of the character. Change the character's arm position to make them realistically hold the beer bottle."
+ ],
+ "CLOSE-ANGRY": [
+  "A close-up in front of a white background: make the character scream with an open mouth and a furious, angry expression. Do not change the appearance, style or facial structure from the reference. Keep the character perfectly consistent."
+ ],
+ "CLOSE-PROFILE": [
+  "Extreme close-up, side profile portrait of the character against a plain white background. Neutral relaxed pose. The head and shoulders fill the entire frame. The character faces left in a 90-degree profile, so only one side of the face is visible.\n\nThe character's arms hang loosely at their sides."
+ ],
+ "RUNNING": [
+  "A medium close-up of the character running stressed in an abandoned industrial site after sunset.\n\nShow this exact character. Match style, skin, hairstyle and face. Do not change the character. Change the character's pose to running in a dynamic pose.\n\nThe last red glow can be seen on the horizon. The environment looks dark and dangerous."
+ ],
+ "LOW-ANGLE": [
+  "A full body wide shot: The character lying on a cozy couch in a model pose, the head is resting on the hand. soft backlighting from bright windows with soft white curtains. Soft haze. The couch is modern and clean. Full body pose, laying in the side."
+ ],
+ "COFFEE": [
+  "Close up of the character's hands holding a fresh cup of coffee. The hands and cup fill the image. The paper cup is open and the coffee is steaming hot. The character's upper body fills the background."
+ ],
+ "T-POSE": [
+  "Show this exact character in a full body pose in front of a neutral white background. The character is standing full body in a frontal A-pose, looking into the camera with a neutral expression and closed mouth. A full body view from head to feet. Force the character into an A-pose.\n\nCamera full body portrait"
+ ],
+ "FLYING-LAVA": [
+  "A wide shot of the character in a full body pose leaning against a car in a natural pose at night. Clean reflections on the car reflect the scene. "
+ ],
+ "CANYON": [
+  "A back view of the character overlooking a national park canyon. Raising the arms above the head. Arms raised above the head. "
+ ],
+ "BEACH": [
+  "The character is sitting on a rock at the beach. Wearing swimming clothes, swimwear, exposed skin. Waves splash in the background. The character is completely wet. "
+ ]
+}

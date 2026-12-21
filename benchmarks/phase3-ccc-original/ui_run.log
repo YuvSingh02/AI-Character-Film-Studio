@@ -1,0 +1,26 @@
+# run (editor console lines removed; full log in private HF backup phase3/ccc_original/evidence/run/ui_run.log)
+10:42:47 system_stats ["main.py", "--listen", "127.0.0.1", "--port", "8388", "--disable-auto-launch"]
+10:42:53 editor up
+10:43:01 graph nodes after open: 451
+10:43:01 pressed Run
+10:43:01 job sent by editor: api nodes = 749
+10:48:02 running 301 s
+10:53:03 running 601 s
+10:58:04 running 902 s
+11:03:04 running 1203 s
+11:08:05 running 1504 s
+11:13:06 running 1804 s
+11:18:07 running 2105 s
+11:20:47 prompt 41b712d3-408b-4714-a268-7fc80bdf0f8e status "success" completed True
+11:20:47 output images: 51 elapsed s 2266
+
+# attempt 1 (10:40) - nothing queued: the locator matched a hidden legacy "Queue Prompt" button; Playwright timed out after 30 s
+10:40:45 system_stats ["main.py", "--listen", "127.0.0.1", "--port", "8388", "--disable-auto-launch"]
+10:40:51 editor up
+10:40:59 graph nodes after open: 451
+(TimeoutError: Locator.click: element is not visible - see private backup run_attempt1_not_queued/run_stdout.log)
+
+# dry runs (load only, Run not pressed)
+10:36:44 original (untouched) : 451 nodes; rgthree warns "corrupt linking data"; toast "Some nodes are missing required inputs" (Load Image: creator's sample file absent)
+10:37:59 working copy v1 (acfs/master...): 451 nodes; same rgthree warning; same toast (Load Image: subfolder path not in the editor's list)
+10:40:08 working copy v2 (master at input/ top level): 451 nodes; no toast; no missing inputs
