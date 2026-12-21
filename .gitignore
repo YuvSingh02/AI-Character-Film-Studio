@@ -53,3 +53,5 @@ character/audit/regions/
 character/anchors/*.png
 character/chain/*.png
 character/chain/audit/panels/
+character/ccc_original/*.png
+character/ccc_original/audit/panels/
