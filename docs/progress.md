@@ -1,5 +1,18 @@
 # Progress Log
 
+## Phase 3 — Mick's original CCC 4.01 run (2026-12-21) · status: **24 images done, audited — awaiting owner decision**
+
+- **Workflow:** a working copy of CCC 4.01 with only two values changed (input image → F05 master; STYLE → photoreal sentence). Proof: `workflows/working/README.md`.
+- **How it ran:** queued through the real ComfyUI editor via headless Chromium inside the GPU box (`scripts/generation/run_ccc_original_ui.py`). No tunnel was opened and Vast's install was untouched. The editor sent a 749-node job with Mick's seeds unchanged.
+- **Result:** success, 24/24 images in 2,266 s. Evidence: `benchmarks/phase3-ccc-original/`. Full job, history and PNGs: private HF `phase3/ccc_original/`.
+- **Strict audit:** 11 PASS / 11 REVIEW / 2 REJECT = **46%** PASS, 8% REJECT. The pilot baseline was 36% PASS and 28% REJECT, but the scene sets differ. Details: `docs/audit/phase3_ccc_original_audit.md`.
+- **Main finding:** close-ups inherit heavy freckling and aged skin from Mick's CLOSE-FRONT (seed 886), not the approved 2608003.
+- **Incidents:**
+  - the Load Image path needed a top-level file (same image);
+  - the first Run click hit a hidden button, so nothing was queued;
+  - the rgthree link warning also appears on the untouched original.
+- **Not done:** training; further generation; audit of the 20-image chain rerun (paused by owner).
+
 ## Phase 3 — CCC anchor references (2026-12-21) · status: **T-POSE approved; 4 CLOSE-FRONT alternatives awaiting choice**
 
 **Update:** owner approved T-POSE and asked for 4 CLOSE-FRONT alternatives (seeds 2608001–4, settings otherwise original). Recommendation: 2608003 (closest age, skin, hair colour), runner-up 2608001 (closest face shape). `character/anchors/close_front_alts/`. ≈ $0.05.
