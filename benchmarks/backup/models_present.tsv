@@ -1,0 +1,7 @@
+diffusion_models/flux-2-klein-9b-fp8.safetensors	9433061528
+diffusion_models/krea2_turbo_fp8_scaled.safetensors	13141730784
+loras/Flux2-Klein-9B-consistency-V2.safetensors	331379608
+text_encoders/qwen3vl_4b_fp8_scaled.safetensors	5242467968
+text_encoders/qwen_3_8b_fp8mixed.safetensors	8664848742
+vae/flux2-vae.safetensors	336213556
+vae/wan_2.1_vae.safetensors	253815318

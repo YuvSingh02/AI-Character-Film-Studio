@@ -34,7 +34,10 @@ Also open: whether to finish the paused chain-rerun audit.
     - repo-ignored PNGs and panels;
     - logs;
     - `env/` (exact `uv pip freeze`, versions, node commits).
-    - `MANIFEST.sha256.json` lists the SHA-256 of every file. The verification result is in `benchmarks/backup/backup_report.json`.
+    - `MANIFEST.sha256.json` lists the SHA-256 of every file.
+    - **Verified 2026-12-21:** 611 files, 714 MB; HF LFS hashes 450/450; full re-download 610/611. The one mismatch is the backup's own growing log; its final copy is in the supplement.
+  - `backup/instance-2026-12-21-supplement/`: the Phase 1 evidence tarball and the final logs. 10/10 verified.
+  - Details: `benchmarks/backup/README.md`.
   - Earlier uploads: the master PNG (sha256 7b497080…4538) and `phase3/ccc_original/` (the CCC run evidence and 24 PNGs).
 - **Not backed up on purpose:** model weights (public, SHA-256 pinned, re-downloaded by the restore script) and virtual environments (rebuilt from pins).
 
@@ -46,6 +49,7 @@ Also open: whether to finish the paused chain-rerun audit.
    ```
    git clone https://github.com/YuvSingh02/AI-Character-Film-Studio.git /workspace/acfs
    bash /workspace/acfs/scripts/setup/restore_instance.sh --exact-lock
+   # restore_instance.sh skips the one known-stale entry (workspace_logs/backup_run.log); see benchmarks/backup/README.md
    ```
    The script:
    - rebuilds ComfyUI v0.28.2 and the 15 pinned node packs with torch 2.13.0+cu130;

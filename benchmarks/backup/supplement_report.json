@@ -1,0 +1,17 @@
+{
+ "prefix": "backup/instance-2026-12-21-supplement",
+ "files": 10,
+ "bad": [],
+ "manifest": {
+  "acfs-env/acfs-phase1-evidence.tar.gz": {"sha256": "fa17ab9512f1ab62936736b7ae1a4b6cb5cfbaee16f050d2bdb2db2885ace889", "bytes": 2018987},
+  "workspace_logs/backup_run.log": {"sha256": "4aa5dfa962742b81cc9ce40c4ce76e7816f88b7ce53a5f610d1153733f73f3af", "bytes": 22771},
+  "workspace_logs/verify_run.log": {"sha256": "f61c25dcbf81e382deb94535fe8f175f02124cffff5ee2632869e5acde861156", "bytes": 33115},
+  "workspace_logs/instance-evidence/backup_report_first_pass.json": {"sha256": "46de39833153057b5a65212903eb0edb3b67894cbef616c9b97c2c9548463733", "bytes": 295},
+  "benchmarks_backup/backup_report.json": {"sha256": "d0a7d7fd4ffbb1317a0a8343c6459ac97631c3b45c7da45a3871e5aef9a9cd7c", "bytes": 461},
+  "benchmarks_backup/comfyui_venv_pip_freeze.txt": {"sha256": "eeaa8b82ab4b6d88b439cb31e056b4fa350b4e44cb3f4ba68514c3977e48acec", "bytes": 4136},
+  "benchmarks_backup/versions.txt": {"sha256": "36a80c827d2a1a9d570783f6e73db0f27a56aadfe0fbb32546e2f97229b14cef", "bytes": 282},
+  "benchmarks_backup/custom_nodes_commits.tsv": {"sha256": "b51ebc89eeb6b9787d23d216aac8256003152a823e71bcffa1df0dafdd2a2b44", "bytes": 1605},
+  "benchmarks_backup/models_present.tsv": {"sha256": "619ee07dab6b0d06979aba06a5cda0168919ea44741b0900291292515d977add", "bytes": 371},
+  "benchmarks_backup/MANIFEST.sha256.json": {"sha256": "9eb2876461f45b7b2d7d9652e45c04ee3575e1e4dd3fe0c5b3db798933a62611", "bytes": 99275}
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "repo": "yuvraj1205/ai-character-film-studio-private",
+  "repo_private": true,
+  "prefix": "backup/instance-2026-12-21",
+  "files": 611,
+  "bytes": 714390709,
+  "hf_lfs_sha256_match": 450,
+  "hf_lfs_sha256_mismatch": [],
+  "hf_non_lfs_files": 161,
+  "not_listed_on_hf": [],
+  "redownload_missing": [],
+  "redownload_hash_mismatch": [
+    "workspace_logs/backup_run.log"
+  ],
+  "remote_manifest_equals_local": true,
+  "verified_utc": "2026-12-21T11:56:37Z"
+}

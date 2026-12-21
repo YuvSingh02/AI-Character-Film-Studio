@@ -1,0 +1,7 @@
+date_utc: 2026-12-21T11:50:28Z
+python: Python 3.13.18
+torch: 2.13.0+cu130 13.0
+driver/gpu: 595.99.02, NVIDIA RTX 6000 Ada Generation, 49140 MiB
+comfyui: 306af3a 306af3a8771a8232d26bd20acbfc6b07f862ad2b
+playwright: Version: 1.49.1
+repo HEAD: f2bb6852b0e0e2535e554e54ed3b70c4881b8689

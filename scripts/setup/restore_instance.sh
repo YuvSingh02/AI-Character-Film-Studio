@@ -104,7 +104,8 @@ def sha(p):
     with open(p, "rb") as f:
         for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
     return h.hexdigest()
-bad = [r for r, v in man.items() if not (d / r).exists() or sha(d / r) != v["sha256"]]
+STALE = {"workspace_logs/backup_run.log"}  # backup's own log, hashed while still being written (benchmarks/backup/README.md)
+bad = [r for r, v in man.items() if r not in STALE and (not (d / r).exists() or sha(d / r) != v["sha256"])]
 print("downloaded", len(man), "files; bad:", len(bad))
 assert not bad, bad[:20]
 dest = {"comfyui/output": "$COMFY/output", "comfyui/input": "$COMFY/input", "comfyui/user": "$COMFY/user",
@@ -115,7 +116,7 @@ for rel in man:
         if rel.startswith(k + "/"):
             t = Path(root) / rel[len(k) + 1:]; t.parent.mkdir(parents=True, exist_ok=True)
             if not t.exists(): shutil.copy2(d / rel, t)
-            assert sha(t) == man[rel]["sha256"], ("restored file differs", t)
+            assert rel in STALE or sha(t) == man[rel]["sha256"], ("restored file differs", t)
             n += 1
 print("RESTORED_AND_VERIFIED", n)
 PY
