@@ -1,0 +1,29 @@
+{
+  "status": "DRAFT - awaiting owner review, nothing generated",
+  "notes": "Fictional adults only. No real person, celebrity or brand is named or intended. Each description fixes the permanent identity (face, eyes, hair, skin, build). Framing, clothing, light and background are identical for all 12 so the candidates differ only in identity.",
+  "shared_template": "Photorealistic waist-up photograph of {identity} Facing the camera straight on with a calm, neutral expression, looking directly into the lens, arms relaxed at the sides. Wearing a plain {shirt} crew-neck t-shirt. Soft even daylight from a large window on the left, plain light grey wall behind. Natural skin texture with visible pores, fine lines and small imperfections, no retouching, no beauty filter, no makeup glow. Shot on a 50mm lens at f/4, sharp focus on the eyes, true-to-life colour.",
+  "settings": {
+    "workflow": "workflows/working/260713_MICKMUMPITZ_KREA-2-IMG_1-0__phase2-candidates.json (changes listed in workflows/working/README.md)",
+    "unet": "krea2_turbo_fp8_scaled.safetensors",
+    "clip": "qwen3vl_4b_fp8_scaled.safetensors (type krea2)",
+    "vae": "wan_2.1_vae.safetensors",
+    "character_lora": "bypassed (node #28, mode 4)",
+    "sampler": "unchanged from original: 10 steps, cfg 1, er_sde, simple, denoise 1",
+    "resolution": "unchanged from original: 1920x1080 (see open question in progress.md)",
+    "seed_policy": "fixed seed per candidate, listed below"
+  },
+  "candidates": [
+    {"id": "C01", "seed": 260201, "shirt": "white", "identity": "a fictional woman in her late twenties with deep brown skin, an oval face with high cheekbones, close-cropped natural coily black hair, dark brown almond-shaped eyes, a small gap between her front teeth, and a slim athletic build."},
+    {"id": "C02", "seed": 260202, "shirt": "charcoal grey", "identity": "a fictional man in his mid-thirties of East Asian appearance with light skin, a sharp angular jawline, dark brown monolid eyes, short black hair with a neat undercut, faint old acne marks on his cheeks, and a lean build."},
+    {"id": "C03", "seed": 260203, "shirt": "navy blue", "identity": "a fictional woman in her early forties with very pale skin covered in dense freckles, shoulder-length wavy copper-red hair, green-grey eyes, a slightly crooked nose, and a sturdy medium build."},
+    {"id": "C04", "seed": 260204, "shirt": "olive green", "identity": "a fictional man in his late twenties of South Asian appearance with warm medium-brown skin, thick wavy black hair, a full neatly trimmed black beard, hazel-brown eyes under strong dark eyebrows, and broad shoulders."},
+    {"id": "C05", "seed": 260205, "shirt": "black", "identity": "a fictional woman in her mid-thirties with olive-tan skin, long straight dark brown hair with a centre parting, warm brown eyes, a small mole just above the left corner of her upper lip, and a curvy build."},
+    {"id": "C06", "seed": 260206, "shirt": "light blue", "identity": "a fictional man in his early fifties with olive Mediterranean skin, short salt-and-pepper hair receding at the temples, deep-set dark brown eyes, pronounced laugh lines, a heavy brow, and a stocky build."},
+    {"id": "C07", "seed": 260207, "shirt": "cream", "identity": "a fictional woman in her mid-twenties of East Asian appearance with light skin, a round face, a straight chin-length black bob with blunt bangs, dark brown eyes, a faint beauty mark under her right eye, and a petite build."},
+    {"id": "C08", "seed": 260208, "shirt": "white", "identity": "a fictional man in his early thirties with dark brown skin, a clean-shaven head, a short boxed black beard, dark brown eyes, a thin pale scar crossing his left eyebrow, and a tall muscular build."},
+    {"id": "C09", "seed": 260209, "shirt": "rust orange", "identity": "a fictional woman in her late thirties of mixed heritage with light brown skin, a large volume of tight dark-blonde curls, amber-brown eyes, a scatter of freckles across her nose, a wide smile line, and a tall frame."},
+    {"id": "C10", "seed": 260210, "shirt": "heather grey", "identity": "a fictional man in his mid-twenties with fair skin, messy sandy-blond hair, pale blue eyes, light stubble, a narrow face with a prominent nose bridge, and a lanky build."},
+    {"id": "C11", "seed": 260211, "shirt": "burgundy", "identity": "a fictional woman in her late forties of Southeast Asian appearance with medium golden-brown skin, long black hair with grey streaks tied in a low ponytail, dark brown eyes with faint crow's feet, a soft jawline, and an average build."},
+    {"id": "C12", "seed": 260212, "shirt": "forest green", "identity": "a fictional man in his late thirties of Pacific Islander appearance with warm brown skin, long dark wavy hair tied back, a broad nose, dark brown eyes, a short dark beard, and a large powerful build."}
+  ]
+}
