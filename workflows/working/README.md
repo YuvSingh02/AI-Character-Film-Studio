@@ -15,3 +15,17 @@ Copy of the original Krea 2 workflow with only these changes:
 | #20 SaveImage | filename_prefix | `krea_2pass` | `phase2/<nn>_<id>_s<seed>` | output naming |
 
 Everything else (10 steps, cfg 1, er_sde, simple, qwen3vl_4b_fp8_scaled, wan_2.1_vae, ImageAddNoise 0.02) is unchanged.
+
+## 260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal.json (Phase 3, CCC original run)
+
+Copy of `workflows/original/260720_MICKMUMPITZ_CCC_4-01_SMPL.json` (sha256 4b91031e…2668) with exactly two values changed,
+approved by the user on 2026-12-21:
+
+| Node | Field | Original | Working copy |
+|---|---|---|---|
+| #535 LoadImage | image | `ChatGPT Image Jul 6, 2026, 06_08_48 PM.png` (creator's sample) | `acfs/master_F05_s2603051.png` (approved master) |
+| #547 StringConstantMultiline (STYLE) | text | `A bavarian woman, pixar 3d animation, rendered in octane, stylized cg` | `Photorealistic photograph, natural human skin texture, realistic anatomy.` |
+
+A structural diff over the whole JSON reports only `/nodes[336]/widgets_values[0]` (#535) and `/nodes[443]/widgets_values[0]` (#547).
+The file is re-serialized with 2-space indentation; whitespace aside, every other node, link, subgraph, seed, resolution and model is the original.
+It is loaded and queued in the ComfyUI editor, not converted by any script of ours.
