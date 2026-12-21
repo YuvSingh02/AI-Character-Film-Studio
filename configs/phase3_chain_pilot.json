@@ -1,0 +1,365 @@
+{
+  "status": "Phase 3 chain rerun (owner brief 2026-12-21): the same 20 pilot scenes (pilot 1 P01-P12 + pilot 2 Q01-Q08 as originally briefed) with CCC 4.01's reference chain. Prompts (incl. the identity suffix used then), seeds, sizes and scheduler identical to the pilots.",
+  "anchors": {
+    "T-POSE": "approved, seed 1082606183814284",
+    "CLOSE-FRONT": "approved, seed 2608003",
+    "INPUT_FACE": "CCC AutoCropFaces(1,3,0.45,0,50,1:1)+ImageResizeKJv2 512 pad of master 09",
+    "INPUT_IMAGE": "master 09"
+  },
+  "mapping_rule": "Derived from CCC's 24 passes: face close-ups -> CLOSE-FRONT; full-body/wide/action/dramatic -> T-POSE; indoor/medium/seated/lying/walking -> INPUT_IMAGE; INPUT_FACE added to all. Scenes whose prompt is a CCC prompt use that pass's exact references (mapping_exact=true).",
+  "shots": [
+    {
+      "id": "P01",
+      "group": "angle",
+      "name": "front",
+      "w": 832,
+      "h": 1248,
+      "seed": 2606001,
+      "ccc": "#2827 T/A-pose front (verbatim)",
+      "prompt": "Show this exact character in a full body pose in front of a neutral white background. The character is standing full body in a frontal A-pose, looking into the camera with a neutral expression and closed mouth. A full body view from head to feet. Force the character into an A-pose.\n\nCamera full body portrait",
+      "before_run": "pilot",
+      "primary": "INPUT_IMAGE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "T-POSE pass (#2827, same prompt)",
+      "mapping_exact": true,
+      "full_prompt": "Show this exact character in a full body pose in front of a neutral white background. The character is standing full body in a frontal A-pose, looking into the camera with a neutral expression and closed mouth. A full body view from head to feet. Force the character into an A-pose.\n\nCamera full body portrait\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P02",
+      "group": "angle",
+      "name": "left profile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2606002,
+      "ccc": "#2773 side profile (verbatim)",
+      "prompt": "Extreme close-up, side profile portrait of the character against a plain white background. Neutral relaxed pose. The head and shoulders fill the entire frame. The character faces left in a 90-degree profile, so only one side of the face is visible.\n\nThe character's arms hang loosely at their sides.",
+      "before_run": "pilot",
+      "primary": "CLOSE-FRONT",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "CLOSE-PROFILE (#2773, same prompt)",
+      "mapping_exact": true,
+      "full_prompt": "Extreme close-up, side profile portrait of the character against a plain white background. Neutral relaxed pose. The head and shoulders fill the entire frame. The character faces left in a 90-degree profile, so only one side of the face is visible.\n\nThe character's arms hang loosely at their sides.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P03",
+      "group": "angle",
+      "name": "right profile",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2606003,
+      "ccc": "#2773 with 'left' -> 'right'",
+      "prompt": "Extreme close-up, side profile portrait of the character against a plain white background. Neutral relaxed pose. The head and shoulders fill the entire frame. The character faces right in a 90-degree profile, so only one side of the face is visible.\n\nThe character's arms hang loosely at their sides.",
+      "before_run": "pilot",
+      "primary": "CLOSE-FRONT",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "CLOSE-PROFILE (#2773, mirrored)",
+      "mapping_exact": true,
+      "full_prompt": "Extreme close-up, side profile portrait of the character against a plain white background. Neutral relaxed pose. The head and shoulders fill the entire frame. The character faces right in a 90-degree profile, so only one side of the face is visible.\n\nThe character's arms hang loosely at their sides.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P04",
+      "group": "angle",
+      "name": "three-quarter",
+      "w": 832,
+      "h": 1248,
+      "seed": 2606004,
+      "ccc": "new",
+      "prompt": "Medium shot of the character from the waist up against a plain light grey background. Her body is turned 45 degrees to the left in a three-quarter view while her face is turned toward the camera, relaxed neutral expression. Soft natural studio light.",
+      "before_run": "pilot",
+      "primary": "INPUT_IMAGE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "medium studio shot ~ OFFICE/COFFEE group",
+      "mapping_exact": false,
+      "full_prompt": "Medium shot of the character from the waist up against a plain light grey background. Her body is turned 45 degrees to the left in a three-quarter view while her face is turned toward the camera, relaxed neutral expression. Soft natural studio light.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P05",
+      "group": "angle",
+      "name": "high angle",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2606005,
+      "ccc": "new",
+      "prompt": "High-angle shot: the camera looks down on the character from above as she stands in a bright minimalist room with a light wooden floor. She looks up into the lens with a calm expression. Upper body and face clearly visible, natural daylight.",
+      "before_run": "pilot",
+      "primary": "T-POSE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "HIGH-ANGLE (#2781)",
+      "mapping_exact": false,
+      "full_prompt": "High-angle shot: the camera looks down on the character from above as she stands in a bright minimalist room with a light wooden floor. She looks up into the lens with a calm expression. Upper body and face clearly visible, natural daylight.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P06",
+      "group": "angle",
+      "name": "low angle",
+      "w": 832,
+      "h": 1248,
+      "seed": 2606006,
+      "ccc": "#2780 low wide shot (shortened)",
+      "prompt": "A full body low-angle shot from near the ground looking up at the character standing confidently on a city street with office buildings behind her and the sky filling the background. Hands on the hips. Do not change the appearance, style or facial structure. Completely change the perspective.",
+      "before_run": "pilot",
+      "primary": "T-POSE",
+      "extra_refs": [
+        "INPUT_FACE",
+        "INPUT_IMAGE"
+      ],
+      "ccc_analogue": "SKY-LOOKUP (#2780, shortened prompt)",
+      "mapping_exact": true,
+      "full_prompt": "A full body low-angle shot from near the ground looking up at the character standing confidently on a city street with office buildings behind her and the sky filling the background. Hands on the hips. Do not change the appearance, style or facial structure. Completely change the perspective.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P07",
+      "group": "emotion",
+      "name": "happy",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2606007,
+      "ccc": "#2772 close front + emotion",
+      "prompt": "Close-up of the character's face against a plain white background, laughing happily with a big genuine smile showing her teeth and crinkled eyes. The head fills most of the frame. Match the exact same style, skin tone, hairstyle and facial proportions as the reference.",
+      "before_run": "pilot",
+      "primary": "CLOSE-FRONT",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "CLOSE-SMILE (#2750)",
+      "mapping_exact": false,
+      "full_prompt": "Close-up of the character's face against a plain white background, laughing happily with a big genuine smile showing her teeth and crinkled eyes. The head fills most of the frame. Match the exact same style, skin tone, hairstyle and facial proportions as the reference.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P08",
+      "group": "emotion",
+      "name": "angry",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2606008,
+      "ccc": "#2770 angry (verbatim)",
+      "prompt": "A close-up in front of a white background: make the character scream with an open mouth and a furious, angry expression. Do not change the appearance, style or facial structure from the reference. Keep the character perfectly consistent.",
+      "before_run": "pilot",
+      "primary": "CLOSE-FRONT",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "CLOSE-ANGRY (#2770, same prompt)",
+      "mapping_exact": true,
+      "full_prompt": "A close-up in front of a white background: make the character scream with an open mouth and a furious, angry expression. Do not change the appearance, style or facial structure from the reference. Keep the character perfectly consistent.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P09",
+      "group": "emotion",
+      "name": "sad",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2606009,
+      "ccc": "#2772 close front + emotion",
+      "prompt": "Close-up of the character's face against a plain white background with a sad, sorrowful expression: downturned mouth, glistening eyes looking slightly down, brows drawn together. The head fills most of the frame. Match the exact same style, skin tone, hairstyle and facial proportions as the reference.",
+      "before_run": "pilot",
+      "primary": "CLOSE-FRONT",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "CLOSE-SAD (#2749)",
+      "mapping_exact": false,
+      "full_prompt": "Close-up of the character's face against a plain white background with a sad, sorrowful expression: downturned mouth, glistening eyes looking slightly down, brows drawn together. The head fills most of the frame. Match the exact same style, skin tone, hairstyle and facial proportions as the reference.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P10",
+      "group": "emotion",
+      "name": "surprised",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2606010,
+      "ccc": "#2772 close front + emotion",
+      "prompt": "Close-up of the character's face against a plain white background with a surprised expression: wide-open eyes, raised eyebrows and mouth open in an O shape. The head fills most of the frame. Match the exact same style, skin tone, hairstyle and facial proportions as the reference.",
+      "before_run": "pilot",
+      "primary": "CLOSE-FRONT",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "close-up emotion group (CLOSE-*)",
+      "mapping_exact": false,
+      "full_prompt": "Close-up of the character's face against a plain white background with a surprised expression: wide-open eyes, raised eyebrows and mouth open in an O shape. The head fills most of the frame. Match the exact same style, skin tone, hairstyle and facial proportions as the reference.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P11",
+      "group": "pose",
+      "name": "sitting",
+      "w": 1248,
+      "h": 832,
+      "seed": 2606011,
+      "ccc": "#2768 office (verbatim)",
+      "prompt": "The character is sitting on an office chair in front of a giant marble table in a big office meeting room.\n\nThe character is looking at their watch. Use the character from the reference image.\n\nMedium shot. Behind the window the London skyline is visible. The image is captured at midday with a neutral gray cloudy sky.",
+      "before_run": "pilot",
+      "primary": "INPUT_IMAGE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "OFFICE (#2768, same prompt)",
+      "mapping_exact": true,
+      "full_prompt": "The character is sitting on an office chair in front of a giant marble table in a big office meeting room.\n\nThe character is looking at their watch. Use the character from the reference image.\n\nMedium shot. Behind the window the London skyline is visible. The image is captured at midday with a neutral gray cloudy sky.\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "P12",
+      "group": "pose",
+      "name": "walking",
+      "w": 1248,
+      "h": 832,
+      "seed": 2606012,
+      "ccc": "#2849 walking side (verbatim)",
+      "prompt": "Show this character walking relaxed from the right side of the image to the left side in a white studio, medium shot.\n\nFULL BODY PORTRAIT SIDE VIEW",
+      "before_run": "pilot",
+      "primary": "INPUT_IMAGE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "SIDE-WALK (#2849, same prompt)",
+      "mapping_exact": true,
+      "full_prompt": "Show this character walking relaxed from the right side of the image to the left side in a white studio, medium shot.\n\nFULL BODY PORTRAIT SIDE VIEW\n\nShow this exact character from the reference image. Match the exact same face, facial proportions, skin tone, skin texture and curly hairstyle. Do not change the character. Photorealistic photograph with natural skin texture."
+    },
+    {
+      "id": "Q01",
+      "name": "street ponytail walk",
+      "w": 832,
+      "h": 1248,
+      "seed": 2607001,
+      "challenge": "new hairstyle + full body + motion + golden-hour backlight",
+      "prompt": "Full body shot of the character walking toward the camera on a busy city sidewalk at golden hour, low sun behind her creating a warm rim light. Her curly hair is pulled back into a high ponytail. She wears a light-blue denim jacket over a black crop top, high-waisted straight-leg jeans and white sneakers, a small shoulder bag. Natural mid-stride walking pose, relaxed smile. Shot from about four metres away on a 50mm lens.",
+      "before_run": "pilot2",
+      "primary": "T-POSE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "RUNNING/NIGHTCLUB group (full-body action outdoors)",
+      "mapping_exact": false,
+      "full_prompt": "Full body shot of the character walking toward the camera on a busy city sidewalk at golden hour, low sun behind her creating a warm rim light. Her curly hair is pulled back into a high ponytail. She wears a light-blue denim jacket over a black crop top, high-waisted straight-leg jeans and white sneakers, a small shoulder bag. Natural mid-stride walking pose, relaxed smile. Shot from about four metres away on a 50mm lens.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    },
+    {
+      "id": "Q02",
+      "name": "cafe low bun",
+      "w": 1248,
+      "h": 832,
+      "seed": 2607002,
+      "challenge": "updo + seated + hands holding object + three-quarter angle indoors",
+      "prompt": "Medium shot in a cosy coffee shop with wooden tables and warm pendant lights. The character sits at a small table by the window holding a ceramic coffee cup with both hands, photographed from a three-quarter angle. Her curly hair is gathered into a loose low bun with a few curls framing her face. She wears a cream chunky knit sweater. Soft window daylight, calm content expression.",
+      "before_run": "pilot2",
+      "primary": "INPUT_IMAGE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "COFFEE/OFFICE group (seated indoors)",
+      "mapping_exact": false,
+      "full_prompt": "Medium shot in a cosy coffee shop with wooden tables and warm pendant lights. The character sits at a small table by the window holding a ceramic coffee cup with both hands, photographed from a three-quarter angle. Her curly hair is gathered into a loose low bun with a few curls framing her face. She wears a cream chunky knit sweater. Soft window daylight, calm content expression.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    },
+    {
+      "id": "Q03",
+      "name": "rooftop straight hair",
+      "w": 832,
+      "h": 1248,
+      "seed": 2607003,
+      "challenge": "hairstyle change to sleek straight + night + looking back over the shoulder",
+      "prompt": "Night-time shot on a rooftop terrace with blurred city lights behind. The character stands at a glass railing with her back half-turned to the camera and looks back over her shoulder at the lens. Her hair has been blow-dried sleek and straight to shoulder length. She wears an elegant black slip dress and small gold earrings. Warm practical light from string lights on her face, cool blue ambient city light. Knee-up framing.",
+      "before_run": "pilot2",
+      "primary": "T-POSE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "NIGHTCLUB (#2782, night exterior)",
+      "mapping_exact": false,
+      "full_prompt": "Night-time shot on a rooftop terrace with blurred city lights behind. The character stands at a glass railing with her back half-turned to the camera and looks back over her shoulder at the lens. Her hair has been blow-dried sleek and straight to shoulder length. She wears an elegant black slip dress and small gold earrings. Warm practical light from string lights on her face, cool blue ambient city light. Knee-up framing.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    },
+    {
+      "id": "Q04",
+      "name": "mountain braids climb",
+      "w": 1248,
+      "h": 832,
+      "seed": 2607004,
+      "challenge": "two braids + dynamic climbing pose + wide shot + low angle outdoors",
+      "prompt": "Wide low-angle shot on a rocky mountain trail on an overcast day, misty peaks in the distance. The character climbs up a large boulder, one hand on the rock and one knee raised, looking up the trail. Her curly hair is in two thick braids. She wears a dark green fleece jacket, black hiking leggings, hiking boots and a small backpack. Natural diffuse light, full body visible.",
+      "before_run": "pilot2",
+      "primary": "T-POSE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "CANYON/FOREST group (wide outdoor)",
+      "mapping_exact": false,
+      "full_prompt": "Wide low-angle shot on a rocky mountain trail on an overcast day, misty peaks in the distance. The character climbs up a large boulder, one hand on the rock and one knee raised, looking up the trail. Her curly hair is in two thick braids. She wears a dark green fleece jacket, black hiking leggings, hiking boots and a small backpack. Natural diffuse light, full body visible.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    },
+    {
+      "id": "Q05",
+      "name": "snow beanie laugh",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2607005,
+      "challenge": "hair partly hidden by a hat + laughing + close-up + falling snow",
+      "prompt": "Close-up portrait of the character laughing in a snowy park while snowflakes fall around her, shallow depth of field. Her curls spill out from under a knitted mustard-yellow beanie. She wears a charcoal wool coat and a thick grey scarf, cheeks slightly flushed from the cold. Soft overcast winter light.",
+      "before_run": "pilot2",
+      "primary": "CLOSE-FRONT",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "close-up emotion group (CLOSE-*)",
+      "mapping_exact": false,
+      "full_prompt": "Close-up portrait of the character laughing in a snowy park while snowflakes fall around her, shallow depth of field. Her curls spill out from under a knitted mustard-yellow beanie. She wears a charcoal wool coat and a thick grey scarf, cheeks slightly flushed from the cold. Soft overcast winter light.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    },
+    {
+      "id": "Q06",
+      "name": "gym top knot",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2607006,
+      "challenge": "top knot + side angle + effort expression + harsh indoor light",
+      "prompt": "Side-angle upper-body shot of the character in a modern gym lifting a dumbbell in a bicep curl, focused determined expression, light sheen of sweat. Her curly hair is tied up in a high top knot. She wears a fitted black athletic tank top. Overhead gym lighting with strong contrast, gym equipment blurred in the background.",
+      "before_run": "pilot2",
+      "primary": "T-POSE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "RUNNING (#2785, medium action)",
+      "mapping_exact": false,
+      "full_prompt": "Side-angle upper-body shot of the character in a modern gym lifting a dumbbell in a bicep curl, focused determined expression, light sheen of sweat. Her curly hair is tied up in a high top knot. She wears a fitted black athletic tank top. Overhead gym lighting with strong contrast, gym equipment blurred in the background.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    },
+    {
+      "id": "Q07",
+      "name": "kitchen over-shoulder",
+      "w": 1248,
+      "h": 832,
+      "seed": 2607007,
+      "challenge": "rear three-quarter view + face turned back + action with hands",
+      "prompt": "Medium shot in a bright home kitchen in the morning. The character stands at the stove stirring a pan, seen from behind at a three-quarter angle, and turns her head back over her shoulder to smile at the camera. Her curly hair is loose. She wears an oversized white button-up shirt with rolled sleeves and blue jeans. Soft morning sunlight through the window.",
+      "before_run": "pilot2",
+      "primary": "INPUT_IMAGE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "DECKCHAIR/OFFICE group (indoor medium)",
+      "mapping_exact": false,
+      "full_prompt": "Medium shot in a bright home kitchen in the morning. The character stands at the stove stirring a pan, seen from behind at a three-quarter angle, and turns her head back over her shoulder to smile at the camera. Her curly hair is loose. She wears an oversized white button-up shirt with rolled sleeves and blue jeans. Soft morning sunlight through the window.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    },
+    {
+      "id": "Q08",
+      "name": "grass top-down",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2607008,
+      "challenge": "extreme overhead angle + lying down + hair spread out",
+      "prompt": "Top-down overhead shot looking straight down at the character lying on her back on green grass in a sunny park, arms relaxed beside her head, eyes open and looking up into the lens with a gentle smile. Her loose curls are spread out on the grass. She wears a flowing yellow floral sundress with short sleeves. Dappled sunlight through tree leaves.",
+      "before_run": "pilot2",
+      "primary": "INPUT_IMAGE",
+      "extra_refs": [
+        "INPUT_FACE"
+      ],
+      "ccc_analogue": "BED (#2704, high-angle lying)",
+      "mapping_exact": false,
+      "full_prompt": "Top-down overhead shot looking straight down at the character lying on her back on green grass in a sunny park, arms relaxed beside her head, eyes open and looking up into the lens with a gentle smile. Her loose curls are spread out on the grass. She wears a flowing yellow floral sundress with short sleeves. Dappled sunlight through tree leaves.\n\nShow this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy."
+    }
+  ]
+}
