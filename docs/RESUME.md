@@ -1,0 +1,66 @@
+# Where to resume (written 2026-12-21, before the first GPU instance is destroyed)
+
+## State at shutdown
+
+| Item | Status |
+|---|---|
+| Phase 0 audit, Phase 1 environment | approved |
+| Phase 2 master | approved: F05 image 09, seed 2603051 (`character/approved/master.json`) |
+| Body edit (8 variations) | done; round 2 skipped by owner |
+| Pilots 1 / 2 / 2b and strict audit | done: 36% PASS (`docs/audit/phase3_pilot_audit.md`) |
+| CCC anchors | T-POSE approved; CLOSE-FRONT alternative seed 2608003 approved |
+| Chain rerun (our 20 scenes through the reconstructed chain) | generated, **audit paused by owner** at 12/20 panels |
+| **Mick's original CCC 4.01 working copy (editor-queued)** | 24 images, audited: 11 PASS / 11 REVIEW / 2 REJECT = 46% (`docs/audit/phase3_ccc_original_audit.md`) |
+| Dataset selection, captioning, LoRA training | **not started** |
+
+## Open decision (owner)
+
+Choose any of options A–D in `docs/audit/phase3_ccc_original_audit.md`:
+- **A.** Approved CLOSE-FRONT seed 2608003 instead of 886.
+- **B.** Fill CLOTHES (#549).
+- **C.** Shorter STYLE.
+- **D.** Drop the REJECTs and add a face-similarity check. The model download for this needs approval.
+
+Also open: whether to finish the paused chain-rerun audit.
+
+## Where things are
+
+- **GitHub** (`YuvSingh02/AI-Character-Film-Studio`, branch `main`): scripts, workflows (originals and working copies), configs, audits, previews, evidence logs, checksums.
+- **Private Hugging Face** (`yuvraj1205/ai-character-film-studio-private`):
+  - `backup/instance-2026-12-21/`: every file that existed only on the instance:
+    - all full-resolution generated images (ComfyUI `output/`);
+    - `input/` (master, anchors, masks);
+    - editor settings (`user/`);
+    - repo-ignored PNGs and panels;
+    - logs;
+    - `env/` (exact `uv pip freeze`, versions, node commits).
+    - `MANIFEST.sha256.json` lists the SHA-256 of every file. The verification result is in `benchmarks/backup/backup_report.json`.
+  - Earlier uploads: the master PNG (sha256 7b497080…4538) and `phase3/ccc_original/` (the CCC run evidence and 24 PNGs).
+- **Not backed up on purpose:** model weights (public, SHA-256 pinned, re-downloaded by the restore script) and virtual environments (rebuilt from pins).
+
+## How to resume on a new instance
+
+1. Rent a GPU with driver ≥ 580 and ≥ 60 GB free disk. The last instance was an RTX 6000 Ada, 48 GB.
+2. Set `HF_TOKEN` in the shell yourself. It must be able to read the private repo, and the account must have accepted the FLUX.2-klein licence.
+3. Run:
+   ```
+   git clone https://github.com/YuvSingh02/AI-Character-Film-Studio.git /workspace/acfs
+   bash /workspace/acfs/scripts/setup/restore_instance.sh --exact-lock
+   ```
+   The script:
+   - rebuilds ComfyUI v0.28.2 and the 15 pinned node packs with torch 2.13.0+cu130;
+   - checks node commits against the backup;
+   - re-downloads and SHA-checks the 7 models;
+   - restores and re-hashes all backed-up files;
+   - installs Playwright;
+   - starts ComfyUI on a free port ≥ 8388. It never generates or trains.
+4. Continue from the open decision above. Editor-driven CCC runs use:
+   `/workspace/pw-venv/bin/python scripts/generation/run_ccc_original_ui.py --workflow workflows/working/260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal.json --evidence <dir>`
+   followed by `scripts/validation/collect_ccc_original.py` and `audit_panels.py`.
+
+## Notes for the next instance
+
+- On Vast templates, Caddy holds ports 8188/8288 and fronts the template's own ComfyUI on 18188. Ours runs separately on 8388+.
+- ComfyUI 0.28.2's Load Image list shows only top-level `input/` files. Keep `master_F05_s2603051.png` at the top level.
+- The rgthree "corrupt linking data" warning comes from Mick's original file. Do not run the link fixer.
+- An optional QwenVL GGUF module fails to load (no `llama_cpp`). No node in CCC uses it.
