@@ -1,0 +1,9 @@
+Q01 seed 2607001 | change: hair sentence only: 'Her curly hair is pulled back into a high ponytail.' -> 'Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference.'
+Q02 seed 2607002 | change: hair sentence only: 'Her curly hair is gathered into a loose low bun with a few curls framing her face.' -> (curls)
+Q03 seed 2607003 | change: hair sentence only: 'Her hair has been blow-dried sleek and straight to shoulder length.' -> (curls)
+Q04 seed 2607004 | change: hair sentence only: 'Her curly hair is in two thick braids.' -> (curls)
+Q05 seed 2607005 | change: none (control: prompt and seed identical to pilot 2) | control pixel diff max 0 mean 0.000
+Q06 seed 2607006 | change: hair sentence only: 'Her curly hair is tied up in a high top knot.' -> (curls)
+Q07 seed 2607007 | change: none (control: prompt and seed identical to pilot 2) | control pixel diff max 0 mean 0.000
+Q08 seed 2607008 | change: none (control: prompt and seed identical to pilot 2) | control pixel diff max 0 mean 0.000
+(curls) = 'Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference.'
