@@ -1,5 +1,20 @@
 # Progress Log
 
+## Phase 2 — Character candidates (2026-12-21) · status: weights downloaded and verified, **descriptions awaiting owner review, nothing generated**
+
+**Owner decisions:** Phase 1 approved. GPU price $0.654/h. Repo stays public. Download only the 18.6 GB Krea set. Bypass the creator's character LoRA. Show descriptions before generating. No dataset generation or training yet.
+
+**Completed work**
+- Downloaded and verified (size + HF SHA-256) the three Krea files, 18.64 GB total: `benchmarks/phase2-downloads/downloads.md`.
+- Working copy `workflows/working/260713_MICKMUMPITZ_KREA-2-IMG_1-0__phase2-candidates.json`: FP8 UNET, LoRA #28 bypassed, prompt replaced, fixed seed, own output prefix. Diff in `workflows/working/README.md`. Originals re-verified by SHA-256.
+- 12 draft candidate descriptions with fixed seeds: `configs/phase2_candidates.json`.
+
+**Problem fixed:** HF renamed `Comfy-Org/Wan_2.2_ComfyUI_Repackaged` → `Comfy-Org/Wan-2.2`; the script refused to download without a checksum, then followed the redirect after the fix (`df3d794`).
+
+**GPU usage so far:** instance up since ~06:20 UTC at $0.654/h. **Downloads:** 18.64 GB.
+
+**Next proposed action:** owner reviews/edits the 12 descriptions and the framing question, then generate the 12 candidates.
+
 ## Owner decisions (2026-12-21)
 
 - Phase 0 approved.
