@@ -5,7 +5,7 @@
 | Phase | GPU type | GPU hours | GPU cost | Model downloads | Storage | Notes |
 |---|---|---|---|---|---|---|
 | 0 | none | 0 | $0 | 0 GB | 0 | CPU-only audit |
-| 1 | RTX 6000 Ada (Vast.ai) | ≈0.25 h of scripts (instance billed from ~06:20 UTC) | price TBD | 0 GB weights | ~15 GB code + packages | 2 runs, run 1 invalid (port clash) |
+| 1 | RTX 6000 Ada (Vast.ai) | ≈0.25 h of scripts (instance billed from ~06:20 UTC) | $0.654/h (≈$0.16 for the scripts; instance time billed separately) | 0 GB weights | ~15 GB code + packages | 2 runs, run 1 invalid (port clash) |
 
 ## Projected downloads (from Phase 0 audit)
 
