@@ -23,9 +23,13 @@ approved by the user on 2026-12-21:
 
 | Node | Field | Original | Working copy |
 |---|---|---|---|
-| #535 LoadImage | image | `ChatGPT Image Jul 6, 2026, 06_08_48 PM.png` (creator's sample) | `acfs/master_F05_s2603051.png` (approved master) |
+| #535 LoadImage | image | `ChatGPT Image Jul 6, 2026, 06_08_48 PM.png` (creator's sample) | `master_F05_s2603051.png` (approved master, placed at the top level of ComfyUI `input/`) |
 | #547 StringConstantMultiline (STYLE) | text | `A bavarian woman, pixar 3d animation, rendered in octane, stylized cg` | `Photorealistic photograph, natural human skin texture, realistic anatomy.` |
 
 A structural diff over the whole JSON reports only `/nodes[336]/widgets_values[0]` (#535) and `/nodes[443]/widgets_values[0]` (#547).
 The file is re-serialized with 2-space indentation; whitespace aside, every other node, link, subgraph, seed, resolution and model is the original.
 It is loaded and queued in the ComfyUI editor, not converted by any script of ours.
+
+Note (2026-12-21): the first version of this copy used `acfs/master_F05_s2603051.png`. In ComfyUI 0.28.2 the Load Image list holds only
+top-level files of `input/`, so the editor flagged #535 as a missing input. The same file (sha256 7b497080…) was copied to the top level
+and the value changed to match. This is still change 1 (input image); no other value changed.
