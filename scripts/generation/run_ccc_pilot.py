@@ -109,9 +109,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI")
     ap.add_argument("--out", default=str(REPO / "character/pilot"))
+    ap.add_argument("--config", default=str(CFG))
+    ap.add_argument("--tag", default="pilot")
     a = ap.parse_args()
     comfy, out = Path(a.comfy), Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    cfg = json.loads(CFG.read_text())
+    cfg = json.loads(Path(a.config).read_text())
     (comfy / "input/acfs").mkdir(parents=True, exist_ok=True)
     shutil.copy(MASTER, comfy / "input/acfs/master.png")
     port = free_port()
@@ -134,7 +136,7 @@ def main():
         for s in cfg["shots"]:
             text = s["prompt"] + "\n\n" + cfg["identity_suffix"]
             t0 = time.time()
-            h = run(base, edit_prompt(text, s["w"], s["h"], s["seed"], f"pilot/{s['id']}_{s['name'].replace(' ', '-')}"))
+            h = run(base, edit_prompt(text, s["w"], s["h"], s["seed"], f"{a.tag}/{s['id']}_{s['name'].replace(' ', '-')}"))
             if h["status"].get("status_str") != "success":
                 raise SystemExit(f"{s['id']} failed: {json.dumps(h['status'])[:1500]}")
             img = h["outputs"]["18"]["images"][0]
@@ -146,7 +148,7 @@ def main():
         crops = {}
         for key, src in [("ORIGINAL", MASTER)] + [(r["id"], Path(r["file"])) for r in res]:
             shutil.copy(src, comfy / "input/acfs" / f"crop_src_{key}.png")
-            h = run(base, crop_prompt(info, f"acfs/crop_src_{key}.png", f"pilot/faces/{key}"))
+            h = run(base, crop_prompt(info, f"acfs/crop_src_{key}.png", f"{a.tag}/faces/{key}"))
             ok = h["status"].get("status_str") == "success" and h["outputs"].get("3", {}).get("images")
             crops[key] = str(comfy / "output" / h["outputs"]["3"]["images"][0]["subfolder"] / h["outputs"]["3"]["images"][0]["filename"]) if ok else None
             print("crop", key, "ok" if ok else "NO FACE", flush=True)
