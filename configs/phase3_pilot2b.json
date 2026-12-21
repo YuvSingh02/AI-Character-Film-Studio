@@ -1,0 +1,87 @@
+{
+  "status": "Phase 3 pilot 2b (owner brief 2026-12-21): pilot 2 repeated with identical seeds, prompts, outfits, light and poses; only the hairstyle sentence changed back to her original curls (Q01-Q04, Q06). Q05, Q07, Q08 already had curls and are unchanged controls.",
+  "method": "Same as pilot 1: one CCC 4.01 'Image Edit' pass per shot with CCC's own settings (FLUX.2 klein 9B FP8, consistency LoRA 0.35, IdentityGuidance 0.3/0.2-0.8/adaptive, ReferenceLatent of master 09, FluxGuidance 4, euler, 20 steps).",
+  "identity_suffix": "Show this exact character from the reference image. Keep the exact same face, facial structure, facial proportions, eye colour, skin tone and skin texture, and the same body shape and proportions. Only the hairstyle, clothing, pose and setting change as described. Photorealistic photograph, natural skin texture with visible pores, realistic anatomy.",
+  "shots": [
+    {
+      "id": "Q01",
+      "name": "street ponytail walk",
+      "w": 832,
+      "h": 1248,
+      "seed": 2607001,
+      "challenge": "new hairstyle + full body + motion + golden-hour backlight",
+      "prompt": "Full body shot of the character walking toward the camera on a busy city sidewalk at golden hour, low sun behind her creating a warm rim light. Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference. She wears a light-blue denim jacket over a black crop top, high-waisted straight-leg jeans and white sneakers, a small shoulder bag. Natural mid-stride walking pose, relaxed smile. Shot from about four metres away on a 50mm lens.",
+      "change": "hair sentence only: 'Her curly hair is pulled back into a high ponytail.' -> 'Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference.'"
+    },
+    {
+      "id": "Q02",
+      "name": "cafe low bun",
+      "w": 1248,
+      "h": 832,
+      "seed": 2607002,
+      "challenge": "updo + seated + hands holding object + three-quarter angle indoors",
+      "prompt": "Medium shot in a cosy coffee shop with wooden tables and warm pendant lights. The character sits at a small table by the window holding a ceramic coffee cup with both hands, photographed from a three-quarter angle. Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference. She wears a cream chunky knit sweater. Soft window daylight, calm content expression.",
+      "change": "hair sentence only: 'Her curly hair is gathered into a loose low bun with a few curls framing her face.' -> 'Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference.'"
+    },
+    {
+      "id": "Q03",
+      "name": "rooftop straight hair",
+      "w": 832,
+      "h": 1248,
+      "seed": 2607003,
+      "challenge": "hairstyle change to sleek straight + night + looking back over the shoulder",
+      "prompt": "Night-time shot on a rooftop terrace with blurred city lights behind. The character stands at a glass railing with her back half-turned to the camera and looks back over her shoulder at the lens. Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference. She wears an elegant black slip dress and small gold earrings. Warm practical light from string lights on her face, cool blue ambient city light. Knee-up framing.",
+      "change": "hair sentence only: 'Her hair has been blow-dried sleek and straight to shoulder length.' -> 'Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference.'"
+    },
+    {
+      "id": "Q04",
+      "name": "mountain braids climb",
+      "w": 1248,
+      "h": 832,
+      "seed": 2607004,
+      "challenge": "two braids + dynamic climbing pose + wide shot + low angle outdoors",
+      "prompt": "Wide low-angle shot on a rocky mountain trail on an overcast day, misty peaks in the distance. The character climbs up a large boulder, one hand on the rock and one knee raised, looking up the trail. Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference. She wears a dark green fleece jacket, black hiking leggings, hiking boots and a small backpack. Natural diffuse light, full body visible.",
+      "change": "hair sentence only: 'Her curly hair is in two thick braids.' -> 'Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference.'"
+    },
+    {
+      "id": "Q05",
+      "name": "snow beanie laugh",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2607005,
+      "challenge": "hair partly hidden by a hat + laughing + close-up + falling snow",
+      "prompt": "Close-up portrait of the character laughing in a snowy park while snowflakes fall around her, shallow depth of field. Her curls spill out from under a knitted mustard-yellow beanie. She wears a charcoal wool coat and a thick grey scarf, cheeks slightly flushed from the cold. Soft overcast winter light.",
+      "change": "none (control: prompt and seed identical to pilot 2)"
+    },
+    {
+      "id": "Q06",
+      "name": "gym top knot",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2607006,
+      "challenge": "top knot + side angle + effort expression + harsh indoor light",
+      "prompt": "Side-angle upper-body shot of the character in a modern gym lifting a dumbbell in a bicep curl, focused determined expression, light sheen of sweat. Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference. She wears a fitted black athletic tank top. Overhead gym lighting with strong contrast, gym equipment blurred in the background.",
+      "change": "hair sentence only: 'Her curly hair is tied up in a high top knot.' -> 'Her hair is her natural loose, shoulder-length dark brown curls, exactly as in the reference.'"
+    },
+    {
+      "id": "Q07",
+      "name": "kitchen over-shoulder",
+      "w": 1248,
+      "h": 832,
+      "seed": 2607007,
+      "challenge": "rear three-quarter view + face turned back + action with hands",
+      "prompt": "Medium shot in a bright home kitchen in the morning. The character stands at the stove stirring a pan, seen from behind at a three-quarter angle, and turns her head back over her shoulder to smile at the camera. Her curly hair is loose. She wears an oversized white button-up shirt with rolled sleeves and blue jeans. Soft morning sunlight through the window.",
+      "change": "none (control: prompt and seed identical to pilot 2)"
+    },
+    {
+      "id": "Q08",
+      "name": "grass top-down",
+      "w": 1024,
+      "h": 1024,
+      "seed": 2607008,
+      "challenge": "extreme overhead angle + lying down + hair spread out",
+      "prompt": "Top-down overhead shot looking straight down at the character lying on her back on green grass in a sunny park, arms relaxed beside her head, eyes open and looking up into the lens with a gentle smile. Her loose curls are spread out on the grass. She wears a flowing yellow floral sundress with short sleeves. Dappled sunlight through tree leaves.",
+      "change": "none (control: prompt and seed identical to pilot 2)"
+    }
+  ]
+}
