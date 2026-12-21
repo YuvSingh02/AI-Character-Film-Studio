@@ -1,0 +1,30 @@
+{
+  "status": "round 2 (2026-12-21): owner rejected round 1 (images 01-24). 12 new fictional adult women aged 23-28, two seeds each, numbered 25-48.",
+  "changes_vs_round1": [
+    "Body shape moved to the start of the prompt and described more concretely (round 1 rendered every candidate slim).",
+    "Expressive faces: soft natural smile and lively eyes instead of a blank neutral stare.",
+    "Warmer, more flattering natural light with gentle contrast; slight body angle kept front-facing for proportion checks.",
+    "New identities; no round-1 face reused."
+  ],
+  "notes": "Fictional adults only. No real person is named. Clothing, framing, light and background identical across all 12.",
+  "shared_template": "Photorealistic full-colour photograph of a curvy woman with a pronounced natural hourglass figure: a full, natural bust, a small, clearly defined waist, wide rounded hips and full, proportionate thighs, with a healthy, toned and realistic body. She is {identity} She has an attractive, expressive and memorable face with a soft, natural smile and lively eyes. Framed from the top of her head to mid-thigh, she stands front-facing with her weight on one leg in a relaxed natural pose, arms loose at her sides, looking into the camera. She wears a snug-fitting plain white crew-neck t-shirt tucked into high-waisted black leggings that show her waist-to-hip shape. Eye-level camera, warm soft natural window light with gentle shadows, plain neutral grey background. Natural skin texture with visible pores and subtle imperfections, minimal natural makeup, no beauty filter, no skin smoothing. Shot on an 85mm lens at f/4, sharp focus on the eyes, true-to-life colour.",
+  "settings": {
+    "workflow": "workflows/working/260713_MICKMUMPITZ_KREA-2-IMG_1-0__phase2-candidates.json (unchanged from round 1)",
+    "resolution": "1088x1440",
+    "sampler": "unchanged: 10 steps, cfg 1, er_sde, simple"
+  },
+  "candidates": [
+    {"id": "N01", "seeds": [2604011, 2604012], "identity": "a fictional 25-year-old woman of mixed Black and Korean heritage with warm light-brown skin, almond-shaped dark brown eyes, a cute button nose, full lips, and long glossy dark brown waves past her shoulders."},
+    {"id": "N02", "seeds": [2604021, 2604022], "identity": "a fictional 24-year-old woman of Brazilian appearance with golden-tan skin, honey-green eyes, thick dark brows, a wide bright smile, and long voluminous dark brown hair with caramel highlights."},
+    {"id": "N03", "seeds": [2604031, 2604032], "identity": "a fictional 27-year-old woman of Persian appearance with light olive skin, large dark brown eyes with long lashes, a slender elegant nose, and long sleek jet-black hair."},
+    {"id": "N04", "seeds": [2604041, 2604042], "identity": "a fictional 23-year-old woman of Irish appearance with porcelain skin, freckles across her cheeks, bright green eyes, and long thick ginger-copper curls."},
+    {"id": "N05", "seeds": [2604051, 2604052], "identity": "a fictional 26-year-old woman of Nigerian appearance with rich deep brown skin, high cheekbones, wide dark eyes, a radiant smile, and a sleek long black ponytail."},
+    {"id": "N06", "seeds": [2604061, 2604062], "identity": "a fictional 28-year-old woman of Italian appearance with sun-kissed olive skin, warm hazel eyes, a strong elegant jawline, and shoulder-length dark chocolate-brown hair with soft waves."},
+    {"id": "N07", "seeds": [2604071, 2604072], "identity": "a fictional 24-year-old woman of Japanese appearance with light skin, soft rounded cheeks, dark brown eyes, a playful smile, and long straight black hair with a wispy fringe."},
+    {"id": "N08", "seeds": [2604081, 2604082], "identity": "a fictional 25-year-old woman of Colombian appearance with warm caramel skin, dark brown eyes, full lips, a small beauty mark near her mouth, and long dark hair in loose curls."},
+    {"id": "N09", "seeds": [2604091, 2604092], "identity": "a fictional 26-year-old woman of Scandinavian appearance with fair skin, ice-blue eyes, a light rosy flush, and long straight honey-blonde hair."},
+    {"id": "N10", "seeds": [2604101, 2604102], "identity": "a fictional 27-year-old woman of Indian appearance with warm brown skin, large expressive dark eyes, defined brows, and long thick wavy black hair worn over one shoulder."},
+    {"id": "N11", "seeds": [2604111, 2604112], "identity": "a fictional 23-year-old woman of Puerto Rican and Filipino heritage with tan skin, dark brown upturned eyes, deep dimples, and a shoulder-length dark brown bob with soft curls."},
+    {"id": "N12", "seeds": [2604121, 2604122], "identity": "a fictional 28-year-old woman of Lebanese appearance with light olive skin, striking grey-green eyes, full brows, and long voluminous dark brown hair with a side parting."}
+  ]
+}

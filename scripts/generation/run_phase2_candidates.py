@@ -14,7 +14,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 WF = REPO / "workflows/working/260713_MICKMUMPITZ_KREA-2-IMG_1-0__phase2-candidates.json"
-CFG = REPO / "configs/phase2_candidates.json"
+CFG_DEFAULT = REPO / "configs/phase2_candidates.json"
 LINK_TYPES = {"MODEL", "CLIP", "VAE", "CONDITIONING", "LATENT", "IMAGE", "MASK", "NOISE", "SAMPLER", "SIGMAS", "GUIDER"}
 
 
@@ -111,7 +111,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI")
     ap.add_argument("--out", default=str(REPO / "character/candidates"))
+    ap.add_argument("--config", default=str(CFG_DEFAULT))
+    ap.add_argument("--tag", default="phase2")
+    ap.add_argument("--start", type=int, default=1, help="first image number (keeps numbers unique across rounds)")
     a = ap.parse_args()
+    CFG = Path(a.config)
     comfy, out = Path(a.comfy), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads(CFG.read_text())
@@ -140,7 +144,7 @@ def main():
         (out / "api_prompt_template.json").write_text(json.dumps(template, indent=2))
         assert "28" not in template, "LoRA node must be bypassed"
         assert template["7"]["inputs"]["model"] == ["1", 0], "KSampler must take the UNET directly"
-        items, n = [], 0
+        items, n = [], a.start - 1
         client = str(uuid.uuid4())
         for c in cfg["candidates"]:
             text = cfg["shared_template"].format(identity=c["identity"])
@@ -150,7 +154,7 @@ def main():
                 p["4"]["inputs"]["text"] = text
                 p["6"]["inputs"].update(width=1088, height=1440, batch_size=1)
                 p["7"]["inputs"]["seed"] = seed
-                prefix = f"phase2/{n:02d}_{c['id']}_s{seed}"
+                prefix = f"{a.tag}/{n:02d}_{c['id']}_s{seed}"
                 p["20"]["inputs"]["filename_prefix"] = prefix
                 t0 = time.time()
                 pid = post(base + "/prompt", {"prompt": p, "client_id": client})["prompt_id"]
