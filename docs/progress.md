@@ -1,5 +1,15 @@
 # Progress Log
 
+## Phase 3 — CCC pilot (2026-12-21) · status: **12 pilot images done, awaiting owner review**
+
+**Owner decision:** skip body-edit round 2; use original master 09; 12-image CCC pilot (front, left/right profile, three-quarter, high, low; happy, angry, sad, surprised; sitting, walking). No full dataset, no training.
+
+**Done:** 12/12 CCC Image Edit passes with CCC's own settings, CCC prompts reused where they exist; 13/13 face crops via CCC's AutoCropFaces. ≈ 12.6 min GPU (≈ $0.14). Evidence and assessment: `character/pilot/`.
+
+**Result:** identity, curls and realism hold in all close/medium shots; angles and emotions correct. Wide shots have small faces (lower-confidence identity, P06 weakest); full-body shots add shoes.
+
+**Next proposed action:** owner review. If approved, plan the full ~60-image selection run (per the Phase 4 distribution) — not started.
+
 ## Phase 3 pre-step — body edit of master 09 (2026-12-21) · status: **8 variations done; face preserved, body change too weak — awaiting owner decision**
 
 **Owner decisions:** keep F05 / image 09 as the facial identity; change the body to a natural hourglass (full natural bust, slim waist, fuller hips, realistic proportions); masked editing below the neck preferred; 8 variations shown next to the original with face crops; no dataset or training until a new master is approved. Phase 3 downloads approved.
