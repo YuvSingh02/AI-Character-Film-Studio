@@ -17,7 +17,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 COMFY = Path("/workspace/acfs-env/ComfyUI")
-FRONTEND_ONLY = {"Note", "MarkdownNote", "Reroute", "PrimitiveNode", "GetNode", "SetNode", "PrimitiveStringMultiline"}
+# Editor-only node types (never sent to the server). The last two were checked in source on 2026-12-22:
+#   MickmumpitzLabel: defined only in ComfyUI-Mickmumpitz-Nodes/web/js/label.js, `this.isVirtualNode = true`
+#   Label (rgthree):  rgthree-comfy/web/comfyui/label.js, `class Label extends RgthreeBaseVirtualNode` (isVirtualNode = true)
+FRONTEND_ONLY = {"Note", "MarkdownNote", "Reroute", "PrimitiveNode", "GetNode", "SetNode", "PrimitiveStringMultiline",
+                 "MickmumpitzLabel", "Label (rgthree)"}
 
 
 def sha(p):
