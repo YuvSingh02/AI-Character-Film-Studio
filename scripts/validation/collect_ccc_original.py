@@ -66,8 +66,8 @@ def main():
     (COMFY / "input/acfs").mkdir(exist_ok=True)
     crops = {}
     for key, srcf in [("ORIGINAL", P.MASTER)] + [(r["id"], Path(r["file"])) for r in res]:
-        shutil.copy(srcf, COMFY / "input/acfs" / f"crop_src_ccc_{key}.png")
-        h = P.run(base, P.crop_prompt(info, f"acfs/crop_src_ccc_{key}.png", f"ccc_original/faces/{key}"))
+        shutil.copy(srcf, COMFY / "input/acfs" / f"crop_src_{out.name}_{key}.png")
+        h = P.run(base, P.crop_prompt(info, f"acfs/crop_src_{out.name}_{key}.png", f"{out.name}/faces/{key}"))
         ok = h["status"].get("status_str") == "success" and h["outputs"].get("3", {}).get("images")
         crops[key] = str(COMFY / "output" / h["outputs"]["3"]["images"][0]["subfolder"] / h["outputs"]["3"]["images"][0]["filename"]) if ok else None
         if not ok:
@@ -76,9 +76,9 @@ def main():
         font = ImageFont.load_default(size=26)
     except TypeError:
         font = ImageFont.load_default()
-    s1 = P.grid([("MASTER 09", str(P.MASTER))] + [(r["id"], r["file"]) for r in res], out, "ccc_original_sheet.jpg", 360, 360, 5, font)
-    s2 = P.grid([("MASTER 09", crops["ORIGINAL"])] + [(r["id"], crops[r["id"]]) for r in res], out, "ccc_original_faces.jpg", 300, 320, 5, font)
-    (out / "manifest.json").write_text(json.dumps({"master": str(P.MASTER), "workflow": "workflows/working/260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal.json",
+    s1 = P.grid([("MASTER 09", str(P.MASTER))] + [(r["id"], r["file"]) for r in res], out, f"{out.name}_sheet.jpg", 360, 360, 5, font)
+    s2 = P.grid([("MASTER 09", crops["ORIGINAL"])] + [(r["id"], crops[r["id"]]) for r in res], out, f"{out.name}_faces.jpg", 300, 320, 5, font)
+    (out / "manifest.json").write_text(json.dumps({"master": str(P.MASTER), "workflow": json.loads((ev / "prompt_sent_by_editor.json").read_text()).get("extra_data", {}).get("extra_pnginfo", {}).get("workflow", {}).get("id", "see evidence"),
                                                    "results": res, "face_crops": crops, "sheets": [s1, s2]}, indent=2))
     print("COLLECT_OK", len(res))
 
