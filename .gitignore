@@ -45,3 +45,4 @@ Thumbs.db
 *.log.tmp
 character/approved/*.png
 character/body_edit/*.png
+character/pilot/*.png
