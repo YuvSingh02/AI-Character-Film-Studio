@@ -8,7 +8,28 @@
 - Verify Flux2Klein-Enhancer availability before GPU rental (done, see Phase 1 prep).
 - Proceed with Phase 1 **preparation only**: no GPU rental, no weights, no training.
 
-## Phase 1 — Environment preparation (2026-12-21) · status: prepared, CPU dry-run passed, GPU run not started
+## Phase 1 — GPU run (2026-12-21) · status: **all gates G0–G8 PASS on RTX 6000 Ada**, awaiting owner approval
+
+**Completed work**
+- Ran `scripts/setup/phase1_gpu.sh` on a Vast.ai RTX 6000 Ada instance (driver 595.99.02, CUDA 13.2 driver API, Ubuntu 24.04.5, 20 vCPU, 62 GiB RAM, 260 GB disk). Code only, `HF_HUB_OFFLINE=1`, no prompt queued.
+- Isolated install in `/workspace/acfs-env` (Python 3.13.18 via uv, ComfyUI v0.28.2 + 15 pinned packs, torch 2.13.0+cu130). The template's own ComfyUI (`426f5ee`) is unchanged before and after.
+
+**Actual results (evidence in `benchmarks/phase1-gpu/`, run 2)**
+- G0 driver ≥ 580 ✓ · G1 originals 6/6 SHA-256 ✓ · G2 15 pins exact + Flux2Klein tree ✓ · G3 CUDA available, sm_89, 47.4 GiB, bf16 and **FP8 `_scaled_mm` work** ✓
+- G4 our ComfyUI started on 127.0.0.1:8388 (confirmed via `/system_stats` argv), 18 custom-node modules imported, 0 import failures ✓
+- G5 **`missing_nodes=0` in all six workflows** against our server ✓. Only expected `MISSING_FILE` (no weights) plus P1-W1 (Tagger, 7 display-only bad combos).
+- G6 all six load in the real frontend (headless Chromium) with no missing-node dialog, including CCC (1074 nodes, 24 subgraphs) ✓
+- G7 Tagger naming conventions ✓ · G8 0 weight files, 56 KB under `models/` ✓
+
+**Problem found and fixed: run 1 gave false passes**
+- Run 1 (commit `fda4bff`) used port 8288, which the Vast template's Caddy proxy already holds (it fronts the template ComfyUI). Our ComfyUI exited with "port already in use". The readiness loop accepted Caddy's HTTP 401, G4 grepped an empty log, and G5 crashed with HTTP 401 yet reported PASS because it summed zero result lines. G6 failed.
+- Fix `81fd371`: free port from 8388 (or `ACFS_PORT`), ready only if our PID is alive, its log names the port, `/object_info` returns 200 and `/system_stats` argv carries our `--port`. G4/G5/G6 now fail closed. Run 2 used this version. Run 1's files are kept on the instance as `benchmarks/phase1-gpu-run1-invalid`.
+
+**GPU usage:** instance up since ~06:20 UTC; both script runs together ≈ 15 min. Hourly price not yet recorded (owner to supply). **Model weights downloaded:** 0 GB.
+
+**Next proposed action:** owner approves Phase 1, then Phase 2 (download only the Krea 2 Turbo **FP8** model, Qwen3-VL-4B text encoder and VAE, ≈ 18.6 GB per the audit, and generate ~12 candidates with the character LoRA bypassed).
+
+## Phase 1 — Environment preparation (2026-12-21) · status: prepared, CPU dry-run passed
 
 **Completed work**
 - `configs/comfyui.lock.tsv`: ComfyUI **v0.28.2** (`306af3a`, 2026-07-18, bundles frontend 1.45.21, the version CCC 4.01 was saved with) + 14 packs at exact commits.

@@ -1,0 +1,4 @@
+torch 2.13.0+cu130 cuda 13.0 available True
+device NVIDIA RTX 6000 Ada Generation 47.4 GiB sm_89
+bf16 matmul ok 0.094 s
+fp8 _scaled_mm ok

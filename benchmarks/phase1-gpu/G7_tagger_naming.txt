@@ -1,0 +1,16 @@
+FAIL (known-bad input)  dir='/workspace/ComfyUI/output/CCC/hero/hero_DATASET' path_location='/workspace/ComfyUI/output/CCC/hero/hero_DATASET' file='hero_DATASET001.png'
+      -> /hero_DATASET001.txt
+      expected /workspace/ComfyUI/output/CCC/hero/hero_DATASET/hero_DATASET001.txt
+PASS (convention)  dir='/workspace/ComfyUI/output/CCC/hero/hero_DATASET' path_location='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' file='hero_DATASET001.png'
+      -> /workspace/ComfyUI/output/CCC/hero/hero_DATASET/hero_DATASET001.txt
+PASS (convention)  dir='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' path_location='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' file='hero_DATASET001.png'
+      -> /workspace/ComfyUI/output/CCC/hero/hero_DATASET/hero_DATASET001.txt
+FAIL (known-bad input)  dir='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' path_location='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' file='hero_DATASET001.jpg'
+      -> /workspace/ComfyUI/output/CCC/hero/hero_DATASET/hero_DATASET001jpg.txt
+      expected /workspace/ComfyUI/output/CCC/hero/hero_DATASET/hero_DATASET001.txt
+FAIL (known-bad input)  dir='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' path_location='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' file='hero.v2_001.png'
+      -> /workspace/ComfyUI/output/CCC/hero/hero_DATASET/herov2_001.txt
+      expected /workspace/ComfyUI/output/CCC/hero/hero_DATASET/hero.v2_001.txt
+FAIL (known-bad input)  dir='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' path_location='/workspace/ComfyUI/output/CCC/hero/hero_DATASET/' file='pngirl_001.png'
+      -> /workspace/ComfyUI/output/CCC/hero/hero_DATASET/irl_001.txt
+      expected /workspace/ComfyUI/output/CCC/hero/hero_DATASET/pngirl_001.txt

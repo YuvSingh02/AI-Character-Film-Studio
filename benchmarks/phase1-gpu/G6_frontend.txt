@@ -1,0 +1,7 @@
+OK   260713_MICKMUMPITZ_DATASET-TAGGER_1-5.json: nodes=45 subgraphs=1 missing_types=0 missing_node_dialog=0 model_dialog(info)=0 prompt_posts=0
+OK   260713_MICKMUMPITZ_IDEOGRAM_1-0.json: nodes=64 subgraphs=0 missing_types=0 missing_node_dialog=0 model_dialog(info)=0 prompt_posts=0
+OK   260713_MICKMUMPITZ_KREA-2-IMG_1-0.json: nodes=18 subgraphs=0 missing_types=0 missing_node_dialog=0 model_dialog(info)=0 prompt_posts=0
+OK   260713_MICKMUMPITZ_TAG-REVIEW-EDIT_1-0.json: nodes=8 subgraphs=0 missing_types=0 missing_node_dialog=0 model_dialog(info)=0 prompt_posts=0
+OK   260713_MICKMUMPITZ_WAN-2-2-VID_1-0.json: nodes=37 subgraphs=0 missing_types=0 missing_node_dialog=0 model_dialog(info)=0 prompt_posts=0
+OK   260720_MICKMUMPITZ_CCC_4-01_SMPL.json: nodes=1074 subgraphs=24 missing_types=0 missing_node_dialog=0 model_dialog(info)=0 prompt_posts=0
+ALL_LOADED_NO_MISSING
