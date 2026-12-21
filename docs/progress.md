@@ -1,5 +1,13 @@
 # Progress Log
 
+## Phase 3 — pilot audit (2026-12-21) · status: **audit complete, awaiting owner decision**
+
+Audited all 25 unique pilot images (P01–P12, Q01–Q08, 2b Q01–Q04/Q06; 3 exact duplicates excluded) against master 09: **PASS 9, REVIEW 9, REJECT 7 → 36 %** (45 % taking the best image per scene). Report `docs/audit/phase3_pilot_audit.md`, data `character/audit/audit.json`, panels `character/audit/panels_preview/`.
+
+Main failures: small faces in wide shots, hairstyle changes, harsh light + strain, extreme expressions, an invented nose ring (P09), body drift in full-body shots, skin over-texturing.
+
+**Key finding:** CCC 4.01 feeds 23/24 passes a face crop as a second reference and 14 passes a generated T-POSE or CLOSE-FRONT anchor as the main reference; the pilots used only the master. **Next proposed action:** rerun the same 20 scenes/seeds with CCC's real reference chain (anchors approved first) and re-audit. No generation done for this audit; no models downloaded; GPU idle.
+
 ## Phase 3 — CCC pilot (2026-12-21) · status: **12 pilot images done, awaiting owner review**
 
 **Owner decision:** skip body-edit round 2; use original master 09; 12-image CCC pilot (front, left/right profile, three-quarter, high, low; happy, angry, sad, surprised; sitting, walking). No full dataset, no training.

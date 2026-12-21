@@ -1,0 +1,40 @@
+{
+  "audit": "Phase 3 pilot image audit vs approved master 09 (F05, seed 2603051)",
+  "date": "2026-12-21",
+  "method": "Manual visual inspection of per-image panels (master full frame | image full frame | master face crop over image face crop at equal size, crops from CCC's AutoCropFaces at native resolution) plus targeted zooms; automatic duplicate check (exact pixel equality + 8x8 average-hash). No face-recognition model was used, so identity verdicts are human judgement.",
+  "excluded_exact_duplicates": ["pilot2b:Q05 = pilot2:Q05", "pilot2b:Q07 = pilot2:Q07", "pilot2b:Q08 = pilot2:Q08"],
+  "near_duplicate_pairs": ["pilot2:Q01~pilot2b:Q01", "pilot2:Q02~pilot2b:Q02", "pilot2:Q03~pilot2b:Q03", "pilot2:Q04~pilot2b:Q04", "pilot2:Q06~pilot2b:Q06 (same seed and composition, hair differs; at most one per pair may enter a dataset)", "pilot:P09~pilot:P10 (same framing, different expression; not a duplicate)"],
+  "criteria": {"PASS": "clearly the master's person at equal scale, no permanent-feature change, body consistent, realistic, no anatomy error, shot matches the prompt", "REVIEW": "plausible but cannot be confirmed (face too small, obscured or extreme expression) or has a minor defect", "REJECT": "identity drift, added permanent feature, clear body-proportion change, or a failed brief"},
+  "images": [
+    {"key": "pilot:P01", "shot": "front full body A-pose", "verdict": "REVIEW", "identity": "plausible; face ~130 px wide, softer and rounder than 09", "body": "hips/thighs noticeably fuller than 09", "realism": "good", "anatomy": "hands OK", "brief": "A-pose OK; shoes invented (master ends at mid-thigh)"},
+    {"key": "pilot:P02", "shot": "left profile", "verdict": "PASS", "identity": "consistent nose/lip/chin profile and curls", "body": "n/a (head and shoulders)", "realism": "good", "anatomy": "OK", "brief": "true 90° profile"},
+    {"key": "pilot:P03", "shot": "right profile", "verdict": "PASS", "identity": "consistent", "body": "shoulder slightly broad", "realism": "good", "anatomy": "OK", "brief": "true 90° profile"},
+    {"key": "pilot:P04", "shot": "three-quarter", "verdict": "PASS", "identity": "good; face reads slightly longer/older", "body": "consistent", "realism": "good", "anatomy": "OK", "brief": "correct three-quarter"},
+    {"key": "pilot:P05", "shot": "high angle", "verdict": "PASS", "identity": "good", "body": "consistent", "realism": "good", "anatomy": "OK", "brief": "correct high angle"},
+    {"key": "pilot:P06", "shot": "low angle full body", "verdict": "REJECT", "identity": "face heavier and wider, reads as a different person", "body": "much bulkier legs/hips than 09", "realism": "good", "anatomy": "hands on hips OK", "brief": "feet cropped although full body was asked"},
+    {"key": "pilot:P07", "shot": "happy", "verdict": "PASS", "identity": "good", "body": "n/a", "realism": "skin rougher and more freckled than 09", "anatomy": "OK", "brief": "clear laugh"},
+    {"key": "pilot:P08", "shot": "angry", "verdict": "REVIEW", "identity": "low confidence: scream hides most features", "body": "n/a", "realism": "good", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot:P09", "shot": "sad", "verdict": "REJECT", "identity": "added nose ring on her left nostril (permanent feature not in 09); face reads older", "body": "n/a", "realism": "good", "anatomy": "OK", "brief": "correct expression"},
+    {"key": "pilot:P10", "shot": "surprised", "verdict": "PASS", "identity": "recognisable; forehead lines add age", "body": "n/a", "realism": "good", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot:P11", "shot": "sitting, office", "verdict": "REVIEW", "identity": "plausible but face small and looking down", "body": "arms bulkier than 09", "realism": "good", "anatomy": "interlocked hands ambiguous at this size", "brief": "looking at watch OK"},
+    {"key": "pilot:P12", "shot": "walking side view", "verdict": "REVIEW", "identity": "face small, profile only; cannot verify", "body": "slim, roughly consistent", "realism": "good", "anatomy": "hands OK", "brief": "legs cut at shin despite 'full body'"},
+    {"key": "pilot2:Q01", "shot": "street, ponytail, walking", "verdict": "REJECT", "identity": "face ~70 px; reads rounder/younger, a different person", "body": "consistent", "realism": "good", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot2b:Q01", "shot": "street, curls, walking", "verdict": "REVIEW", "identity": "face ~70 px, unverifiable", "body": "consistent", "realism": "good", "anatomy": "OK", "brief": "correct; near-duplicate of pilot2:Q01"},
+    {"key": "pilot2:Q02", "shot": "café, low bun", "verdict": "REJECT", "identity": "younger, softer jaw: drift", "body": "consistent", "realism": "good", "anatomy": "hands on cup OK", "brief": "correct"},
+    {"key": "pilot2b:Q02", "shot": "café, curls", "verdict": "PASS", "identity": "good at three-quarter", "body": "consistent", "realism": "good", "anatomy": "hands on cup OK", "brief": "correct"},
+    {"key": "pilot2:Q03", "shot": "rooftop, straight hair", "verdict": "REJECT", "identity": "different person", "body": "slimmer than 09", "realism": "good", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot2b:Q03", "shot": "rooftop, curls", "verdict": "REVIEW", "identity": "moderate; face narrower/older", "body": "slimmer than 09", "realism": "good", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot2:Q04", "shot": "mountain, braids, climbing", "verdict": "REVIEW", "identity": "face small, upturned, unverifiable", "body": "consistent", "realism": "good", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot2b:Q04", "shot": "mountain, curls, climbing", "verdict": "REVIEW", "identity": "face small, unverifiable", "body": "consistent", "realism": "good", "anatomy": "OK", "brief": "correct; near-duplicate of pilot2:Q04"},
+    {"key": "pilot2:Q05", "shot": "snow, beanie, laughing", "verdict": "REVIEW", "identity": "medium: eyes closed, hat covers hair", "body": "n/a", "realism": "strong red cheek blotches, over-textured", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot2:Q06", "shot": "gym, top knot", "verdict": "REJECT", "identity": "sharper, older features", "body": "muscular, unlike 09", "realism": "good", "anatomy": "grip OK", "brief": "correct"},
+    {"key": "pilot2b:Q06", "shot": "gym, curls", "verdict": "REJECT", "identity": "still aged/sharpened", "body": "muscular", "realism": "heavy sweat sheen", "anatomy": "grip OK", "brief": "correct"},
+    {"key": "pilot2:Q07", "shot": "kitchen, looking back", "verdict": "PASS", "identity": "good", "body": "slightly broader than 09", "realism": "good", "anatomy": "OK", "brief": "correct"},
+    {"key": "pilot2:Q08", "shot": "grass, top-down", "verdict": "PASS", "identity": "good", "body": "slightly curvier than 09", "realism": "freckles heavier than 09", "anatomy": "hands OK", "brief": "correct"}
+  ],
+  "summary": {
+    "unique_images": 25, "PASS": 9, "REVIEW": 9, "REJECT": 7, "pass_rate": "36% (9/25)", "pass_or_review": "72% (18/25)",
+    "per_scene_best_of_pair": {"scenes": 20, "PASS": 9, "pass_rate": "45% (9/20)"},
+    "by_run": {"pilot (12)": "PASS 6, REVIEW 4, REJECT 2", "pilot2 (8)": "PASS 2, REVIEW 2, REJECT 4", "pilot2b (5 new)": "PASS 1, REVIEW 3, REJECT 1"}
+  }
+}
