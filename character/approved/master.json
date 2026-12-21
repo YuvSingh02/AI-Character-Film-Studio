@@ -1,0 +1,44 @@
+{
+  "status": "APPROVED MASTER (owner choice 2026-12-21: 'batch 1, 09, F05')",
+  "image_number": 9,
+  "candidate": "F05",
+  "seed": 2603051,
+  "file_on_instance": "/workspace/acfs/character/approved/master_F05_s2603051.png (copy of /workspace/acfs-env/ComfyUI/output/phase2/09_F05_s2603051_00001_.png)",
+  "sha256": "7b497080280b295deeb1f163d4680bf18637786bb00541cba7cf638ef2a64538",
+  "size": [
+    1088,
+    1440
+  ],
+  "prompt": "Photorealistic full-colour photograph of a fictional 23-year-old woman of Latin American appearance with tan skin, a round face with deep dimples, honey-brown eyes, and shoulder-length curly dark brown hair. She has a naturally curvy hourglass figure with a full natural bust, a slim defined waist, fuller hips and proportionate thighs, a healthy toned build and realistic natural anatomy without exaggeration. Framed from the top of her head to mid-thigh, she stands straight in a neutral relaxed pose facing the camera, arms relaxed at her sides, looking into the lens with a calm, natural expression. She wears a fitted plain white crew-neck t-shirt and high-waisted black leggings. Eye-level camera, soft natural window light, plain neutral grey studio background. Natural skin texture with visible pores and subtle imperfections, minimal makeup, no beauty filter, no skin smoothing. Shot on a 50mm lens at f/5.6, sharp focus, true-to-life colour.",
+  "identity_text": "a fictional 23-year-old woman of Latin American appearance with tan skin, a round face with deep dimples, honey-brown eyes, and shoulder-length curly dark brown hair.",
+  "model": {
+    "unet": "krea2_turbo_fp8_scaled.safetensors (sha256 eb4dd8c6...02f1)",
+    "clip": "qwen3vl_4b_fp8_scaled.safetensors type krea2 (sha256 54bd5144...7094)",
+    "vae": "wan_2.1_vae.safetensors (sha256 2fc39d31...976b)",
+    "lora": "none (node #28 bypassed)"
+  },
+  "sampler": {
+    "steps": 10,
+    "cfg": 1,
+    "sampler": "er_sde",
+    "scheduler": "simple",
+    "denoise": 1,
+    "negative": "ConditioningZeroOut of the positive"
+  },
+  "post": {
+    "ImageAddNoise": {
+      "seed": 0,
+      "strength": 0.02
+    }
+  },
+  "workflow": "workflows/working/260713_MICKMUMPITZ_KREA-2-IMG_1-0__phase2-candidates.json",
+  "software": "ComfyUI v0.28.2 306af3a, torch 2.13.0+cu130, RTX 6000 Ada (see benchmarks/phase1-gpu/versions.md)",
+  "embedded_metadata": "the PNG carries ComfyUI's API prompt in its 'prompt' text chunk",
+  "same_identity_alt_seed": {
+    "image_number": 10,
+    "seed": 2603052
+  },
+  "todo": [
+    "upload the full-resolution PNG to the private Hugging Face repo (not committed to public GitHub)"
+  ]
+}

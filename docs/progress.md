@@ -1,6 +1,6 @@
 # Progress Log
 
-## Phase 2 — Character candidates (2026-12-21) · status: **24 candidates generated, awaiting owner selection**
+## Phase 2 — Character candidates (2026-12-21) · status: **master approved: image 09 (F05, seed 2603051)**
 
 **Owner decisions:** Phase 1 approved. GPU price $0.654/h. Repo stays public. Download only the 18.6 GB Krea set. Bypass the creator's character LoRA. Show descriptions before generating. No dataset generation or training yet.
 
@@ -19,7 +19,9 @@
 
 **Round 2:** owner rejected 01–24. 12 new women (25–48, `configs/phase2_candidates_round2.json`) with body shape first, soft smile, warmer light. 24/24 OK, ≈ 14.5 min GPU (≈ $0.16). Expressions/light improved; bodies slightly curvier, still slim-leaning. `character/candidates/round2/`.
 
-**Next proposed action:** owner selects from 25–48 (or gives feedback for round 3), then the approved master is frozen with prompt, seed and settings.
+**Owner decision:** image **09** (F05, seed 2603051) chosen from 48 candidates. Frozen in `character/approved/master.json` (prompt, seed, models with SHA-256, sampler, workflow, software) with a preview; full-resolution PNG (sha256 `7b497080…4538`) on the instance at `character/approved/`, to be uploaded to the private HF repo.
+
+**Next proposed action (Phase 3, needs approval):** download the CCC 4.01 set (18.77 GB per the audit: FLUX.2 klein 9B FP8, Qwen3 8B, FLUX.2 VAE, consistency LoRA V2) and run a small pilot with this master as the reference.
 
 ## Owner decisions (2026-12-21)
 
