@@ -79,6 +79,11 @@ step "4 models (SHA-256 from first download)"
 if [ "$MODELS" = 1 ]; then
   bash "$REPO/scripts/setup/download_phase2.sh" "$COMFY"
   "$HFPY" "$REPO/scripts/setup/download_models.py" "$REPO/configs/models_phase3.tsv" --comfy "$COMFY" --report "$LOG/models_phase3.md"
+  # download_phase2.sh writes its evidence into benchmarks/phase2-downloads/; keep THIS instance's copy under $LOG
+  # and put the committed (original-instance) evidence back, so step 5 restores the old box's files unchanged
+  mkdir -p "$LOG/phase2-downloads" && cp -a "$REPO/benchmarks/phase2-downloads/." "$LOG/phase2-downloads/"
+  git -C "$REPO" checkout -- benchmarks/phase2-downloads
+  git -C "$REPO" clean -fq -- benchmarks/phase2-downloads
 fi
 cat > "$LOG/models.sha256" <<'EOF'
 eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1  diffusion_models/krea2_turbo_fp8_scaled.safetensors
@@ -115,6 +120,10 @@ for rel in man:
     for k, root in dest.items():
         if rel.startswith(k + "/"):
             t = Path(root) / rel[len(k) + 1:]; t.parent.mkdir(parents=True, exist_ok=True)
+            if t.exists() and rel not in STALE and sha(t) != man[rel]["sha256"]:
+                # a file this restore generated collides with a backed-up one: keep ours under benchmarks/restore/collisions
+                c = Path("$LOG") / "collisions" / rel; c.parent.mkdir(parents=True, exist_ok=True); shutil.move(t, c)
+                print("collision kept as", c)
             if not t.exists(): shutil.copy2(d / rel, t)
             assert rel in STALE or sha(t) == man[rel]["sha256"], ("restored file differs", t)
             n += 1
