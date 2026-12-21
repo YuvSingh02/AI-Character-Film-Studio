@@ -1,5 +1,9 @@
 # Progress Log
 
+## Phase 3 — CCC anchor references (2026-12-21) · status: **T-POSE + CLOSE-FRONT generated, awaiting owner approval**
+
+Owner approved recommendation 1 limited to the two anchors, following CCC's reference chain exactly. Both rebuilt node-for-node from the original graph (face-crop reference via CCC's AutoCropFaces + ImageResizeKJv2, IdentityGuidance, JoinStringMulti, ResolutionSelector, saved seeds/sizes). Deviations D1–D4 in `character/anchors/README.md` (main one: the creator's Pixar STYLE example left empty). ≈ $0.03 GPU. No other scenes generated, no models downloaded, no training.
+
 ## Phase 3 — pilot audit (2026-12-21) · status: **audit complete, awaiting owner decision**
 
 Audited all 25 unique pilot images (P01–P12, Q01–Q08, 2b Q01–Q04/Q06; 3 exact duplicates excluded) against master 09: **PASS 9, REVIEW 9, REJECT 7 → 36 %** (45 % taking the best image per scene). Report `docs/audit/phase3_pilot_audit.md`, data `character/audit/audit.json`, panels `character/audit/panels_preview/`.
