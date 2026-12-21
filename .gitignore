@@ -43,3 +43,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log.tmp
+character/approved/*.png
+character/body_edit/*.png
