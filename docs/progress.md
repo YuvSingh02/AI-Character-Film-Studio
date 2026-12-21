@@ -17,7 +17,9 @@
 - Identities are distinct and stable across the two seeds; framing, clothing and light follow the prompt.
 - **Body-shape adherence is weak:** all candidates render a similar slim build, not the requested curvy hourglass.
 
-**Next proposed action:** owner selects a candidate (or asks for a body-shape revision round), then the approved master is frozen with prompt, seed and settings.
+**Round 2:** owner rejected 01–24. 12 new women (25–48, `configs/phase2_candidates_round2.json`) with body shape first, soft smile, warmer light. 24/24 OK, ≈ 14.5 min GPU (≈ $0.16). Expressions/light improved; bodies slightly curvier, still slim-leaning. `character/candidates/round2/`.
+
+**Next proposed action:** owner selects from 25–48 (or gives feedback for round 3), then the approved master is frozen with prompt, seed and settings.
 
 ## Owner decisions (2026-12-21)
 
