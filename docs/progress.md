@@ -1,5 +1,13 @@
 # Progress Log
 
+## Phase 3 — Batch 2 + consolidation (2026-12-22) · status: **32 usable images, awaiting owner decision**
+
+- **Consolidated** all runs (144 images, 124 unique pixels): 21 genuine PASS, one per scene. The chain rerun was audited (6/20 PASS).
+- **Batch 2:** 21 new scene prompts on Option A (only those prompt strings changed; diff and job verified). **11/21 PASS**.
+- **Selection:** now **32**. Gaps: angry, sad, low angle, running/jumping.
+- **Evidence:** `docs/audit/phase3_dataset_consolidation.md`, `docs/audit/phase3_ccc_batch2_audit.md`; private HF `phase3/ccc_batch2/`, `phase3/dataset_candidates/` (87 files verified).
+- No training.
+
 ## Phase 3 — Blackwell A-repro + Option C (2026-12-22) · status: **done, audited — awaiting owner decision**
 
 - **A-repro** (Option A unchanged, Blackwell): the editor job is identical to Ada's, but the pixels are **not** (0/24 bit-exact; CLOSE-FRONT mean diff 1.15). Images are visually the same scenes.

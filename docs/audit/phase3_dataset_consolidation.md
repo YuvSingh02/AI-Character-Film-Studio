@@ -1,4 +1,4 @@
-# Phase 3 — Consolidated selection of genuine PASS images · 2026-12-22
+# Phase 3 — Consolidated selection of genuine PASS images · 2026-12-22 (updated after batch 2)
 
 No generation, downloads or training. All originals are untouched: the selection only **references** files.
 Tool: `scripts/validation/consolidate.py`. Selection: `character/dataset_candidates/selection.json`.
@@ -71,3 +71,32 @@ The selection check finds 0 exact duplicates. Two hash-flagged pairs (#1/#2 fron
 - **Lighting:** one night scene; no harsh-sun or backlit close-up passed.
 
 Backup: private HF `phase3/dataset_candidates/` (11 files, re-download verified 0 bad). The image originals stay in their existing run folders and HF backups.
+
+## Update after batch 2 (same day): **32 usable images**
+
+- **Batch 2:** 11 PASS out of 21 (`docs/audit/phase3_ccc_batch2_audit.md`), added as #22–#32.
+- **Inventory:** 168 images, 145 unique pixel contents. The 3 batch-2 reference passes are pixel-identical to A-repro and are not added.
+- **Selection check:** 0 exact duplicates. Hash-flagged pairs checked by eye and kept: #4/#22 eyes open vs closed; #23 beach vs the white-studio #1/#2; #16/#17 and #16/#22 different expressions.
+
+| # | Image | Angle | Emotion | Pose | Outfit | Distance |
+|---|---|---|---|---|---|---|
+| 22 | ccc_batch2:BACKLIT | front | calm, eyes closed | head | white linen shirt | close-up |
+| 23 | ccc_batch2:BEACH | back / over-shoulder | soft smile | standing at shoreline | swimsuit | full body |
+| 24 | ccc_batch2:BED | front | warm smile | sitting, book | striped pajamas | medium |
+| 25 | ccc_batch2:CLOSE-SMILE | three-quarter | shy smile | head | denim jacket | close-up |
+| 26 | ccc_batch2:COFFEE | front | laughing | standing, mug | wool coat + scarf | medium |
+| 27 | ccc_batch2:DECKCHAIR | front | smile | kneeling, gardening | striped tee + apron | full body |
+| 28 | ccc_batch2:FLYING-LAVA | front | joyful | spinning | midi skirt + tee | full body |
+| 29 | ccc_batch2:HIGH-ANGLE | three-quarter front | smile | cycling | blazer + trousers | full body |
+| 30 | ccc_batch2:NIGHTCLUB | front | laughing | dancing | black slip dress | full body |
+| 31 | ccc_batch2:OFFICE | front | confident smile | sitting at desk | navy blazer | medium |
+| 32 | ccc_batch2:SIDE-WALK | front | relaxed | walking toward camera | leather jacket + jeans | full body |
+
+### Remaining coverage gaps
+
+- **Count:** 32 of ≈ 60 planned.
+- **Emotions:** still no angry or sad PASS (both aged again). Now covered: eyes closed, shy, laughing, confident.
+- **Angles:** still no low angle; the prompts did not move the camera.
+- **Action:** now spinning, cycling and dancing. Still no running or jumping.
+- **Outfits:** improved, with 11 new kinds (swimwear, coat, blazer ×2, slip dress, pajamas, leather jacket, skirt, apron, denim, linen). Still white tee in 15/32.
+- **Hair:** curls in 31/32 (one low bun).

@@ -1,0 +1,8 @@
+# batch 2 on Blackwell 67286960 (editor console 404/405 resource lines omitted; same as every run)
+# job diff vs A-repro: 749/749 nodes, ids identical; 21 nodes differ, exactly the 21 prompt StringConstantMultiline nodes, only their 'string' input.
+09:38:45 graph nodes after open: 451
+09:38:45 pressed Run
+09:38:46 job sent by editor: api nodes = 749
+09:48:58 prompt 08988831-d199-4ab6-b75f-75269fc9db74 status "success" completed True
+09:48:58 output images: 51 elapsed s 612
+# reference passes vs A-repro: T-POSE IDENTICAL, CLOSE-FRONT IDENTICAL, BACK-VIEW IDENTICAL (np.array_equal)
