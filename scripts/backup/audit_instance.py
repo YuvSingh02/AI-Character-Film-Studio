@@ -27,7 +27,12 @@ def hashes(p):
     with open(p, "rb") as fh:
         for b in iter(lambda: fh.read(1 << 22), b""): h.update(b); g.update(b)
     return h.hexdigest(), g.hexdigest(), size
-rep = {"hf_files": n, "found": 0, "official": [], "derived": [], "missing": [], "bytes_checked": 0}
+import subprocess
+# files committed to GitHub and unmodified on the instance are backed up there (public repo: text and previews only)
+tracked = set(subprocess.run(["git", "-C", str(A), "ls-files"], capture_output=True, text=True).stdout.split("\n"))
+dirty = {l[3:] for l in subprocess.run(["git", "-C", str(A), "status", "--porcelain"], capture_output=True, text=True).stdout.split("\n") if l and not l.startswith("??")}
+gh_clean = {str(A / t) for t in tracked - dirty if t}
+rep = {"hf_files": n, "found": 0, "github": 0, "official": [], "derived": [], "missing": [], "bytes_checked": 0}
 for root in AUDIT:
     if not root.exists(): continue
     for p in sorted(root.rglob("*")):
@@ -35,11 +40,12 @@ for root in AUDIT:
         s, b, size = hashes(p); rep["bytes_checked"] += size
         if s in hf256 or b in hfblob: rep["found"] += 1; continue
         rel = str(p)
-        if p.name in OFFICIAL: rep["official"].append(rel)
-        elif str(p).startswith(str(C / "input/acfs")) or "/wf/" in rel or rel.endswith(("_box.json", "_box.log", "_box.txt")) and False: rep["derived"].append(rel)
+        if rel in gh_clean: rep["github"] += 1
+        elif p.name in OFFICIAL: rep["official"].append(rel)
+        elif rel.startswith(str(C / "input/acfs")): rep["derived"].append(rel)  # copies made by scripts from backed-up files
         else: rep["missing"].append(dict(path=rel, bytes=size, sha256=s))
 out = A / "benchmarks/backup-final-audit"; out.mkdir(parents=True, exist_ok=True)
 json.dump(rep, open(out / "audit.json", "w"), indent=1)
-print("HF files", n, "| local found", rep["found"], "| official", len(rep["official"]), "| derived", len(rep["derived"]), "| missing", len(rep["missing"]), "| GB checked", round(rep["bytes_checked"] / 1e9, 2))
+print("HF files", n, "| local found", rep["found"], "| github", rep["github"], "| official", len(rep["official"]), "| derived", len(rep["derived"]), "| missing", len(rep["missing"]), "| GB checked", round(rep["bytes_checked"] / 1e9, 2))
 for m in rep["missing"][:60]: print("MISSING", m["bytes"], m["path"])
 print("AUDIT_OK" if not rep["missing"] else f"AUDIT_MISSING {len(rep['missing'])}")
