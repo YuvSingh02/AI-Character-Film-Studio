@@ -4,10 +4,11 @@
 # Requires: verified skeletons in ComfyUI/input/acfs/p7c_pose_ref{01,06}.png (p7c_pose.py), ComfyUI up with the new nodes.
 set -uo pipefail
 REPO=${REPO:-/workspace/acfs}; COMFY=${COMFY:-/workspace/acfs-env/ComfyUI}; PY=$COMFY/venv/bin/python; PW=/workspace/pw-venv/bin/python
-E=$REPO/benchmarks/phase7c/run; W=$REPO/benchmarks/phase7c/wf; RL=$REPO/benchmarks/phase7c; mkdir -p "$E"; cd "$REPO"
-say() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$E/run_phase7c.log"; }
-for r in 01 06; do [ -s "$COMFY/input/acfs/p7c_pose_ref$r.png" ] || { say "STOP: skeleton ref$r missing"; exit 1; }; done
-"$PY" scripts/eval/make_krea_7c_workflows.py --repo "$REPO" --upstream "$RL/upstream/krea2_controlnet_pose.json" --out "$W" | tee -a "$E/run_phase7c.log" || exit 1
+V=${VARIANT:-}  # "" = 7C (face landmarks) | "_nf" = 7C-nf (face landmarks off)
+E=$REPO/benchmarks/phase7c$V/run; W=$REPO/benchmarks/phase7c$V/wf; RL=$REPO/benchmarks/phase7c; mkdir -p "$E"; cd "$REPO"
+say() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$E/run_phase7c$V.log"; }
+for r in 01 06; do [ -s "$COMFY/input/acfs/p7c_pose${V}_ref$r.png" ] || { say "STOP: skeleton ref$r missing"; exit 1; }; done
+"$PY" scripts/eval/make_krea_7c_workflows.py --repo "$REPO" --upstream "$RL/upstream/krea2_controlnet_pose.json" --out "$W" --skel "p7c_pose$V" --tag "$V" | tee -a "$E/run_phase7c$V.log" || exit 1
 (nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format=csv -l 1 > "$E/vram.csv" 2>&1 &) ; sleep 1
 comfylog() { ls -t "$RL"/comfy_start_*.log | head -1; }
 gate() {
@@ -25,20 +26,20 @@ print("GATE_OK" if im.size == (896, 1152) and max(ImageStat.Stat(im.convert("L")
 PY
 }
 off=$(( $(stat -c %s "$(comfylog)") + 1 ))
-"$PW" scripts/eval/run_ui_batch.py --plan "$W/plan_01.json" --evidence "$E" | tail -2 | tee -a "$E/run_phase7c.log"
+"$PW" scripts/eval/run_ui_batch.py --plan "$W/plan_01.json" --evidence "$E" | tail -2 | tee -a "$E/run_phase7c$V.log"
 G=$(gate "$off"); say "image 1 gate: $G"
 if [ "$G" = OOM ]; then
   say "OOM -> restart ComfyUI with --lowvram (precision/strength/settings unchanged), image 1 once more"
-  COMFY_ARGS=--lowvram COMFY=$COMFY PORT=8388 LOG=$RL bash scripts/setup/start_comfyui.sh | tee -a "$E/run_phase7c.log"
+  COMFY_ARGS=--lowvram COMFY=$COMFY PORT=8388 LOG=$RL bash scripts/setup/start_comfyui.sh | tee -a "$E/run_phase7c$V.log"
   off=$(( $(stat -c %s "$(comfylog)") + 1 ))
-  "$PW" scripts/eval/run_ui_batch.py --plan "$W/plan_01.json" --evidence "$E" | tail -2 | tee -a "$E/run_phase7c.log"
+  "$PW" scripts/eval/run_ui_batch.py --plan "$W/plan_01.json" --evidence "$E" | tail -2 | tee -a "$E/run_phase7c$V.log"
   G=$(gate "$off"); say "image 1 gate (lowvram): $G"
 fi
 [ "$G" = GATE_OK ] || { say "STOP: gate failed ($G)"; pkill -f "nvidia-smi --query-gpu=timestamp" || true; exit 1; }
 say "continuing with images 2-4"
-"$PW" scripts/eval/run_ui_batch.py --plan "$W/plan_rest.json" --evidence "$E" | tail -2 | tee -a "$E/run_phase7c.log"
+"$PW" scripts/eval/run_ui_batch.py --plan "$W/plan_rest.json" --evidence "$E" | tail -2 | tee -a "$E/run_phase7c$V.log"
 pkill -f "nvidia-smi --query-gpu=timestamp" || true
 say "oom lines: $(grep -ciE 'out of memory' "$(comfylog)" || true); lora-key-not-loaded: $(grep -ciE 'lora key not loaded' "$(comfylog)" || true)"
 grep -E "loaded (completely|partially)|lowvram|Requested to load|patches attached" "$(comfylog)" | tail -12 > "$E/memory_mode.txt"
-"$PY" scripts/eval/p7c_post.py --ev "$E" --wf "$W" --repo "$REPO" --comfy "$COMFY" | tail -4 | tee -a "$E/run_phase7c.log"
+"$PY" scripts/eval/p7c_post.py --ev "$E" --wf "$W" --repo "$REPO" --comfy "$COMFY" --skel "p7c_pose$V" --tag "$V" ${V:+--with7c $REPO/benchmarks/phase7c/run/metadata_box.json} | tail -4 | tee -a "$E/run_phase7c$V.log"
 say "PHASE7C_RUN_DONE"

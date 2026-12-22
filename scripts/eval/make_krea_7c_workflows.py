@@ -21,6 +21,7 @@ POSE_LORA = "krea/pose/krea2_turbo_openpose_controlnet.safetensors"
 ap = argparse.ArgumentParser(); ap.add_argument("--repo", default="."); ap.add_argument("--upstream", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--config", default="configs/phase7b_instagram_prompts.json")
 ap.add_argument("--items", default="ref01_outdoor_black_A:01,ref06_premium_gym_B:06"); ap.add_argument("--strengths", default="0.8,1.0")
+ap.add_argument("--skel", default="p7c_pose", help="skeleton file stem in ComfyUI/input/acfs (7C-nf: p7c_pose_nf)"); ap.add_argument("--tag", default="", help="output/id suffix (7C-nf: _nf)")
 a = ap.parse_args(); R = pathlib.Path(a.repo)
 raw = (R / ORIG).read_bytes(); assert hashlib.sha256(raw).hexdigest() == ORIG_SHA, "original workflow changed"
 upraw = pathlib.Path(a.upstream).read_bytes(); assert hashlib.sha256(upraw).hexdigest().startswith(UP_SHA), "upstream workflow differs"
@@ -44,9 +45,9 @@ def build(it, ref, s):
     assert N[28]["widgets_values"][1] == 0.96
     N[4]["widgets_values"][0] = it["prompt"]; N[6]["widgets_values"][0], N[6]["widgets_values"][1] = it["width"], it["height"]
     N[7]["widgets_values"][0], N[7]["widgets_values"][1] = it["seed"], "fixed"
-    tag = f"p{int(round(s * 100)):03d}"; prefix = f"phase7c/{it['id']}_s{it['seed']}_{tag}"; N[20]["widgets_values"][0] = prefix
+    tag = f"p{int(round(s * 100)):03d}"; prefix = f"phase7c{a.tag}/{it['id']}_s{it['seed']}_{tag}"; N[20]["widgets_values"][0] = prefix
     new = [tmpl("Krea2OstrisEditModelPatch", 100, [380, 120], [True]), tmpl("LoraLoaderModelOnly", 101, [380, 820], [POSE_LORA, s]),
-           tmpl("LoadImage", 102, [140, 960], [f"acfs/p7c_pose_ref{ref}.png", "image"]),
+           tmpl("LoadImage", 102, [140, 960], [f"acfs/{a.skel}_ref{ref}.png", "image"]),
            tmpl("TextEncodeKrea2OstrisEdit", 103, [580, 640], [it["prompt"]]),
            tmpl("FluxKontextMultiReferenceLatentMethod", 104, [820, 640], ["index_timestep_zero"])]
     w["nodes"] += new; N = {n["id"]: n for n in w["nodes"]}; nl = [w["last_link_id"]]
@@ -79,9 +80,9 @@ for spec in a.items.split(","):
                 if key in ("inputs", "outputs", "widgets_values"): continue
                 assert n.get(key) == m.get(key), (nid, key)
         assert set(w2) - set(o2) == {100, 101, 102, 103, 104} and set(o2) <= set(w2)
-        assert all(w2[102]["widgets_values"][0].startswith("acfs/p7c_pose_ref") for _ in [0])  # skeleton only
-        f = out / f"7c_{it['id']}_{tag}.json"; f.write_text(json.dumps(w, indent=2))
-        plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": f"{it['id']}_{tag}", "seed": it["seed"], "prefix": prefix,
+        assert all(w2[102]["widgets_values"][0].startswith(f"acfs/{a.skel}_ref") for _ in [0])  # skeleton only
+        f = out / f"7c{a.tag}_{it['id']}_{tag}.json"; f.write_text(json.dumps(w, indent=2))
+        plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": f"{it['id']}_{tag}{a.tag}", "seed": it["seed"], "prefix": prefix,
                      "ref": ref, "pose_strength": s, "src_id": it["id"]})
 (out / "plan.json").write_text(json.dumps(plan, indent=1)); (out / "plan_01.json").write_text(json.dumps(plan[:1], indent=1))
 (out / "plan_rest.json").write_text(json.dumps(plan[1:], indent=1)); print("WORKFLOWS_7C_OK", len(plan))

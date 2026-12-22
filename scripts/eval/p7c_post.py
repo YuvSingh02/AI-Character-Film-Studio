@@ -9,7 +9,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageStat
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generation"))
 import run_ccc_pilot as P
 ap = argparse.ArgumentParser(); ap.add_argument("--ev", required=True); ap.add_argument("--wf", required=True); ap.add_argument("--repo", default="/workspace/acfs")
-ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI"); ap.add_argument("--port", type=int, default=8388); a = ap.parse_args()
+ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI"); ap.add_argument("--port", type=int, default=8388)
+ap.add_argument("--skel", default="p7c_pose"); ap.add_argument("--tag", default=""); ap.add_argument("--with7c", default="", help="7C (face landmarks) metadata.json -> 5-column sheet")
+a = ap.parse_args()
 E, R, C = Path(a.ev), Path(a.repo), Path(a.comfy); base = f"http://127.0.0.1:{a.port}"
 cfg = json.load(open(R / "configs/phase7b_instagram_prompts.json")); B = {i["id"]: i for i in cfg["images"]}
 plan = json.load(open(Path(a.wf) / "plan.json")); info = P.get(base + "/object_info")
@@ -22,7 +24,7 @@ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def crop(src, key):
     shutil.copy(src, C / "input/acfs" / f"p7c_{key}.png"); c = P.defaults(info, "AutoCropFaces"); c.update(image=["1", 0], number_of_faces=1)
     h = P.run(base, {"1": {"class_type": "LoadImage", "inputs": {"image": f"acfs/p7c_{key}.png"}}, "2": {"class_type": "AutoCropFaces", "inputs": c},
-                     "3": {"class_type": "SaveImage", "inputs": {"images": ["2", 0], "filename_prefix": f"phase7c_faces/{key}"}}})
+                     "3": {"class_type": "SaveImage", "inputs": {"images": ["2", 0], "filename_prefix": f"phase7c{a.tag}_faces/{key}"}}})
     ims = [im for o in h.get("outputs", {}).values() for im in o.get("images", [])]
     return str(C / "output" / ims[0]["subfolder"] / ims[0]["filename"]) if ims else None
 meta, fails = [], []
@@ -32,7 +34,7 @@ for p in plan:
     s = json.load(open(E / "sent" / (Path(r["file"]).stem + ".json"))); g = lambda n, k: s.get(n, {}).get("inputs", {}).get(k)
     want = {("1", "unet_name"): cfg["unet"], ("28", "lora_name"): "krea/" + cfg["lora_file"], ("28", "strength_model"): 0.96,
             ("101", "lora_name"): "krea/pose/krea2_turbo_openpose_controlnet.safetensors", ("101", "strength_model"): p["pose_strength"],
-            ("100", "kv_cache"): True, ("102", "image"): f"acfs/p7c_pose_ref{p['ref']}.png", ("103", "prompt"): it["prompt"], ("4", "text"): it["prompt"],
+            ("100", "kv_cache"): True, ("102", "image"): f"acfs/{a.skel}_ref{p['ref']}.png", ("103", "prompt"): it["prompt"], ("4", "text"): it["prompt"],
             ("6", "width"): it["width"], ("6", "height"): it["height"], ("7", "seed"): it["seed"], ("7", "steps"): 10, ("7", "cfg"): 1,
             ("7", "sampler_name"): "er_sde", ("7", "scheduler"): "simple", ("29", "strength"): 0.02, ("104", "reference_latents_method"): "index_timestep_zero"}
     for (n, k), v in want.items():
@@ -75,5 +77,21 @@ for j, r in enumerate(refs):
     for i, (lab, p) in enumerate(fcols):
         x = i * 310; fd.text((x + 6, j * 340 + 6), f"{r} {lab}", fill=(255, 210, 0), font=F(18)); fs.paste(tile(p, 300, 300), (x, j * 340 + 34))
 fs.save(E / "sheets" / "faces_7c.jpg", quality=92)
+if a.with7c:  # 7C-nf: Reference | 7B | 7C face landmarks | 7C no face landmarks | F05 master, one row per pose strength
+    W7 = {(m["src_id"], m["pose_strength"]): m for m in json.load(open(a.with7c))["images"]}
+    for r in refs:
+        ms = sorted([m for m in meta if m["ref"] == r], key=lambda m: m["pose_strength"]); sid = ms[0]["src_id"]
+        refp = next((R / "benchmarks/phase7b/refs_private").glob(f"ref{r}.*")); TW, TH = 440, 566
+        sh = Image.new("RGB", (5 * TW + 40, len(ms) * (TH + L) + len(ms) * (300 + L)), (14, 14, 14)); d = ImageDraw.Draw(sh); y = 0
+        for m in ms:
+            o = W7[(sid, m["pose_strength"])]
+            cols = [(f"{r} Reference", refp, None), (f"7B s{B[sid]['seed']}", prevI[sid], prevF[sid]), (f"7C face lm @{m['pose_strength']}", o["image"], o["face"]),
+                    (f"7C no face lm @{m['pose_strength']}", m["image"], m["face"]), ("F05 master", None, master)]
+            for i, (lab, p_, f_) in enumerate(cols):
+                x = i * (TW + 10); d.text((x + 6, y + 8), lab, fill=(255, 210, 0), font=F(20))
+                if p_: sh.paste(tile(p_, TW, TH), (x, y + L))
+                if f_: sh.paste(tile(f_, 300, 300), (x + (TW - 300) // 2, y + L + TH + L))
+            y += TH + L + 300 + L
+        sh.save(E / "sheets" / f"compare5_ref{r}.jpg", quality=92)
 for f in fails: print("FAIL", f)
 print(("P7C_POST_OK" if not fails else f"P7C_POST_FAIL {len(fails)}"), len(meta)); sys.exit(1 if fails else 0)
