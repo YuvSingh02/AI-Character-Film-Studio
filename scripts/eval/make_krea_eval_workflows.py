@@ -35,12 +35,13 @@ ap.add_argument("--pass-name", required=True)
 ap.add_argument("--steps", nargs="+", type=int, required=True)
 ap.add_argument("--seed", type=int, required=True)
 ap.add_argument("--out", required=True)
+ap.add_argument("--prompts-file", default="configs/phase6_eval_prompts.json")
 a = ap.parse_args()
 R = pathlib.Path(a.repo)
 raw = (R / ORIG).read_bytes()
 assert hashlib.sha256(raw).hexdigest() == ORIG_SHA, "original workflow changed"
 orig = json.loads(raw)
-ev = json.load(open(R / "configs/phase6_eval_prompts.json"))["checkpoint_eval"]
+ev = json.load(open(R / a.prompts_file))["checkpoint_eval"]
 prompts = dict(ev["prompts"]); prompts["X_leak"] = ev["leak_check"]
 idx = {n["id"]: i for i, n in enumerate(orig["nodes"])}
 allowed = {f"/nodes/{idx[1]}/widgets_values/0", f"/nodes/{idx[28]}/widgets_values/0", f"/nodes/{idx[4]}/widgets_values/0",

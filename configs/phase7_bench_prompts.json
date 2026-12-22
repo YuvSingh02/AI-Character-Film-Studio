@@ -1,0 +1,54 @@
+{
+  "note": "Phase 7 benchmark prompts [OURS]. Same 12 scenarios as Phase 6 (configs/phase6_eval_prompts.json) rewritten for: explicit adult female identity, single subject, framing, realistic lighting. Difficulty kept (same expression/angle/action/outfit). Checkpoint 1000 only, seeds 101 and 202, LoRA 0.96, all other Mick Krea 2 IMG settings unchanged (1920x1080, 10 steps, er_sde/simple, cfg 1, fp8 Turbo).",
+  "checkpoint_eval": {
+    "seed_pass1": 101,
+    "seed_pass2": 202,
+    "checkpoints": [
+      1000
+    ],
+    "lora_strength": 0.96,
+    "prompts": {
+      "E01_angry": "Photorealistic head-and-shoulders portrait of Z3lv4F05, a young adult woman in her mid-twenties, alone in the frame. Angry expression: brows pulled down and together, eyes narrowed, lips pressed tight, jaw clenched. Plain mid-gray studio backdrop, soft diffused key light from the front-left with gentle fill, smooth youthful skin with natural texture, shot on an 85mm lens at eye level.",
+      "E02_sad": "Photorealistic medium close-up of Z3lv4F05, a young adult woman in her mid-twenties, alone, sitting beside a rain-streaked window. Sad expression, eyes lowered and red-rimmed, a single clear tear running down her left cheek. Soft gray overcast daylight from the window, blurred wet street outside, natural skin texture, eye-level camera.",
+      "E03_fear": "Photorealistic medium close-up of Z3lv4F05, a young adult woman in her mid-twenties, alone in a dark empty hallway. Frightened expression, eyes wide, mouth wide open in a gasp. She holds a flashlight herself; its single beam lights her face from below and the rest of the hallway falls into darkness. Realistic low-light photograph with fine grain.",
+      "E04_disgust": "Photorealistic head-and-shoulders portrait of Z3lv4F05, a young adult woman in her mid-twenties, alone in a bright home kitchen. Disgusted expression: nose wrinkled hard, upper lip curled up on one side, head pulled back, eyes squinting, as she holds an open carton of spoiled milk away from her face at arm's length. Soft natural window light, smooth youthful skin, eye-level camera.",
+      "L01_low_full": "Photorealistic low-angle full-body shot of Z3lv4F05, a young adult woman in her mid-twenties, standing alone on a city sidewalk, camera placed on the ground looking up at her. Black knee-length trench coat and black leather boots, full head and feet in frame. Overcast sky behind her, soft even daylight, brick buildings receding on both sides.",
+      "L02_worms_eye": "Photorealistic extreme low-angle worm's-eye view of Z3lv4F05, a young adult woman in her mid-twenties, alone, standing over the camera and looking down at it with a slight smile, arms relaxed at her sides. White t-shirt and blue jeans, tall pine trees converging into a bright blue sky behind her, natural daylight with soft shadows.",
+      "R01_running": "Photorealistic full-body side view of Z3lv4F05, a young adult woman in her mid-twenties, running alone along a beach at sunrise, mid-stride with one foot off the sand, her loose curls bouncing, face turned slightly toward the camera. Gray tracksuit and white running shoes, warm low golden sunlight, gentle motion blur in the background only.",
+      "R02_jump": "Photorealistic full-body shot of Z3lv4F05, a young adult woman in her mid-twenties, alone in the middle of a green park lawn, caught at the top of a joyful jump: both feet clearly off the ground, knees bent, arms raised high, a visible gap of grass and shadow beneath her shoes. Yellow sundress, bright afternoon sun, fast shutter freezing the motion.",
+      "O01_suit": "Photorealistic medium shot, three-quarter view, of Z3lv4F05, a young adult woman in her mid-twenties, standing alone in a glass office lobby. Tailored charcoal business suit over a white silk blouse, calm confident expression. Soft daylight through the glass walls, polished floor, blurred lobby behind her.",
+      "O02_winter": "Photorealistic medium shot of Z3lv4F05, a young adult woman in her mid-twenties, standing alone on a snowy mountain village street. Red puffer jacket, red knit beanie, chunky knit scarf, a few curls showing at the edges of the beanie, slight smile. Soft overcast winter light, snow-covered chalets blurred behind her.",
+      "O03_gown": "Photorealistic full-length portrait of Z3lv4F05, a young adult woman in her mid-twenties, the single subject, standing alone on the left third of the frame in an emerald silk evening gown with a thigh-high slit. Behind her, a grand gala ballroom with crystal chandeliers and softly out-of-focus guests far in the background. Warm chandelier light, shallow depth of field, her full figure from head to the hem of the gown in frame.",
+      "O04_swim": "Photorealistic medium shot of Z3lv4F05, a young adult woman in her mid-twenties, alone, sitting on the edge of a swimming pool facing the camera, framed from mid-thigh up with her whole head and some space above it in the frame. Black one-piece swimsuit, bright sun with soft reflections from the water, eye-level camera."
+    },
+    "leak_check": "a woman with short blonde hair sitting in a park, medium shot, photorealistic photograph",
+    "phase6_issue": {
+      "E01_angry": "Ageing/heavy skin texture in a tight frontal close-up (p1 REVIEW, p2 REVIEW)",
+      "E02_sad": "Tears missing on seed 202 (p2 REVIEW)",
+      "E03_fear": "OK at 1000; later checkpoints added extra people/flashlights",
+      "E04_disgust": "Read as a frown, not disgust (p1 REVIEW, p2 REVIEW)",
+      "L01_low_full": "PASS 2/2; keep difficulty, add explicit identity",
+      "L02_worms_eye": "PASS 2/2; later checkpoints stretched the arms",
+      "R01_running": "Profile read older, hair tied (p1 REVIEW); 1750 drew a man",
+      "R02_jump": "Feet on the ground on seed 202 (p2 REVIEW)",
+      "O01_suit": "PASS 2/2; keep difficulty, add explicit identity",
+      "O02_winter": "PASS 2/2 at 1000; 1750/2000 drew a bearded man",
+      "O03_gown": "Three copies of the character in every image, both seeds (FAIL 2/2)",
+      "O04_swim": "PASS 2/2 at 1000; later checkpoints cropped the head off"
+    },
+    "original_prompts": {
+      "E01_angry": "Z3lv4F05, close-up portrait, angry expression with furrowed brows and clenched jaw, plain gray studio background, soft frontal light, photorealistic photograph",
+      "E02_sad": "Z3lv4F05, close-up portrait, sad expression, looking down, tears on her cheeks, rainy window behind her, soft gray daylight, photorealistic photograph",
+      "E03_fear": "Z3lv4F05, medium close-up, frightened expression, wide-open mouth, dark hallway lit by a single flashlight, photorealistic photograph",
+      "E04_disgust": "Z3lv4F05, close-up portrait, disgusted expression, wrinkled nose, kitchen background, natural light, photorealistic photograph",
+      "L01_low_full": "Z3lv4F05, low angle full-body shot from the ground, standing on a city sidewalk, black trench coat and boots, overcast sky behind her, photorealistic photograph",
+      "L02_worms_eye": "Z3lv4F05, extreme low angle worm's-eye view, looking down at the camera with a slight smile, under tall pine trees, white t-shirt and jeans, bright daylight, photorealistic photograph",
+      "R01_running": "Z3lv4F05 running along a beach at sunrise, full body, mid-stride, gray tracksuit and running shoes, side view, motion blur in the background, photorealistic photograph",
+      "R02_jump": "Z3lv4F05 jumping in the air with arms raised, full body, green park lawn, yellow sundress, bright afternoon sun, photorealistic photograph",
+      "O01_suit": "Z3lv4F05 in a tailored charcoal business suit and white blouse, standing in a glass office lobby, medium shot, three-quarter view, soft daylight, photorealistic photograph",
+      "O02_winter": "Z3lv4F05 in a red puffer jacket, knit beanie and scarf, snowy mountain village street, medium shot, overcast light, photorealistic photograph",
+      "O03_gown": "Z3lv4F05 in an emerald silk evening gown at a gala, full body, warm chandelier light, photorealistic photograph",
+      "O04_swim": "Z3lv4F05 in a black one-piece swimsuit at the edge of a pool, medium shot, front view, bright sun, photorealistic photograph"
+    }
+  }
+}
