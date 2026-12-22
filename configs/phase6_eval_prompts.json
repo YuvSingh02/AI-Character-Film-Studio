@@ -1,0 +1,47 @@
+{
+  "note": "Phase 6 evaluation prompts [OURS]. training_samples run inside AI Toolkit on Krea 2 Raw every 250 steps (Mick: simple prompts). checkpoint_eval runs after training on Krea 2 Turbo in a working copy of Mick's Krea 2 IMG workflow (LoRA loader #28 -> our checkpoint), fixed seeds, for checkpoints 1000-2500, focus 1250-2000 (Mick). Prompts describe only what varies; identity comes from the trigger.",
+  "trigger": "Z3lv4F05",
+  "training_samples": [
+    "Z3lv4F05, front view, neutral expression, white t-shirt, plain white studio background",
+    "Z3lv4F05, close-up portrait, angry expression, frowning, plain gray background",
+    "Z3lv4F05, close-up portrait, sad expression, soft window light",
+    "Z3lv4F05, low angle shot, standing on a city rooftop, red hoodie, overcast sky",
+    "Z3lv4F05 running on a beach, gray tracksuit, full body, morning light",
+    "Z3lv4F05 in an emerald evening gown at a gala, medium shot, warm light",
+    "a woman with short blonde hair sitting in a park, medium shot"
+  ],
+  "checkpoint_eval": {
+    "checkpoints": [
+      1000,
+      1250,
+      1500,
+      1750,
+      2000,
+      2500
+    ],
+    "prompts": {
+      "E01_angry": "Z3lv4F05, close-up portrait, angry expression with furrowed brows and clenched jaw, plain gray studio background, soft frontal light, photorealistic photograph",
+      "E02_sad": "Z3lv4F05, close-up portrait, sad expression, looking down, tears on her cheeks, rainy window behind her, soft gray daylight, photorealistic photograph",
+      "E03_fear": "Z3lv4F05, medium close-up, frightened expression, wide-open mouth, dark hallway lit by a single flashlight, photorealistic photograph",
+      "E04_disgust": "Z3lv4F05, close-up portrait, disgusted expression, wrinkled nose, kitchen background, natural light, photorealistic photograph",
+      "L01_low_full": "Z3lv4F05, low angle full-body shot from the ground, standing on a city sidewalk, black trench coat and boots, overcast sky behind her, photorealistic photograph",
+      "L02_worms_eye": "Z3lv4F05, extreme low angle worm's-eye view, looking down at the camera with a slight smile, under tall pine trees, white t-shirt and jeans, bright daylight, photorealistic photograph",
+      "R01_running": "Z3lv4F05 running along a beach at sunrise, full body, mid-stride, gray tracksuit and running shoes, side view, motion blur in the background, photorealistic photograph",
+      "R02_jump": "Z3lv4F05 jumping in the air with arms raised, full body, green park lawn, yellow sundress, bright afternoon sun, photorealistic photograph",
+      "O01_suit": "Z3lv4F05 in a tailored charcoal business suit and white blouse, standing in a glass office lobby, medium shot, three-quarter view, soft daylight, photorealistic photograph",
+      "O02_winter": "Z3lv4F05 in a red puffer jacket, knit beanie and scarf, snowy mountain village street, medium shot, overcast light, photorealistic photograph",
+      "O03_gown": "Z3lv4F05 in an emerald silk evening gown at a gala, full body, warm chandelier light, photorealistic photograph",
+      "O04_swim": "Z3lv4F05 in a black one-piece swimsuit at the edge of a pool, medium shot, front view, bright sun, photorealistic photograph"
+    },
+    "leak_check": "a woman with short blonde hair sitting in a park, medium shot, photorealistic photograph",
+    "lora_strength": 1.0,
+    "criteria": [
+      "identity matches master F05 (face, curls, body)",
+      "the prompted expression, angle, action and outfit are followed, not the training-set white tee",
+      "realism: skin, hands, anatomy",
+      "leak check: blonde woman must NOT look like Z3lv4F05"
+    ],
+    "seed_pass1": 101,
+    "seed_pass2_top2_checkpoints": 202
+  }
+}

@@ -1,0 +1,94 @@
+# Phase 6 proposal: Krea 2 Raw character LoRA, Ostris AI Toolkit @ 5686b55 (2026-12-21).
+# NOT RUN. Needs owner approval. Every value is tagged with where it comes from:
+#   [MICK]   confirmed in Mick's CCC 4.0 tutorial transcript (S32, dependency-audit 7.2)
+#   [UI]     AI Toolkit UI default job (ui/src/app/jobs/new/jobConfig.ts) or the "Krea 2 (raw)" card
+#            (extensions_built_in/diffusion_models/ui.tsx L2813). Mick worked in this UI.
+#   [OURS]   our choice or assumption (see docs/phase6_training_plan.md)
+# The run.py defaults for YAML are NOT the UI defaults (e.g. save_every 1000), so every field
+# is written out explicitly to match the UI job Mick would get.
+job: extension
+config:
+  name: Z3lv4F05_krea2_v1                      # [OURS]
+  process:
+    - type: diffusion_trainer                   # [UI]
+      training_folder: /workspace/aitk-output   # [OURS]
+      device: cuda
+      trigger_word: Z3lv4F05                    # [MICK] trigger field used; value [OURS]. Captions already contain it once (checked), so nothing is prepended
+      performance_log_every: 10                 # [UI]
+      network:
+        type: lora                              # [MICK]
+        linear: 32                              # [UI] default; Mick "kept the default" for one character (value not stated)
+        linear_alpha: 32                        # [UI]
+        # conv disabled for krea2 (card disableSections network.conv)  [UI]
+      save:
+        dtype: bf16                             # [UI]
+        save_every: 100                         # [OURS] UI default 250. Mick's shipped LoRA is step 1400, which 250 cannot produce
+        max_step_saves_to_keep: 30              # [OURS] UI default 4 would delete the 1250-2000 window [MICK]
+        push_to_hub: false                      # [UI]; backup goes to the private HF repo manually after verify
+      datasets:
+        - folder_path: /workspace/acfs-env/aitk-data/dataset_v1_train   # [OURS] 31 images, ds1_23 excluded
+          caption_ext: txt                      # [MICK] TXT / [UI]
+          caption_dropout_rate: 0.05            # [UI]
+          cache_latents_to_disk: false          # [UI]
+          resolution: [512, 768, 1024]          # [UI]
+          num_repeats: 1                        # [UI]
+          flip_x: false                         # [UI]; flipping is off by default
+          is_reg: false
+          network_weight: 1
+          default_caption: ''
+      train:
+        batch_size: 1                           # [UI]
+        gradient_accumulation: 1                # [UI]
+        steps: 3000                             # [MICK] and [UI]
+        train_unet: true                        # [UI]
+        train_text_encoder: false               # [UI]
+        gradient_checkpointing: true            # [UI]
+        noise_scheduler: flowmatch              # [UI]
+        timestep_type: linear                   # [UI] krea2 card (job default is sigmoid)
+        content_or_style: balanced              # [UI]
+        optimizer: adamw8bit                    # [UI]
+        optimizer_params: {weight_decay: 0.0001}   # [UI]
+        lr: 0.0001                              # [UI]
+        loss_type: mse                          # [UI]
+        dtype: bf16                             # [UI]
+        bypass_guidance_embedding: true         # [UI]
+        unload_text_encoder: false              # [UI]
+        cache_text_embeddings: false            # [UI]
+        ema_config: {use_ema: false, ema_decay: 0.99}   # [UI]
+        skip_first_sample: false                # [UI] step-0 samples give a no-LoRA baseline
+        disable_sampling: false
+        diff_output_preservation: false         # [UI]
+      model:
+        arch: krea2                             # [MICK] Krea 2 / [UI]
+        name_or_path: krea/Krea-2-Raw           # [MICK] Raw / [UI] (gated; needs licence accepted on the HF account)
+        quantize: true                          # [UI] krea2 card
+        qtype: qfloat8                          # [UI]
+        quantize_te: true                       # [UI] krea2 card
+        qtype_te: qfloat8                       # [UI]
+        low_vram: false                         # [MICK] off on his 96 GB card. UI krea2 default is true. Our 48 GB: first try false, fall back to true on OOM [OURS]
+        compile: false                          # [UI]
+        model_kwargs:
+          # [OURS] reuse the hash-verified local copy (same repo, Phase 5) instead of a second 8.89 GB download
+          text_encoder_path: /workspace/acfs-env/ComfyUI/models/LLM/Qwen-VL/Qwen3-VL-4B-Instruct
+      sample:
+        sampler: flowmatch                      # [UI]
+        sample_every: 250                       # [MICK] and [UI]
+        width: 1024                             # [UI]
+        height: 1024
+        seed: 42                                # [UI]
+        walk_seed: true                         # [UI]
+        guidance_scale: 4                       # [UI] (krea2 sampler uses guidance - 1)
+        sample_steps: 30                        # [UI]
+        neg: ''
+        # [MICK] "simple prompts" while training; the text is [OURS], see configs/phase6_eval_prompts.json "training_samples"
+        samples:
+          - prompt: "Z3lv4F05, front view, neutral expression, white t-shirt, plain white studio background"
+          - prompt: "Z3lv4F05, close-up portrait, angry expression, frowning, plain gray background"
+          - prompt: "Z3lv4F05, close-up portrait, sad expression, soft window light"
+          - prompt: "Z3lv4F05, low angle shot, standing on a city rooftop, red hoodie, overcast sky"
+          - prompt: "Z3lv4F05 running on a beach, gray tracksuit, full body, morning light"
+          - prompt: "Z3lv4F05 in an emerald evening gown at a gala, medium shot, warm light"
+          - prompt: "a woman with short blonde hair sitting in a park, medium shot"   # no trigger: leak check
+meta:
+  name: Z3lv4F05_krea2_v1
+  version: '1.0'
