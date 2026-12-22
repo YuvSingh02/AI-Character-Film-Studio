@@ -46,3 +46,51 @@ Separate licences that also matter:
 - black-forest-labs/FLUX.2-klein-9B model card: https://huggingface.co/black-forest-labs/FLUX.2-klein-9B
 - BFL Help Center, "Can I use the API for a commercial application?" (open-weights table): https://help.bfl.ai/articles/3670520907-can-i-use-the-api-for-a-commercial-application
 - Community question on the official repo (no BFL answer): https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/discussions/24
+
+---
+
+## Follow-up 2026-12-22: BFL commercial and Synthetic Data licences, and Klein 4B
+
+### help.bfl.ai/articles/9272590838 (now titled "How does FLUX licensing work?")
+- Training models on FLUX outputs needs a **separate Synthetic Data licence**. It grants training rights on outputs for the contracted use case. Details are only available through sales.
+- All commercial tiers (Builder, Platform, Professional, Enterprise) include fine-tuning and LoRA rights **on the FLUX models themselves**. That is not the same as training another model on FLUX outputs.
+- **No prices on the page.** Builder is self-serve from the dashboard; the other tiers are "contact sales".
+- A search snippet of an older version of the same article ID showed "$999/month for up to 100,000 images" for a self-serve [dev] licence. The live page no longer shows it, so treat that price as **outdated/unverified**.
+
+### bfl.ai/pricing/licensing and bfl.ai/open-weights (live 2026-12-22)
+
+| Tier | Models | Volume | Price |
+|---|---|---|---|
+| Builder | FLUX 3 Image Klein, FLUX.2 [klein] (size not named) | 10K img/mo, 1 domain | not shown |
+| Platform | FLUX 3 Image Klein, **FLUX.2 [klein] 9B**, Klein Base 9B, FLUX.2 [dev] | 100K img/mo | not shown |
+| Professional | FLUX 3 Image Klein, FLUX.2 [dev] | 100K img/mo, ≤3 clients | not shown |
+| Enterprise | all models | custom | not shown |
+| **Synthetic Data** | "FLUX 3 Image Klein or commercial models"; training rights on outputs scoped to the use case; LoRA rights | — | **contact sales** |
+
+What this means for our LoRA:
+- Platform would cover commercial **use of Klein 9B itself**.
+- Training our Krea LoRA on its outputs falls under the **Synthetic Data** offer. It doesn't name FLUX.2 [klein] 9B explicitly, and the price isn't public.
+- Unknown, and only sales can answer:
+  - whether it covers a **small character LoRA** and the 32 images **already generated**;
+  - whether one licence would cover both generation and training.
+
+### Klein 4B as the unrestricted route
+- **Model:** black-forest-labs/FLUX.2-klein-4B is Apache 2.0, "available for commercial use". The model card has no clause on training with outputs. It supports multi-reference editing, like the 9B.
+- **Text encoder:** Qwen3-4B, Apache 2.0.
+- **VAE:** FLUX.2 VAE, Apache 2.0, the same VAE CCC already uses.
+- **What would still block a fully clean commercial chain:**
+  - Mick's CCC was built and tested on **9B**. The consistency LoRA `dx8152/Flux2-Klein-9B-Consistency` (Apache 2.0) is **9B-only**, so it can't be used.
+  - The CCC node **ComfyUI-Flux2Klein-Enhancer is PolyForm Noncommercial**. Commercial use would mean removing or replacing it.
+  - Both are changes to Mick's workflow, and 4B quality and identity hold are **unknown**. It would need a new pilot, a new dataset, a new audit and new captions.
+- **Downloads (not done):** 4B diffusion model (size to check), `qwen_3_4b` text encoder (bf16 ≈ 7.5 GiB per a community mirror; to verify).
+- **Still applies on any route:** the Krea 2 Community License (commercial use free only below USD 1 M annual revenue; "Krea" in the name of a distributed derivative).
+
+### Sources
+- https://help.bfl.ai/articles/9272590838 (live; title "How does FLUX licensing work?")
+- https://bfl.ai/pricing/licensing ; https://bfl.ai/open-weights
+- https://help.bfl.ai/articles/3670520907-can-i-use-the-api-for-a-commercial-application
+- https://huggingface.co/black-forest-labs/FLUX.2-klein-4B (Apache 2.0)
+- https://huggingface.co/Qwen/Qwen3-4B (Apache 2.0)
+- https://huggingface.co/ai-toolkit/flux2_vae (FLUX.2 VAE Apache 2.0, citing BFL)
+- https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency (Apache 2.0, base 9B)
+- dependency-audit §8 (Flux2Klein-Enhancer: PolyForm Noncommercial)
