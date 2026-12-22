@@ -33,3 +33,11 @@
   - 2,625 steps × 2.64 s ≈ 1 h 56 min;
   - plus 11 preview rounds × 3 × 68 s ≈ 37 min;
   - **finish ≈ 14:35 UTC**.
+
+## Check-in 13:07 UTC
+- At **step 1500**, making the step-1500 previews. 0 errors in the log.
+- Checkpoints 250, 500, 750, 1000, 1250 and 1500 are present (229 MB each).
+- Speed since the resume: 1,249 steps in about 67 min including 4 preview rounds, so **≈ 2.55 s/step** for training alone.
+- Peak VRAM is still 27.95 GB.
+- New ETA: 1,500 steps × 2.55 s ≈ 64 min, plus 6 preview rounds × 3.4 min ≈ 20 min, so the run should finish **≈ 14:32 UTC**.
+- **Private backup:** all 6 checkpoints are in HF `training/Z3lv4F05_krea2_v1/ckpts/`. Re-download check: **6/6 OK**.
