@@ -54,3 +54,8 @@ Per-image verdicts and notes: `benchmarks/phase6-eval/p1_scores.json`, `p2_score
 ## Deliverables (private)
 - Side-by-side sheets (master F05 face | one column per checkpoint, full image + face): `eval/Z3lv4F05_krea2_v1/evidence/p1/sheets/<prompt>.jpg` and `…/p2/sheets/<prompt>.jpg` in the private HF repo. They are not in git, because the GitHub repo is public.
 - All 104 images, the face crops, the editor-sent jobs, the working copies and the logs: private HF `eval/Z3lv4F05_krea2_v1/`.
+
+## Backup check
+- Private HF `eval/Z3lv4F05_krea2_v1/` holds `images/` (104), `faces/`, and `evidence/` (working copies, editor-sent jobs, results, sheets, review pages, scores).
+- `hf_push_verify.py` downloaded every file again and checked its hash: **514/514 verified, 0 bad**.
+- Nothing from the eval is in git except text (scores, this report).
