@@ -13,7 +13,8 @@ def find(d, stem):
     hits = [p for p in Path(d).iterdir() if p.stem.lower().startswith(stem.lower()) and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
     return hits[0] if hits else None
 def tile(p, w, h):
-    t = Image.new("RGB", (w, h), (28, 28, 28)); im = Image.open(p).convert("RGB"); im.thumbnail((w, h), Image.LANCZOS)
+    t = Image.new("RGB", (w, h), (28, 28, 28)); im = Image.open(p).convert("RGB"); k = min(w / im.width, h / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)  # fit, enlarging small display copies
     t.paste(im, ((w - im.width) // 2, (h - im.height) // 2)); return t
 Path(a.out).mkdir(parents=True, exist_ok=True); miss = []
 for r in sorted({i["ref"] for i in cfg["images"]}):
