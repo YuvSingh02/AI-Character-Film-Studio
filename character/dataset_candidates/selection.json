@@ -1,0 +1,205 @@
+{
+ "rule": "one PASS image per scene; same-prompt/same-angle scenes count as duplicates",
+ "selected": [
+  {
+   "key": "ccc_optionA:T-POSE",
+   "angle": "front",
+   "emotion": "neutral",
+   "pose": "standing A-pose",
+   "outfit": "tee+leggings",
+   "distance": "full body",
+   "label": "front | neutral"
+  },
+  {
+   "key": "ccc_optionA:BACK-VIEW",
+   "angle": "back",
+   "emotion": "n/a",
+   "pose": "standing",
+   "outfit": "tee+jeans",
+   "distance": "full body",
+   "label": "back | n/a"
+  },
+  {
+   "key": "ccc_optionA:CANYON",
+   "angle": "back",
+   "emotion": "n/a",
+   "pose": "arms raised",
+   "outfit": "tee+jeans",
+   "distance": "wide",
+   "label": "back | n/a"
+  },
+  {
+   "key": "ccc_optionA:CLOSE-FRONT",
+   "angle": "front",
+   "emotion": "neutral",
+   "pose": "head",
+   "outfit": "tee",
+   "distance": "extreme close-up",
+   "label": "front | neutral"
+  },
+  {
+   "key": "ccc_optionC:DECKCHAIR",
+   "angle": "3/4 from above",
+   "emotion": "smile",
+   "pose": "reclining",
+   "outfit": "tee+leggings",
+   "distance": "full body",
+   "label": "3/4 from above | smile"
+  },
+  {
+   "key": "ccc_optionA:FLYING",
+   "angle": "front",
+   "emotion": "neutral",
+   "pose": "flying, arms out",
+   "outfit": "tee+leggings",
+   "distance": "wide",
+   "label": "front | neutral"
+  },
+  {
+   "key": "ccc_optionC:FLYING-LAVA",
+   "angle": "front",
+   "emotion": "neutral",
+   "pose": "leaning on car, night",
+   "outfit": "tee+leggings",
+   "distance": "full body",
+   "label": "front | neutral"
+  },
+  {
+   "key": "ccc_optionA:FOREST",
+   "angle": "front, looking down",
+   "emotion": "neutral",
+   "pose": "squatting",
+   "outfit": "tee+leggings",
+   "distance": "full body",
+   "label": "front, looking down | neutral"
+  },
+  {
+   "key": "ccc_optionA:HIGH-ANGLE",
+   "angle": "high angle",
+   "emotion": "surprised",
+   "pose": "standing",
+   "outfit": "tee+leggings",
+   "distance": "full body",
+   "label": "high angle | surprised"
+  },
+  {
+   "key": "ccc_optionA:PARK-SMOKE",
+   "angle": "front",
+   "emotion": "smile",
+   "pose": "sitting on bench",
+   "outfit": "tee+leggings",
+   "distance": "full body",
+   "label": "front | smile"
+  },
+  {
+   "key": "ccc_optionA:SIDE-WALK",
+   "angle": "side",
+   "emotion": "neutral",
+   "pose": "walking",
+   "outfit": "tee+leggings",
+   "distance": "full body",
+   "label": "side | neutral"
+  },
+  {
+   "key": "pilot:P02",
+   "angle": "left profile",
+   "emotion": "neutral",
+   "pose": "head+shoulders",
+   "outfit": "tee",
+   "distance": "close-up",
+   "label": "left profile | neutral"
+  },
+  {
+   "key": "pilot:P03",
+   "angle": "right profile",
+   "emotion": "neutral",
+   "pose": "head+shoulders",
+   "outfit": "tee",
+   "distance": "close-up",
+   "label": "right profile | neutral"
+  },
+  {
+   "key": "pilot:P04",
+   "angle": "three-quarter",
+   "emotion": "neutral",
+   "pose": "standing",
+   "outfit": "tee+leggings",
+   "distance": "medium",
+   "label": "three-quarter | neutral"
+  },
+  {
+   "key": "pilot:P05",
+   "angle": "high angle",
+   "emotion": "neutral, looking up",
+   "pose": "standing",
+   "outfit": "tee+leggings",
+   "distance": "medium",
+   "label": "high angle | neutral, looking up"
+  },
+  {
+   "key": "pilot:P07",
+   "angle": "front",
+   "emotion": "laughing",
+   "pose": "head",
+   "outfit": "tee",
+   "distance": "close-up",
+   "label": "front | laughing"
+  },
+  {
+   "key": "pilot:P10",
+   "angle": "front",
+   "emotion": "surprised",
+   "pose": "head",
+   "outfit": "tee",
+   "distance": "close-up",
+   "label": "front | surprised"
+  },
+  {
+   "key": "chain:P11",
+   "angle": "front, looking down",
+   "emotion": "neutral",
+   "pose": "sitting at table",
+   "outfit": "tee",
+   "distance": "medium-wide",
+   "label": "front, looking down | neutral"
+  },
+  {
+   "key": "pilot2b:Q02",
+   "angle": "three-quarter",
+   "emotion": "calm",
+   "pose": "sitting in cafe",
+   "outfit": "cream sweater, low bun",
+   "distance": "medium",
+   "label": "three-quarter | calm"
+  },
+  {
+   "key": "pilot2:Q07",
+   "angle": "back/over-shoulder",
+   "emotion": "smile",
+   "pose": "cooking",
+   "outfit": "white blouse+jeans",
+   "distance": "medium",
+   "label": "back/over-shoulder | smile"
+  },
+  {
+   "key": "pilot2:Q08",
+   "angle": "top-down",
+   "emotion": "smile",
+   "pose": "lying on grass",
+   "outfit": "yellow dress",
+   "distance": "full body",
+   "label": "top-down | smile"
+  }
+ ],
+ "excluded": {
+  "exact_duplicates": "ccc_original = ccc_optionA for 17 passes (pixel-identical); pilot2b Q05/Q07/Q08 = pilot2 controls",
+  "near_or_same_scene": {
+   "ccc_optionA_bw:*": "Blackwell re-run of Option A, same scenes (near-identical)",
+   "ccc_original/ccc_optionC duplicates of chosen pass": "one version per CCC pass",
+   "chain:P01": "PASS but same prompt/pose as T-POSE",
+   "ccc_optionA:CLOSE-PROFILE": "PASS but same prompt/angle as pilot:P02 (left profile)",
+   "chain:P04/P05, pilot2b|chain Q07/Q08, ccc_optionC T-POSE..": "second PASS of a scene already chosen"
+  },
+  "not_pass": "all REVIEW/REJECT images (see per-run audit.json)"
+ }
+}

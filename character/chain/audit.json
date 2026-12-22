@@ -1,0 +1,110 @@
+{
+  "run": "chain rerun (reconstructed reference chain, 2026-12-21)",
+  "counts": {
+    "PASS": 6,
+    "REVIEW": 11,
+    "REJECT": 3
+  },
+  "items": [
+    {
+      "id": "P01",
+      "verdict": "PASS",
+      "reason": "identity matches; same scene as T-POSE"
+    },
+    {
+      "id": "P02",
+      "verdict": "REVIEW",
+      "reason": "profile skin aged/freckled"
+    },
+    {
+      "id": "P03",
+      "verdict": "REVIEW",
+      "reason": "profile skin aged"
+    },
+    {
+      "id": "P04",
+      "verdict": "PASS",
+      "reason": "good identity"
+    },
+    {
+      "id": "P05",
+      "verdict": "PASS",
+      "reason": "good identity, barefoot"
+    },
+    {
+      "id": "P06",
+      "verdict": "REVIEW",
+      "reason": "face tiny, slightly broad"
+    },
+    {
+      "id": "P07",
+      "verdict": "REVIEW",
+      "reason": "heavy freckles, older"
+    },
+    {
+      "id": "P08",
+      "verdict": "REVIEW",
+      "reason": "aged scream"
+    },
+    {
+      "id": "P09",
+      "verdict": "REVIEW",
+      "reason": "aged"
+    },
+    {
+      "id": "P10",
+      "verdict": "REVIEW",
+      "reason": "freckled"
+    },
+    {
+      "id": "P11",
+      "verdict": "PASS",
+      "reason": "consistent, looking down"
+    },
+    {
+      "id": "P12",
+      "verdict": "REVIEW",
+      "reason": "face tiny"
+    },
+    {
+      "id": "Q01",
+      "verdict": "REVIEW",
+      "reason": "face tiny"
+    },
+    {
+      "id": "Q02",
+      "verdict": "REJECT",
+      "reason": "different woman"
+    },
+    {
+      "id": "Q03",
+      "verdict": "REJECT",
+      "reason": "different woman, straight hair"
+    },
+    {
+      "id": "Q04",
+      "verdict": "REVIEW",
+      "reason": "face tiny"
+    },
+    {
+      "id": "Q05",
+      "verdict": "REVIEW",
+      "reason": "blotchy red cheeks, aged"
+    },
+    {
+      "id": "Q06",
+      "verdict": "REJECT",
+      "reason": "different woman under strain"
+    },
+    {
+      "id": "Q07",
+      "verdict": "PASS",
+      "reason": "good identity"
+    },
+    {
+      "id": "Q08",
+      "verdict": "PASS",
+      "reason": "good identity"
+    }
+  ]
+}
