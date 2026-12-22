@@ -12,7 +12,8 @@ HF `yuvraj1205/ai-character-film-studio-private` → `eval/phase7b_instagram_ckp
 - Mick's `260713_MICKMUMPITZ_KREA-2-IMG_1-0.json` is **text-to-image only**: UNETLoader → LoRA → CLIPTextEncode → KSampler on EmptyLatentImage → VAEDecode → ImageAddNoise → Save.
 - It has no LoadImage, img2img, reference latent, ControlNet or IPAdapter node.
 - Per the owner rule, the run is prompt-only. No models or nodes were added.
-- **The six reference photos were not received** (no new uploads). Generation does not need them. Reference comparison sheets and reference-based scoring are pending; `scripts/eval/make_ref_sheets_7b.py` builds them when the photos are provided (tested offline).
+- The six reference photos arrived after the run (owner zip, 2026-12-23). The run itself was prompt-only. Display copies (≤380 px WebP) are on the box under `benchmarks/phase7b/refs_private/` and in private HF; they are **not** on GitHub.
+- Reference sheets (Original | A | B): `make_ref_sheets_7b.py` → `run/sheets/reference_01..06.jpg` (private). Reference QC: `qc_reference.json`, `qc/reference_report.md`.
 
 ## Settings
 - Krea 2 Turbo FP8, `Z3lv4F05_krea2_v1_000001000.safetensors` at 0.96, 10 steps, CFG 1, er_sde/simple, batch 1.
@@ -51,3 +52,15 @@ Main findings:
 - **Car selfie:** both renders are third-person shots of her holding a phone, not her own front-camera view.
 - **Flash:** the gold-gown and gym shots lack the direct-flash look. Night garden got it right.
 - **What worked:** clothing (9/12) and camera (10/12) mostly followed the text, and smartphone realism was 12/12.
+
+## Reference match (vs the private reference photos; identity still vs F05 only)
+
+| | PASS | REVIEW | FAIL |
+|---|---|---|---|
+| Reference match | **2** | 6 | 4 |
+
+- Only **12 (gym B)** passes both identity and reference match.
+- Best matches: gym (06 A/B, near match) and gold gown (03, garment near-identical; flash look and offset framing missing).
+- Night garden (05): pose and flash light match; the sequinned halter became smooth satin.
+- Black outfit (01): setting matches, but the deep forward lean is missing.
+- Table second pose (02): wrong outfit and setting. Car selfie (04): wrong perspective.

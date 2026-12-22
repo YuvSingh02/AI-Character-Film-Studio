@@ -1,0 +1,38 @@
+{
+ "tally": {
+  "pose": {
+   "PASS": 6,
+   "REVIEW": 3,
+   "FAIL": 3
+  },
+  "clothing": {
+   "PASS": 8,
+   "REVIEW": 2,
+   "FAIL": 2
+  },
+  "camera": {
+   "PASS": 7,
+   "REVIEW": 3,
+   "FAIL": 2
+  },
+  "lighting_background": {
+   "PASS": 8,
+   "REVIEW": 2,
+   "FAIL": 2
+  },
+  "composition": {
+   "PASS": 3,
+   "REVIEW": 7,
+   "FAIL": 2
+  },
+  "reference_overall": {
+   "PASS": 2,
+   "REVIEW": 6,
+   "FAIL": 4
+  }
+ },
+ "identity_and_reference_pass": [
+  "ref06_premium_gym_B"
+ ],
+ "basis": "Pose, clothing, camera, lighting and composition judged against the owner's private reference photos. Identity is NOT judged against the reference person; it stays from qc_scores.json (vs F05). Reference photos are private (box + private HF), never on GitHub."
+}

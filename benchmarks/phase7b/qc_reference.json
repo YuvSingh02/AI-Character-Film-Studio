@@ -1,0 +1,326 @@
+{
+ "reviewer": "Claude, manual, reference comparison sheets (Original | A | B)",
+ "basis": "Pose, clothing, camera, lighting and composition judged against the owner's private reference photos. Identity is NOT judged against the reference person; it stays from qc_scores.json (vs F05). Reference photos are private (box + private HF), never on GitHub.",
+ "reference_notes": {
+  "01": "standing behind a round wooden table, deep forward lean onto one flat palm, black corset-style top and trousers, charcoal horizontal fence, grey chairs, overcast; close, slightly high handheld framing to mid-thigh",
+  "02": "same outfit and patio as 01; stronger lean with both palms on the table, chin down, eyes up; closer crop",
+  "03": "champagne satin gown, crystal crossed back straps, waist embellishment; back to camera, looking over her right shoulder; subject right of centre; hard on-camera flash, cool off-white wall, vignette",
+  "04": "front-camera selfie: arm(s) extended toward the lens, high POV close to the face; beige SUV interior, open door, dashboard vent, sun",
+  "05": "night garden, direct flash; bronze sequinned halter gown with deep open back, bag held in the hand by her side; hand at opposite shoulder, looking back; thigh-up crop",
+  "06": "premium gym, warm circular ceiling lights, dark columns, bag on bench; grey halter crop top, black leggings; one hand in curls at forehead; mid-thigh framing"
+ },
+ "images": {
+  "ref01_outdoor_black_A": {
+   "pose": [
+    "REVIEW",
+    "stands nearly upright; the deep forward lean onto the palm is missing"
+   ],
+   "clothing": [
+    "PASS",
+    "black top and high-waisted trousers; camisole rather than corset style"
+   ],
+   "camera": [
+    "REVIEW",
+    "further away and more frontal than the close handheld reference"
+   ],
+   "lighting_background": [
+    "PASS",
+    "fence, chairs, ledge, overcast light all match"
+   ],
+   "composition": [
+    "REVIEW",
+    "wider framing; subject smaller in frame"
+   ],
+   "reference_overall": [
+    "REVIEW",
+    "setting matches, pose and framing only partly"
+   ]
+  },
+  "ref01_outdoor_black_B": {
+   "pose": [
+    "REVIEW",
+    "upright, beside the table; lean missing"
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "REVIEW",
+    "further away"
+   ],
+   "lighting_background": [
+    "PASS",
+    ""
+   ],
+   "composition": [
+    "REVIEW",
+    "wider framing"
+   ],
+   "reference_overall": [
+    "REVIEW",
+    "setting matches, pose only partly"
+   ]
+  },
+  "ref02_table_second_pose_A": {
+   "pose": [
+    "FAIL",
+    "seated, one hand floating; reference stands and leans on both palms"
+   ],
+   "clothing": [
+    "FAIL",
+    "black button-up shirt"
+   ],
+   "camera": [
+    "REVIEW",
+    "close across the table, but eye level"
+   ],
+   "lighting_background": [
+    "FAIL",
+    "street caf\u00e9, not the 01/02 patio"
+   ],
+   "composition": [
+    "REVIEW",
+    "close crop OK"
+   ],
+   "reference_overall": [
+    "FAIL",
+    "outfit, setting and pose differ"
+   ]
+  },
+  "ref02_table_second_pose_B": {
+   "pose": [
+    "REVIEW",
+    "both palms apart and leaning in, but seated"
+   ],
+   "clothing": [
+    "FAIL",
+    "black button-up shirt"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "FAIL",
+    "street caf\u00e9, not the patio"
+   ],
+   "composition": [
+    "PASS",
+    "close portrait like the reference"
+   ],
+   "reference_overall": [
+    "FAIL",
+    "outfit and setting differ"
+   ]
+  },
+  "ref03_gold_evening_A": {
+   "pose": [
+    "PASS",
+    "back to camera, looking over her right shoulder, as in the reference"
+   ],
+   "clothing": [
+    "PASS",
+    "gown, crossed crystal straps and waist detail match closely"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "REVIEW",
+    "soft warm light; the reference's hard flash, cool wall and vignette are missing"
+   ],
+   "composition": [
+    "REVIEW",
+    "subject centred; reference is offset right with a tighter crop"
+   ],
+   "reference_overall": [
+    "REVIEW",
+    "closest garment match; lighting look missing"
+   ]
+  },
+  "ref03_gold_evening_B": {
+   "pose": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "REVIEW",
+    "no hard flash look"
+   ],
+   "composition": [
+    "REVIEW",
+    "centred"
+   ],
+   "reference_overall": [
+    "REVIEW",
+    "same as A"
+   ]
+  },
+  "ref04_car_selfie_A": {
+   "pose": [
+    "FAIL",
+    "one arm out to the side holding a visible phone"
+   ],
+   "clothing": [
+    "PASS",
+    "brown crop top and leggings"
+   ],
+   "camera": [
+    "FAIL",
+    "third-person view, not front-camera POV"
+   ],
+   "lighting_background": [
+    "PASS",
+    "beige interior, open door, sun"
+   ],
+   "composition": [
+    "FAIL",
+    "full figure at distance vs face-dominant selfie"
+   ],
+   "reference_overall": [
+    "FAIL",
+    "selfie perspective missed"
+   ]
+  },
+  "ref04_car_selfie_B": {
+   "pose": [
+    "FAIL",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "FAIL",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    ""
+   ],
+   "composition": [
+    "FAIL",
+    ""
+   ],
+   "reference_overall": [
+    "FAIL",
+    "selfie perspective missed"
+   ]
+  },
+  "ref05_night_garden_A": {
+   "pose": [
+    "PASS",
+    "looking back, hand at opposite shoulder"
+   ],
+   "clothing": [
+    "REVIEW",
+    "smooth satin with straps, not sequinned halter; bag merged into her back instead of held in hand"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    "direct flash, warm garden lights"
+   ],
+   "composition": [
+    "REVIEW",
+    "full length vs thigh-up crop"
+   ],
+   "reference_overall": [
+    "REVIEW",
+    "pose and light match; garment and bag differ"
+   ]
+  },
+  "ref05_night_garden_B": {
+   "pose": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "smooth satin, bag on shoulder not in hand"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    ""
+   ],
+   "composition": [
+    "REVIEW",
+    "full length vs thigh-up"
+   ],
+   "reference_overall": [
+    "REVIEW",
+    "pose and light match; garment differs"
+   ]
+  },
+  "ref06_premium_gym_A": {
+   "pose": [
+    "PASS",
+    "hand in curls at forehead, relaxed stance"
+   ],
+   "clothing": [
+    "PASS",
+    "grey crop top, black leggings; strap style differs slightly"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    "warm circular lights, dark columns, bag on bench"
+   ],
+   "composition": [
+    "PASS",
+    ""
+   ],
+   "reference_overall": [
+    "PASS",
+    "close match"
+   ]
+  },
+  "ref06_premium_gym_B": {
+   "pose": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    "reference is darker but same look"
+   ],
+   "composition": [
+    "PASS",
+    ""
+   ],
+   "reference_overall": [
+    "PASS",
+    "close match"
+   ]
+  }
+ }
+}
