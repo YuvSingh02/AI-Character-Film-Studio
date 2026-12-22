@@ -45,3 +45,8 @@ Copy of the F05-photoreal working copy above, with **one** value changed (owner-
 The structural diff against the previous working copy reports only `/definitions/subgraphs[0]/nodes[2]/widgets_values[0]`. Against Mick's original it reports that seed plus the two earlier changes (#535 input image, #547 STYLE). The seed's mode stays `fixed`.
 
 Note: the approved 2608003 alternative was generated with STYLE empty (anchor deviation D1). This copy keeps the photoreal STYLE of the previous run, so its CLOSE-FRONT will not be pixel-identical to the approved alternative.
+
+## 260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal-short__closefront-s2608003.json (Phase 3, Option C)
+
+Copy of the Option A working copy with **one** value changed (owner-approved, 2026-12-22): #547 STYLE `Photorealistic photograph, natural human skin texture, realistic anatomy.` → `Photorealistic photograph.`
+The structural diff against Option A reports only `/nodes[443]/widgets_values[0]`. The CLOSE-FRONT seed stays 2608003.
