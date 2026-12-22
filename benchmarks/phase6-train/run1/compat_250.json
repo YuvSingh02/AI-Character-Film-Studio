@@ -1,0 +1,17 @@
+{
+ "lora": "/workspace/compat_250.safetensors",
+ "unet": "krea2_turbo_fp8_scaled.safetensors",
+ "model_class": "Krea2",
+ "lora_tensors": 512,
+ "sample_lora_keys": [
+  "diffusion_model.blocks.0.attn.gate.lora_A.weight",
+  "diffusion_model.blocks.0.attn.gate.lora_B.weight",
+  "diffusion_model.blocks.0.attn.wk.lora_A.weight",
+  "diffusion_model.blocks.0.attn.wk.lora_B.weight"
+ ],
+ "patched_weights": 256,
+ "keys_not_loaded": 0,
+ "first_not_loaded": [],
+ "targets_missing_in_model": 0,
+ "result": "PASS"
+}

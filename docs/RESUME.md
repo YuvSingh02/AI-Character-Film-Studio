@@ -1,6 +1,7 @@
 # Where to resume
 
-> **2026-12-22 11:20 UTC: instance 67286960 (RTX PRO 5000 Blackwell) fully backed up and verified, and SAFE TO DESTROY.**
+> **2026-12-22 12:05 UTC: DO NOT DESTROY instance 67286960. Phase 6 training is running** (`benchmarks/phase6-train/README.md`). Its checkpoints are not backed up yet.
+> The 11:20 UTC backup (`backup/instance-2026-12-22-blackwell`) is verified and covers everything before training.
 > See `benchmarks/backup-2026-12-22/README.md`. `restore_instance.sh` now restores from `backup/instance-2026-12-22-blackwell` by default (`PREFIX=` overrides it).
 
 ## Current state (2026-12-22)
