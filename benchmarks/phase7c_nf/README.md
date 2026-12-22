@@ -24,3 +24,7 @@ Owner-approved repeat of the 7C pose pilot.
 - **Conclusion:** the identity drift is not caused mainly by the face landmarks. It comes with the pose-conditioning path itself (Ostris reference patch + pose LoRA stacked on LoRA 1000). Face landmarks help keep the head orientation.
 
 Sheets (private): `run/sheets/compare5_ref01.jpg` and `compare5_ref06.jpg` show reference | 7B | 7C face lm | 7C no face lm | F05 master, with face crops under each. Also `compare_ref*.jpg` and `faces_7c.jpg`.
+
+## Backups (2026-12-23)
+- **Private HF** `eval/phase7c_nf_pose_pilot/`: 4 PNGs, face crops, no-face raw pose maps and full evidence including the 5-column sheets. Also resynced `eval/phase7c_pose_pilot/evidence`. **`HF_OK 83 verified 0 bad`**; every file was re-downloaded and SHA-256 compared.
+- **GitHub:** text only.
