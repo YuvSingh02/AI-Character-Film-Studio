@@ -7,7 +7,8 @@ Starts from workflows/original/260713_MICKMUMPITZ_KREA-2-IMG_1-0.json (sha256 ch
   #6  EmptyLatentImage     width, height       -> 896 x 1152 portrait (batch 1 = Mick's)
   #7  KSampler             seed, control       -> 71001..71020, fixed (10 steps / cfg 1 / er_sde / simple = Mick's, asserted)
   #20 SaveImage            filename_prefix     -> phase7a/<id>_s<seed>
-A structural diff asserts that nothing else differs. Writes plan.json for run_ui_batch.py."""
+A structural diff asserts that nothing else differs. Writes plan.json for run_ui_batch.py.
+7B reuse: --config configs/phase7b_instagram_prompts.json --tag phase7b (per-image width/height; same 8 fields)."""
 import argparse, copy, hashlib, json, pathlib
 
 ORIG = "workflows/original/260713_MICKMUMPITZ_KREA-2-IMG_1-0.json"
@@ -25,9 +26,10 @@ def diff(a, b, p=""):
 
 
 ap = argparse.ArgumentParser(); ap.add_argument("--repo", default="."); ap.add_argument("--out", required=True)
+ap.add_argument("--config", default="configs/phase7a_lifestyle_prompts.json"); ap.add_argument("--tag", default="phase7a")
 a = ap.parse_args(); R = pathlib.Path(a.repo)
 raw = (R / ORIG).read_bytes(); assert hashlib.sha256(raw).hexdigest() == ORIG_SHA, "original workflow changed"
-orig = json.loads(raw); cfg = json.load(open(R / "configs/phase7a_lifestyle_prompts.json"))
+orig = json.loads(raw); cfg = json.load(open(R / a.config))
 idx = {n["id"]: i for i, n in enumerate(orig["nodes"])}; N0 = {n["id"]: n for n in orig["nodes"]}
 k = N0[7]["widgets_values"]
 assert (k[2], k[3], k[4], k[5]) == (cfg["steps"], cfg["cfg"], cfg["sampler"], cfg["scheduler"]), f"Mick KSampler differs from spec: {k}"
@@ -41,13 +43,13 @@ for it in cfg["images"]:
     N[1]["widgets_values"][0] = cfg["unet"]
     N[28]["widgets_values"][0] = "krea/" + cfg["lora_file"]
     N[4]["widgets_values"][0] = it["prompt"]
-    N[6]["widgets_values"][0], N[6]["widgets_values"][1] = cfg["width"], cfg["height"]
+    N[6]["widgets_values"][0], N[6]["widgets_values"][1] = it.get("width", cfg["width"]), it.get("height", cfg["height"])  # 7B: per-image portrait/landscape
     N[7]["widgets_values"][0], N[7]["widgets_values"][1] = it["seed"], "fixed"
-    prefix = f"phase7a/{it['id']}_s{it['seed']}"; N[20]["widgets_values"][0] = prefix
+    prefix = f"{a.tag}/{it['id']}_s{it['seed']}"; N[20]["widgets_values"][0] = prefix
     d = set(diff(orig, w)); assert d <= allowed, sorted(d - allowed)
-    f = out / f"7a_{it['id']}.json"; f.write_text(json.dumps(w, indent=2))
+    f = out / f"{a.tag.replace('phase', '')}_{it['id']}.json"; f.write_text(json.dumps(w, indent=2))
     plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": it["id"], "seed": it["seed"], "prefix": prefix, "changed": sorted(d)})
 (out / "plan.json").write_text(json.dumps(plan, indent=1))
 (out / "plan_01.json").write_text(json.dumps(plan[:1], indent=1))
 (out / "plan_rest.json").write_text(json.dumps(plan[1:], indent=1))
-print("WORKFLOWS_7A_OK", len(plan), "changed fields per file:", len(plan[0]["changed"]))
+print(f"WORKFLOWS_{a.tag.replace('phase', '').upper()}_OK", len(plan), "changed fields per file:", len(plan[0]["changed"]))
