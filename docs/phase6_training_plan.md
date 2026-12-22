@@ -10,7 +10,7 @@
 
 Tags used throughout:
 - **[MICK]** confirmed in Mick's CCC 4.0 tutorial transcript [S32] (dependency-audit §7.2).
-- **[UI]** official AI Toolkit default: the UI default job or the "Krea 2 (raw)" card at `5686b55` [S34].
+- **[UI]** official AI Toolkit default: the UI default job or the "Krea 2 (raw)" card at `5686b55` [S38].
 - **[OURS]** our choice or estimate, not measured.
 
 ## 1. Training data
@@ -28,7 +28,7 @@ Tags used throughout:
 | Setting | Value | Source |
 |---|---|---|
 | Trainer | Ostris AI Toolkit, pinned `5686b55` (2026-12-21) | [MICK] tool; pin [OURS] |
-| Base | `krea/Krea-2-Raw` (13 B params, gated, Krea 2 Community License) [S35]. The LoRA is later used on Turbo | [MICK] |
+| Base | `krea/Krea-2-Raw` (13 B params, gated, Krea 2 Community License) [S39]. The LoRA is later used on Turbo | [MICK] |
 | Network | LoRA, rank 32 / alpha 32. Conv is disabled for krea2 | [UI]. Mick "kept the default" for one character, but the value isn't stated |
 | Steps | 3000 | [MICK] = [UI] |
 | LR / optimizer | 1e-4, adamw8bit, weight decay 1e-4 | [UI] |
@@ -46,11 +46,11 @@ Tags used throughout:
 
 Note: AI Toolkit's YAML defaults (`run.py`) differ from the UI defaults. For example `save_every` is 1000 in YAML and 250 in the UI. The YAML therefore writes out every UI value explicitly.
 
-## 3. Checkpoint strategy [OURS, needs approval]
-- **Save every 100 steps and keep 30**, so all checkpoints from 100 to 3000 are kept.
-  - The UI default keeps only 4 (every 250), which would delete the 1250–2000 window Mick says to evaluate [MICK].
-  - His shipped LoRA is step 1400, which a 250-step interval can't produce.
-- Disk: about 30 × 0.22 GB ≈ 7 GB (estimate; one public Krea 2 LoRA is 223 MB [S37]).
+## 3. Checkpoint strategy (owner decision 2026-12-22)
+- **Save every 250 steps and keep all 12 checkpoints** (250, 500, …, 3000): `save_every: 250` [UI], `max_step_saves_to_keep: 12` [OURS].
+  - The UI default keeps only the last 4, which would delete the 1250–2000 window Mick says to evaluate [MICK].
+  - Mick's window is covered at 1250, 1500, 1750 and 2000. A 1400-step file like his shipped LoRA is not produced. That is accepted.
+- Disk: about 12 × 0.22 GB ≈ 2.7 GB (estimate; one public Krea 2 LoRA is 223 MB [S41]).
 - Training is run as Mick does, by **creating the job in the AI Toolkit UI**.
   - The UI runs on localhost on the box, driven by Playwright like the ComfyUI editor, with `AI_TOOLKIT_AUTH` set. No public port is opened.
   - The UI's exported job config is saved and diffed against our YAML before starting.
@@ -78,15 +78,15 @@ Pass criteria for each image:
 
 | Item | Size | Status |
 |---|---|---|
-| `krea/Krea-2-Raw` `raw.safetensors` | 26,283,332,608 B (`6b0ece7`, API-checked today) | gated; **your token already has access** [S35] |
+| `krea/Krea-2-Raw` `raw.safetensors` | 26,283,332,608 B (`6b0ece7`, API-checked today) | gated; **your token already has access** [S39] |
 | Qwen/Qwen-Image `vae/` | 253,807,696 B (`75e0b4b`) | public |
 | Qwen3-VL-4B text encoder | 0 (reuse) | already on the box |
-| AI Toolkit code + Python packages (torch 2.13.0 cu130 per README [S34], diffusers @ pinned commit, transformers 5.5.3, …) | **≈ 6–10 GB, estimate** | separate venv; ComfyUI is left untouched |
-| UI npm build (Node v26 is already installed; the UI needs > 20 [S34]) | **≈ 0.3–1 GB, estimate** | |
+| AI Toolkit code + Python packages (torch 2.13.0 cu130 per README [S38], diffusers @ pinned commit, transformers 5.5.3, …) | **≈ 6–10 GB, estimate** | separate venv; ComfyUI is left untouched |
+| UI npm build (Node v26 is already installed; the UI needs > 20 [S38]) | **≈ 0.3–1 GB, estimate** | |
 | **Total** | **≈ 26.5 GB models + ≈ 7–11 GB software** | disk ≈ 180 GB free → fine |
 
 ## 6. VRAM [OURS estimate, to be measured]
-- Card: RTX PRO 5000 Blackwell, 48 GB GDDR7 (47.3 GiB seen), 1,344 GB/s, 14,080 CUDA cores [S36].
+- Card: RTX PRO 5000 Blackwell, 48 GB GDDR7 (47.3 GiB seen), 1,344 GB/s, 14,080 CUDA cores [S40].
 - Estimated peak with low VRAM off ≈ **25–35 GB**. This is arithmetic, not measured:
   - 13 B transformer in qfloat8 ≈ 13 GB;
   - text encoder in qfloat8 ≈ 4–5 GB;
@@ -112,7 +112,10 @@ Pass criteria for each image:
 
 Vast bandwidth and storage charges are not included (unverified on this host).
 
-## 8. Order after approval (stops at each ⛔)
+## 8. Licence check (dataset made with FLUX.2 [klein] 9B)
+See `docs/audit/licence_flux2_klein_training.md`. In short: allowed for non-commercial work, not for commercial use without a BFL commercial licence. There is one open ambiguity. **Not legal advice.**
+
+## 9. Order after approval (stops at each ⛔)
 1. ✅ Pre-checks done (above).
 2. Install AI Toolkit `5686b55` in its own venv, plus Node/UI. Record versions.
 3. ✅ Training copy built and verified.
@@ -124,10 +127,10 @@ Vast bandwidth and storage charges are not included (unverified on this host).
 ## Sources
 - [S32] Mick CCC 4.0 transcript (owner-supplied).
 - [S33] NVIDIA RTX PRO 6000 page.
-- [S34] github.com/ostris/ai-toolkit @ `5686b55`: `README.md`, `ui/src/app/jobs/new/jobConfig.ts`, `ui/src/helpers/defaultSamples.ts`, `extensions_built_in/diffusion_models/ui.tsx` L2813, `extensions_built_in/diffusion_models/krea2/krea2.py` L99–100, L234, L263, L732, `toolkit/prompt_utils.py`.
-- [S35] huggingface.co/krea/Krea-2-Raw: gated, Krea 2 Community License, 13 B, "train LoRAs … and directly use them on Krea 2 Turbo".
-- [S36] NVIDIA RTX PRO 5000 Blackwell page (48 GB GDDR7, 1,344 GB/s) and Puget Systems spec sheet (14,080 CUDA cores).
-- [S37] Community, secondary, used only as a sanity check:
+- [S38] github.com/ostris/ai-toolkit @ `5686b55`: `README.md`, `ui/src/app/jobs/new/jobConfig.ts`, `ui/src/helpers/defaultSamples.ts`, `extensions_built_in/diffusion_models/ui.tsx` L2813, `extensions_built_in/diffusion_models/krea2/krea2.py` L99–100, L234, L263, L732, `toolkit/prompt_utils.py`.
+- [S39] huggingface.co/krea/Krea-2-Raw: gated, Krea 2 Community License, 13 B, "train LoRAs … and directly use them on Krea 2 Turbo".
+- [S40] NVIDIA RTX PRO 5000 Blackwell page (48 GB GDDR7, 1,344 GB/s) and Puget Systems spec sheet (14,080 CUDA cores).
+- [S41] Community, secondary, used only as a sanity check:
   - RunComfy AI Toolkit Krea 2 guide (Raw base, qfloat8 + Low VRAM, linear, 32/32, 1e-4, 2000–3000 steps);
   - huggingface.co/artokun/nic0le-krea2 (Krea 2 Raw character LoRA, same 32/32, 3000 steps, adamw8bit);
   - huggingface.co/krea/Krea-2-Turbo discussion 10 (223 MB LoRA).

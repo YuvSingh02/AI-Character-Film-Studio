@@ -22,8 +22,8 @@ config:
         # conv disabled for krea2 (card disableSections network.conv)  [UI]
       save:
         dtype: bf16                             # [UI]
-        save_every: 100                         # [OURS] UI default 250. Mick's shipped LoRA is step 1400, which 250 cannot produce
-        max_step_saves_to_keep: 30              # [OURS] UI default 4 would delete the 1250-2000 window [MICK]
+        save_every: 250                         # [UI] default; owner decision 2026-12-22 (also matches Mick's 250-step sampling)
+        max_step_saves_to_keep: 12              # [OURS] owner decision: keep all 12 (250..3000). UI default 4 would delete the 1250-2000 window [MICK]
         push_to_hub: false                      # [UI]; backup goes to the private HF repo manually after verify
       datasets:
         - folder_path: /workspace/acfs-env/aitk-data/dataset_v1_train   # [OURS] 31 images, ds1_23 excluded
