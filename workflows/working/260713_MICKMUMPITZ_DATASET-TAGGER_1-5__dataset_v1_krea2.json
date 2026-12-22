@@ -609,9 +609,9 @@
         "Node name for S&R": "CCC_ShowImageTextPairs"
       },
       "widgets_values": [
-        64,
+        true,
         "normalized_1000_xyxy",
-        64,
+        "off",
         64,
         ""
       ]
