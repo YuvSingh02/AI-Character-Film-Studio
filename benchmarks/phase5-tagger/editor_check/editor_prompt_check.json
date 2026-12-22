@@ -1,0 +1,19 @@
+{
+ "workflow": "workflows/working/260713_MICKMUMPITZ_DATASET-TAGGER_1-5__dataset_v1_krea2.json",
+ "nodes": 15,
+ "toasts": [],
+ "problems": [],
+ "result": "EDITOR_PROMPT_OK",
+ "key_values": {
+  "19 trigger": "Z3lv4F05",
+  "17 path": "/workspace/acfs-env/ComfyUI/output/dataset_v1/",
+  "77 model_selection": "12 - Krea 2",
+  "70:103 file_extension": ".txt",
+  "70:14 model": "Qwen3-VL-4B-Instruct / None (FP16)",
+  "4 batch": "batch_size 0 (all), start 1, sequential"
+ },
+ "history": [
+  "v1 (#104 as saved): 3 invalid values -> server would reject the job",
+  "5-value fix with leading placeholder: OK"
+ ]
+}
