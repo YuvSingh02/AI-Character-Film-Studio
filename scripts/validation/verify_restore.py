@@ -53,7 +53,10 @@ def diff(a, b, p=""):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8388); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8388)
+    # GPU architectures this project has been validated on: sm_89 = RTX 6000 Ada (2026-12-21), sm_120 = RTX PRO 5000 Blackwell (2026-12-22).
+    # Only the hardware check adapts; model precision (FP8 files) and workflow settings are never changed by this script.
+    ap.add_argument("--allowed-sm", default="sm_89,sm_120"); a = ap.parse_args()
     info = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{a.port}/object_info", timeout=120).read())
     rep = {"object_info_types": len(info), "workflows": {}}
     files = sorted((REPO / "workflows/original").glob("*.json")) + [REPO / "workflows/working/260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal.json"]
@@ -86,10 +89,14 @@ def main():
         "import torch;p=torch.cuda.get_device_properties(0);print(torch.__version__,torch.version.cuda,p.name,f'sm_{p.major}{p.minor}');"
         "a=torch.randn(4096,4096,device='cuda',dtype=torch.bfloat16);(a@a).sum().item();print('bf16 ok');"
         "x=torch.randn(64,64,device='cuda').to(torch.float8_e4m3fn);y=torch.randn(64,64,device='cuda').to(torch.float8_e4m3fn).t();"
-        "s=torch.tensor(1.0,device='cuda');torch._scaled_mm(x,y,scale_a=s,scale_b=s,out_dtype=torch.bfloat16);print('fp8 ok')")],
+        "s=torch.tensor(1.0,device='cuda');torch._scaled_mm(x,y,scale_a=s,scale_b=s,out_dtype=torch.bfloat16);print('fp8 ok');"
+        "print('arch_list', torch.cuda.get_arch_list());f,t=torch.cuda.mem_get_info();print('vram_total_GiB',round(t/2**30,1),'free_GiB',round(f/2**30,1))")],
         capture_output=True, text=True)
-    rep["gpu"] = (g.stdout + g.stderr).strip().splitlines()[-3:]
-    ok &= "fp8 ok" in g.stdout and "sm_89" in g.stdout
+    rep["gpu"] = (g.stdout + g.stderr).strip().splitlines()[-5:]
+    sm = next((w for w in g.stdout.split() if w.startswith("sm_")), None)
+    rep["gpu_sm"] = sm; rep["gpu_sm_allowed"] = a.allowed_sm.split(",")
+    rep["gpu_sm_in_torch_arch_list"] = bool(sm and sm in g.stdout.split("arch_list", 1)[-1])
+    ok &= "fp8 ok" in g.stdout and sm in rep["gpu_sm_allowed"] and rep["gpu_sm_in_torch_arch_list"]
     rep["ALL_OK"] = bool(ok)
     out = REPO / "benchmarks/restore"; out.mkdir(parents=True, exist_ok=True)
     (out / "verify_restore.json").write_text(json.dumps(rep, indent=2))
