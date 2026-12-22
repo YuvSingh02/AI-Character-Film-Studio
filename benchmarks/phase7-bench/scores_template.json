@@ -1,0 +1,153 @@
+{
+ "instructions": "Fill identity/prompt/realism with PASS|REVIEW|FAIL for each of the 24 images BEFORE opening the paired Phase 6 sheets. Criteria: docs/phase7_benchmark_plan.md. Leak check scored separately under 'leak'.",
+ "leak": {
+  "s101": "",
+  "s202": ""
+ },
+ "images": {
+  "E01_angry_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "E01_angry_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "E02_sad_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "E02_sad_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "E03_fear_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "E03_fear_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "E04_disgust_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "E04_disgust_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "L01_low_full_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "L01_low_full_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "L02_worms_eye_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "L02_worms_eye_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "R01_running_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "R01_running_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "R02_jump_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "R02_jump_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O01_suit_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O01_suit_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O02_winter_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O02_winter_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O03_gown_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O03_gown_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O04_swim_s101": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  },
+  "O04_swim_s202": {
+   "identity": "",
+   "prompt": "",
+   "realism": "",
+   "notes": ""
+  }
+ }
+}

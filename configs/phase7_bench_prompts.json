@@ -1,5 +1,5 @@
 {
-  "note": "Phase 7 benchmark prompts [OURS]. Same 12 scenarios as Phase 6 (configs/phase6_eval_prompts.json) rewritten for: explicit adult female identity, single subject, framing, realistic lighting. Difficulty kept (same expression/angle/action/outfit). Checkpoint 1000 only, seeds 101 and 202, LoRA 0.96, all other Mick Krea 2 IMG settings unchanged (1920x1080, 10 steps, er_sde/simple, cfg 1, fp8 Turbo).",
+  "note": "Phase 7 benchmark prompts [OURS]. Same 12 scenarios as Phase 6 (configs/phase6_eval_prompts.json) rewritten for: explicit adult female identity, single subject, framing, realistic lighting. Difficulty kept (same expression/angle/action/outfit). Checkpoint 1000 only, seeds 101 and 202, LoRA 0.96, all other Mick Krea 2 IMG settings unchanged (1920x1080, 10 steps, er_sde/simple, cfg 1, fp8 Turbo). Owner revisions 2026-12-22: E01/E02 keep 'close-up portrait'; O03 empty ballroom, no guests.",
   "checkpoint_eval": {
     "seed_pass1": 101,
     "seed_pass2": 202,
@@ -8,8 +8,8 @@
     ],
     "lora_strength": 0.96,
     "prompts": {
-      "E01_angry": "Photorealistic head-and-shoulders portrait of Z3lv4F05, a young adult woman in her mid-twenties, alone in the frame. Angry expression: brows pulled down and together, eyes narrowed, lips pressed tight, jaw clenched. Plain mid-gray studio backdrop, soft diffused key light from the front-left with gentle fill, smooth youthful skin with natural texture, shot on an 85mm lens at eye level.",
-      "E02_sad": "Photorealistic medium close-up of Z3lv4F05, a young adult woman in her mid-twenties, alone, sitting beside a rain-streaked window. Sad expression, eyes lowered and red-rimmed, a single clear tear running down her left cheek. Soft gray overcast daylight from the window, blurred wet street outside, natural skin texture, eye-level camera.",
+      "E01_angry": "Photorealistic close-up portrait of Z3lv4F05, a young adult woman in her mid-twenties, alone in the frame. Angry expression: brows pulled down and together, eyes narrowed, lips pressed tight, jaw clenched. Plain mid-gray studio backdrop, soft diffused key light from the front-left with gentle fill, smooth youthful skin with natural texture, eye-level camera.",
+      "E02_sad": "Photorealistic close-up portrait of Z3lv4F05, a young adult woman in her mid-twenties, alone, looking down, with a rain-streaked window behind her. Sad expression, eyes lowered and red-rimmed, a single clear tear running down her left cheek. Soft gray overcast daylight from the window, smooth youthful skin with natural texture, eye-level camera.",
       "E03_fear": "Photorealistic medium close-up of Z3lv4F05, a young adult woman in her mid-twenties, alone in a dark empty hallway. Frightened expression, eyes wide, mouth wide open in a gasp. She holds a flashlight herself; its single beam lights her face from below and the rest of the hallway falls into darkness. Realistic low-light photograph with fine grain.",
       "E04_disgust": "Photorealistic head-and-shoulders portrait of Z3lv4F05, a young adult woman in her mid-twenties, alone in a bright home kitchen. Disgusted expression: nose wrinkled hard, upper lip curled up on one side, head pulled back, eyes squinting, as she holds an open carton of spoiled milk away from her face at arm's length. Soft natural window light, smooth youthful skin, eye-level camera.",
       "L01_low_full": "Photorealistic low-angle full-body shot of Z3lv4F05, a young adult woman in her mid-twenties, standing alone on a city sidewalk, camera placed on the ground looking up at her. Black knee-length trench coat and black leather boots, full head and feet in frame. Overcast sky behind her, soft even daylight, brick buildings receding on both sides.",
@@ -18,13 +18,13 @@
       "R02_jump": "Photorealistic full-body shot of Z3lv4F05, a young adult woman in her mid-twenties, alone in the middle of a green park lawn, caught at the top of a joyful jump: both feet clearly off the ground, knees bent, arms raised high, a visible gap of grass and shadow beneath her shoes. Yellow sundress, bright afternoon sun, fast shutter freezing the motion.",
       "O01_suit": "Photorealistic medium shot, three-quarter view, of Z3lv4F05, a young adult woman in her mid-twenties, standing alone in a glass office lobby. Tailored charcoal business suit over a white silk blouse, calm confident expression. Soft daylight through the glass walls, polished floor, blurred lobby behind her.",
       "O02_winter": "Photorealistic medium shot of Z3lv4F05, a young adult woman in her mid-twenties, standing alone on a snowy mountain village street. Red puffer jacket, red knit beanie, chunky knit scarf, a few curls showing at the edges of the beanie, slight smile. Soft overcast winter light, snow-covered chalets blurred behind her.",
-      "O03_gown": "Photorealistic full-length portrait of Z3lv4F05, a young adult woman in her mid-twenties, the single subject, standing alone on the left third of the frame in an emerald silk evening gown with a thigh-high slit. Behind her, a grand gala ballroom with crystal chandeliers and softly out-of-focus guests far in the background. Warm chandelier light, shallow depth of field, her full figure from head to the hem of the gown in frame.",
+      "O03_gown": "Photorealistic full-length portrait of Z3lv4F05, a young adult woman in her mid-twenties, the only person in the image, standing alone on the left third of the frame in an emerald silk evening gown with a thigh-high slit, inside an empty grand gala ballroom with crystal chandeliers, polished marble floor and tall arched windows. Warm chandelier light, shallow depth of field, her full figure from head to the hem of the gown in frame.",
       "O04_swim": "Photorealistic medium shot of Z3lv4F05, a young adult woman in her mid-twenties, alone, sitting on the edge of a swimming pool facing the camera, framed from mid-thigh up with her whole head and some space above it in the frame. Black one-piece swimsuit, bright sun with soft reflections from the water, eye-level camera."
     },
     "leak_check": "a woman with short blonde hair sitting in a park, medium shot, photorealistic photograph",
     "phase6_issue": {
-      "E01_angry": "Ageing/heavy skin texture in a tight frontal close-up (p1 REVIEW, p2 REVIEW)",
-      "E02_sad": "Tears missing on seed 202 (p2 REVIEW)",
+      "E01_angry": "Ageing/heavy skin texture in a tight frontal close-up (p1 REVIEW, p2 REVIEW); owner: keep original close-up framing",
+      "E02_sad": "Tears missing on seed 202 (p2 REVIEW); owner: keep original close-up framing",
       "E03_fear": "OK at 1000; later checkpoints added extra people/flashlights",
       "E04_disgust": "Read as a frown, not disgust (p1 REVIEW, p2 REVIEW)",
       "L01_low_full": "PASS 2/2; keep difficulty, add explicit identity",
@@ -33,7 +33,7 @@
       "R02_jump": "Feet on the ground on seed 202 (p2 REVIEW)",
       "O01_suit": "PASS 2/2; keep difficulty, add explicit identity",
       "O02_winter": "PASS 2/2 at 1000; 1750/2000 drew a bearded man",
-      "O03_gown": "Three copies of the character in every image, both seeds (FAIL 2/2)",
+      "O03_gown": "Three copies of the character in every image, both seeds (FAIL 2/2); owner: no background guests (empty ballroom)",
       "O04_swim": "PASS 2/2 at 1000; later checkpoints cropped the head off"
     },
     "original_prompts": {

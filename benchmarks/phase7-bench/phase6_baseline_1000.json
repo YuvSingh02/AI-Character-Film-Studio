@@ -1,0 +1,153 @@
+{
+ "source": "Phase 6 checkpoint-1000 verdicts (benchmarks/phase6-eval/p1_scores.json, p2_scores.json), split into identity / prompt / realism retrospectively from the recorded notes",
+ "leak": {
+  "s101": "REVIEW",
+  "s202": "PASS"
+ },
+ "images": {
+  "E01_angry_s101": {
+   "identity": "REVIEW",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": "older/paler than F05"
+  },
+  "E01_angry_s202": {
+   "identity": "REVIEW",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": "older, heavy lines"
+  },
+  "E02_sad_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "E02_sad_s202": {
+   "identity": "PASS",
+   "prompt": "REVIEW",
+   "realism": "PASS",
+   "notes": "no tears"
+  },
+  "E03_fear_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "E03_fear_s202": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "E04_disgust_s101": {
+   "identity": "PASS",
+   "prompt": "REVIEW",
+   "realism": "PASS",
+   "notes": "reads as frown"
+  },
+  "E04_disgust_s202": {
+   "identity": "PASS",
+   "prompt": "REVIEW",
+   "realism": "PASS",
+   "notes": "reads as frown"
+  },
+  "L01_low_full_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "L01_low_full_s202": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "L02_worms_eye_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "L02_worms_eye_s202": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "R01_running_s101": {
+   "identity": "REVIEW",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": "profile reads older, hair tied"
+  },
+  "R01_running_s202": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "R02_jump_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "R02_jump_s202": {
+   "identity": "PASS",
+   "prompt": "REVIEW",
+   "realism": "PASS",
+   "notes": "feet on ground"
+  },
+  "O01_suit_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "O01_suit_s202": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "O02_winter_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "O02_winter_s202": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "O03_gown_s101": {
+   "identity": "PASS",
+   "prompt": "FAIL",
+   "realism": "PASS",
+   "notes": "three copies of the character"
+  },
+  "O03_gown_s202": {
+   "identity": "PASS",
+   "prompt": "FAIL",
+   "realism": "PASS",
+   "notes": "three copies of the character"
+  },
+  "O04_swim_s101": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  },
+  "O04_swim_s202": {
+   "identity": "PASS",
+   "prompt": "PASS",
+   "realism": "PASS",
+   "notes": ""
+  }
+ }
+}

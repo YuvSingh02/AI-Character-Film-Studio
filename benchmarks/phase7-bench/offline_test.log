@@ -1,0 +1,33 @@
+== syntax
+== restore dry-run
+DRY RUN: would install packs with phase 7:
+  ComfyUI @ 306af3a
+  ComfyUI-Manager @ f8e395a
+  ComfyUI-AutoCropFaces @ b2139db
+  ComfyUI-Mickmumpitz-Nodes @ fb8fcbf
+would download models:
+  "Comfy-Org/Krea-2|diffusion_models/krea2_turbo_fp8_scaled.safetensors|diffusion_models|13141730784"
+  "Comfy-Org/Krea-2|text_encoders/qwen3vl_4b_fp8_scaled.safetensors|text_encoders|5242467968"
+  "Comfy-Org/Wan-2.2|split_files/vae/wan_2.1_vae.safetensors|vae|253815318"
+would download LoRA: Z3lv4F05_krea2_v1_000001000.safetensors
+would download data: master F05 + Phase 6 ckpt-1000 baselines (fetch_phase7_data.py PATTERNS)
+== build working copies
+WORKFLOWS_OK 13 lora strength kept 0.96
+WORKFLOWS_OK 13 lora strength kept 0.96
+== fake editor results
+fake results ok
+== sheets (offline) + validation + paired
+SHEETS_OK 13 images, 13 prompts, 0 without face crop
+SHEETS_OK 13 images, 13 prompts, 0 without face crop
+VALIDATION_OK 26
+PAIRED_SHEETS_OK 13
+14
+== negative tests: validation must FAIL on a wrong seed, LoRA and prompt
+corrupted jobs caught: 3
+== scoring (synthetic verdicts = Phase 6 baseline with 2 fixes) 
+SCORE_DONE 17 /24 TARGET_MET
+score arithmetic ok (15 + 2 fixes = 17)
+== fetch_phase7_data against a local mirror
+P7_DATA_OK 54 files, 78942 bytes
+minimal: unneeded file not fetched
+ALL_OFFLINE_TESTS_PASSED (workdir: temp)

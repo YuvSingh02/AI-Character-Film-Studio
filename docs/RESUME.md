@@ -1,6 +1,7 @@
 # Where to resume
 
-> **2026-12-22 16:40 UTC: SAFE TO DESTROY instance 67286960.** Final full backup verified (`benchmarks/backup-2026-12-22-final/README.md`). `restore_instance.sh` now defaults to `backup/instance-2026-12-22-final`.
+> **Instance 67286960 is DESTROYED** (owner, after the verified final backup).
+> **2026-12-22 16:40 UTC: was SAFE TO DESTROY.** Final full backup verified (`benchmarks/backup-2026-12-22-final/README.md`). `restore_instance.sh` now defaults to `backup/instance-2026-12-22-final`.
 > **Primary LoRA: checkpoint 1000** (`configs/primary_lora.json`). All 12 checkpoints are preserved in private HF.
 > Older verified backups: `backup/instance-2026-12-22-blackwell` (11:20 UTC, before training) and `backup/instance-2026-12-21`. Use `PREFIX=` to restore one of them.
 
@@ -16,7 +17,7 @@
 
 ## Open decisions (owner)
 1. The licence route: A non-commercial / B BFL licence (enquiry) / C regenerate with Klein 4B.
-2. Next phase (Phase 7 production with the primary LoRA) needs approval. No generation or training is pending.
+2. **Phase 7 image benchmark is READY** (`docs/phase7_benchmark_plan.md`): rent a GPU, then run `restore_phase7.sh` (minimal, 18.9 GB) and `run_phase7_bench.sh`. It needs approval to rent and run.
 
 ## Resume on a new instance
 1. Rent a GPU with driver ≥ 580, ≥ 48 GB VRAM and ≥ 200 GB disk (Phase 6 adds about 45 GB). Set `HF_TOKEN` yourself.
