@@ -34,7 +34,7 @@
       "O04_swim": "Z3lv4F05 in a black one-piece swimsuit at the edge of a pool, medium shot, front view, bright sun, photorealistic photograph"
     },
     "leak_check": "a woman with short blonde hair sitting in a park, medium shot, photorealistic photograph",
-    "lora_strength": 1.0,
+    "lora_strength": 0.96,
     "criteria": [
       "identity matches master F05 (face, curls, body)",
       "the prompted expression, angle, action and outfit are followed, not the training-set white tee",
@@ -42,6 +42,7 @@
       "leak check: blonde woman must NOT look like Z3lv4F05"
     ],
     "seed_pass1": 101,
-    "seed_pass2_top2_checkpoints": 202
+    "seed_pass2_top2_checkpoints": 202,
+    "lora_strength_note": "Mick's LoraLoaderModelOnly value in the Krea 2 IMG workflow (#28), kept unchanged; the plan's 1.0 was a placeholder"
   }
 }
