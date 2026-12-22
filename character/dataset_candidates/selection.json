@@ -189,6 +189,105 @@
    "outfit": "yellow dress",
    "distance": "full body",
    "label": "top-down | smile"
+  },
+  {
+   "key": "ccc_batch2:BACKLIT",
+   "angle": "front",
+   "emotion": "calm, eyes closed",
+   "pose": "head",
+   "outfit": "white linen shirt",
+   "distance": "close-up",
+   "label": "front | calm, eyes closed"
+  },
+  {
+   "key": "ccc_batch2:BEACH",
+   "angle": "back/over-shoulder",
+   "emotion": "soft smile",
+   "pose": "standing at shoreline",
+   "outfit": "swimsuit",
+   "distance": "full body",
+   "label": "back/over-shoulder | soft smile"
+  },
+  {
+   "key": "ccc_batch2:BED",
+   "angle": "front",
+   "emotion": "warm smile",
+   "pose": "sitting cross-legged with book",
+   "outfit": "striped pajamas",
+   "distance": "medium",
+   "label": "front | warm smile"
+  },
+  {
+   "key": "ccc_batch2:CLOSE-SMILE",
+   "angle": "three-quarter",
+   "emotion": "shy smile",
+   "pose": "head",
+   "outfit": "denim jacket",
+   "distance": "close-up",
+   "label": "three-quarter | shy smile"
+  },
+  {
+   "key": "ccc_batch2:COFFEE",
+   "angle": "front",
+   "emotion": "laughing",
+   "pose": "standing, mug",
+   "outfit": "wool coat + scarf",
+   "distance": "medium",
+   "label": "front | laughing"
+  },
+  {
+   "key": "ccc_batch2:DECKCHAIR",
+   "angle": "front",
+   "emotion": "smile",
+   "pose": "kneeling, gardening",
+   "outfit": "striped tee + apron",
+   "distance": "full body",
+   "label": "front | smile"
+  },
+  {
+   "key": "ccc_batch2:FLYING-LAVA",
+   "angle": "front",
+   "emotion": "joyful",
+   "pose": "spinning (action)",
+   "outfit": "midi skirt + tee",
+   "distance": "full body",
+   "label": "front | joyful"
+  },
+  {
+   "key": "ccc_batch2:HIGH-ANGLE",
+   "angle": "three-quarter front",
+   "emotion": "smile",
+   "pose": "cycling (action)",
+   "outfit": "blazer + trousers",
+   "distance": "full body",
+   "label": "three-quarter front | smile"
+  },
+  {
+   "key": "ccc_batch2:NIGHTCLUB",
+   "angle": "front",
+   "emotion": "laughing",
+   "pose": "dancing (action)",
+   "outfit": "black slip dress",
+   "distance": "full body",
+   "label": "front | laughing"
+  },
+  {
+   "key": "ccc_batch2:OFFICE",
+   "angle": "front",
+   "emotion": "confident smile",
+   "pose": "sitting at desk",
+   "outfit": "navy blazer",
+   "distance": "medium",
+   "label": "front | confident smile"
+  },
+  {
+   "key": "ccc_batch2:SIDE-WALK",
+   "angle": "front",
+   "emotion": "relaxed",
+   "pose": "walking toward camera",
+   "outfit": "leather jacket + jeans",
+   "distance": "full body",
+   "label": "front | relaxed"
   }
  ],
  "excluded": {

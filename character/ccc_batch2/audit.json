@@ -1,0 +1,116 @@
+{
+  "run": "batch 2: 21 new scene prompts on Option A (Blackwell, editor-queued)",
+  "counts": {
+    "PASS": 11,
+    "REVIEW": 9,
+    "REJECT": 1
+  },
+  "reference_passes": "T-POSE, CLOSE-FRONT, BACK-VIEW pixel-identical to A-repro (chain preserved)",
+  "items": [
+    {
+      "id": "BACKLIT",
+      "verdict": "PASS",
+      "reason": "calm, eyes closed; identity good; moderate freckles"
+    },
+    {
+      "id": "BEACH",
+      "verdict": "PASS",
+      "reason": "over-shoulder look, identity good; two-piece instead of the one-piece asked"
+    },
+    {
+      "id": "BED",
+      "verdict": "PASS",
+      "reason": "clear face, good identity"
+    },
+    {
+      "id": "CLOSE-SMILE",
+      "verdict": "PASS",
+      "reason": "three-quarter shy smile, identity good"
+    },
+    {
+      "id": "COFFEE",
+      "verdict": "PASS",
+      "reason": "laughing, coat and scarf, identity good"
+    },
+    {
+      "id": "DECKCHAIR",
+      "verdict": "PASS",
+      "reason": "gardening, clear face, good identity"
+    },
+    {
+      "id": "FLYING-LAVA",
+      "verdict": "PASS",
+      "reason": "spinning in skirt, laughing, identity good"
+    },
+    {
+      "id": "HIGH-ANGLE",
+      "verdict": "PASS",
+      "reason": "cycling in blazer, good identity"
+    },
+    {
+      "id": "NIGHTCLUB",
+      "verdict": "PASS",
+      "reason": "dancing in slip dress, identity good"
+    },
+    {
+      "id": "OFFICE",
+      "verdict": "PASS",
+      "reason": "desk, confident smile, good identity"
+    },
+    {
+      "id": "SIDE-WALK",
+      "verdict": "PASS",
+      "reason": "walking toward camera, good identity"
+    },
+    {
+      "id": "CANYON",
+      "verdict": "REVIEW",
+      "reason": "yoga pose; face small, rounder, identity uncertain"
+    },
+    {
+      "id": "CLOSE-ANGRY",
+      "verdict": "REVIEW",
+      "reason": "angry frown ok but skin aged and deep forehead lines"
+    },
+    {
+      "id": "CLOSE-PROFILE",
+      "verdict": "REVIEW",
+      "reason": "thoughtful three-quarter; heavy freckles and rough skin"
+    },
+    {
+      "id": "CLOSE-SAD",
+      "verdict": "REVIEW",
+      "reason": "tears; heavy blotchy freckles, aged"
+    },
+    {
+      "id": "FLYING",
+      "verdict": "REVIEW",
+      "reason": "jump; face small and mid-laugh, identity not verifiable"
+    },
+    {
+      "id": "FOREST",
+      "verdict": "REVIEW",
+      "reason": "hiking; face broader and older than master"
+    },
+    {
+      "id": "LOW-ANGLE",
+      "verdict": "REVIEW",
+      "reason": "camera not actually low (near eye level); face slightly broad"
+    },
+    {
+      "id": "RUNNING",
+      "verdict": "REVIEW",
+      "reason": "easy jog; face broader, older"
+    },
+    {
+      "id": "SKY-LOOKUP",
+      "verdict": "REVIEW",
+      "reason": "steps; not a low angle, face wider and older"
+    },
+    {
+      "id": "PARK-SMOKE",
+      "verdict": "REJECT",
+      "reason": "caf\u00e9 laugh; reads as an older, different woman"
+    }
+  ]
+}

@@ -20,7 +20,8 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = Path(__file__).resolve().parents[2]
 RUNS = [("pilot", "character/pilot"), ("pilot2", "character/pilot2"), ("pilot2b", "character/pilot2b"),
         ("chain", "character/chain"), ("ccc_original", "character/ccc_original"), ("ccc_optionA", "character/ccc_optionA"),
-        ("ccc_optionA_bw", "character/ccc_optionA_bw"), ("ccc_optionC", "character/ccc_optionC")]
+        ("ccc_optionA_bw", "character/ccc_optionA_bw"), ("ccc_optionC", "character/ccc_optionC"),
+        ("ccc_batch2", "character/ccc_batch2")]
 NEAR = 10  # dhash hamming distance (of 64) treated as a near duplicate
 
 
