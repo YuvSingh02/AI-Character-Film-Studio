@@ -1,6 +1,12 @@
 # Phase 6 — Krea 2 Raw character LoRA with Ostris AI Toolkit · plan, 2026-12-22
 
-**Status: PLAN ONLY.** Nothing downloaded, installed or trained. Needs owner approval.
+**Status: PLAN ONLY.** Nothing has been downloaded, installed or trained. Needs owner approval.
+
+**Pre-checks done on 2026-12-22 (no downloads):**
+- Krea-2-Raw: your HF token has access (`auth_check` OK). Revision `6b0ece7`; `raw.safetensors` is 26,283,332,608 B.
+- Qwen-Image `vae/` at `75e0b4b`: 253,807,696 B.
+- Box: 251 GB RAM, 180 GB free disk, Node v26.15.1, so no Node install is needed.
+- **Training copy built:** 31 pairs, ds1_23 excluded, all hashes verified. The manifest on the box and in the repo are identical.
 
 Tags used throughout:
 - **[MICK]** confirmed in Mick's CCC 4.0 tutorial transcript [S32] (dependency-audit §7.2).
@@ -72,11 +78,11 @@ Pass criteria for each image:
 
 | Item | Size | Status |
 |---|---|---|
-| `krea/Krea-2-Raw` `raw.safetensors` | 26,283,332,608 B (Phase 0 audit [S11]; re-checked by API before download) | gated: **your HF account must accept the Krea 2 licence** [S35] |
-| Qwen/Qwen-Image `vae/` | 253,806,966 B | public |
+| `krea/Krea-2-Raw` `raw.safetensors` | 26,283,332,608 B (`6b0ece7`, API-checked today) | gated; **your token already has access** [S35] |
+| Qwen/Qwen-Image `vae/` | 253,807,696 B (`75e0b4b`) | public |
 | Qwen3-VL-4B text encoder | 0 (reuse) | already on the box |
 | AI Toolkit code + Python packages (torch 2.13.0 cu130 per README [S34], diffusers @ pinned commit, transformers 5.5.3, …) | **≈ 6–10 GB, estimate** | separate venv; ComfyUI is left untouched |
-| Node.js > 20 + UI npm build (needed for the UI) [S34] | **≈ 0.3–1 GB, estimate**; whether Node is already on the box is unchecked | |
+| UI npm build (Node v26 is already installed; the UI needs > 20 [S34]) | **≈ 0.3–1 GB, estimate** | |
 | **Total** | **≈ 26.5 GB models + ≈ 7–11 GB software** | disk ≈ 180 GB free → fine |
 
 ## 6. VRAM [OURS estimate, to be measured]
@@ -87,7 +93,7 @@ Pass criteria for each image:
   - rank-32 LoRA + 8-bit optimizer < 1 GB;
   - activations at 1024 px with gradient checkpointing: several GB.
 - It should fit in 48 GB. If it runs out of memory: turn on Low VRAM (the official default), then Layer Offloading. Resolution, rank and steps are not changed without asking you.
-- System RAM: loading and quantizing the 26 GB bf16 checkpoint needs a lot of CPU RAM. I'll check this box's RAM before install; the tool was briefly unavailable today.
+- System RAM: 251 GB, plenty for loading and quantizing the 26 GB bf16 checkpoint.
 - Peak VRAM will be logged with `nvidia-smi` every 10 s.
 
 ## 7. Time and cost [OURS estimate]
@@ -107,9 +113,9 @@ Pass criteria for each image:
 Vast bandwidth and storage charges are not included (unverified on this host).
 
 ## 8. Order after approval (stops at each ⛔)
-1. Check RAM, Node, Krea-2-Raw access and file size. ⛔ Stop if there's no access.
+1. ✅ Pre-checks done (above).
 2. Install AI Toolkit `5686b55` in its own venv, plus Node/UI. Record versions.
-3. Build the training copy (31 pairs). Verify.
+3. ✅ Training copy built and verified.
 4. Download Raw + VAE with hash checks.
 5. Create the job in the UI and diff it against the YAML. ⛔ Stop if anything differs.
 6. Train. Log VRAM and timing. Smoke test at step 250.
