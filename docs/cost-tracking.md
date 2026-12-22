@@ -17,6 +17,7 @@
 | 3 | RTX PRO 5000 Blackwell (Vast.ai, instance 67286960, $0.677/h) | ≈0.3 h restore + 0.4 h generation | ≈$0.47 | 37.4 GB re-download (same pinned models) | +37 GB | Blackwell restore; A-repro + Option C (48 images) |
 | 3 | RTX PRO 5000 Blackwell (Vast.ai, $0.677/h) | 0.17 h generation | ≈$0.12 | 0 GB | — | Batch 2 (21 new shots) + consolidation (CPU) |
 | 5–6 | RTX PRO 5000 Blackwell (Vast.ai, $0.677/h) | ≈0.1 h GPU (captioning 110 s) + idle instance time for prep/backup | ≈$0.07 GPU work (idle hours billed separately) | 8.89 GB (Qwen3-VL-4B) | +9 GB | Dataset V1 freeze, Tagger, caption review, Phase 6 plan, final backup |
+| 6 | RTX PRO 5000 Blackwell (Vast.ai, $0.677/h) | ≈3.75 h (11:28–15:15 UTC: install, downloads, 2 h 57 min of training, backups) | ≈$2.55 | 26.5 GB (Krea-2-Raw + VAE) + AI Toolkit software | +40 GB | Private LoRA training run 1, 12 checkpoints |
 | 1 | RTX 6000 Ada (Vast.ai) | ≈0.25 h of scripts (instance billed from ~06:20 UTC) | $0.654/h (≈$0.16 for the scripts; instance time billed separately) | 0 GB weights | ~15 GB code + packages | 2 runs, run 1 invalid (port clash) |
 
 ## Projected downloads (from Phase 0 audit)

@@ -48,3 +48,21 @@
 - Peak VRAM is still 27.95 GB.
 - ETA ≈ 14:34 UTC: about 19 min of steps plus 2 preview rounds.
 - **Private backup:** HF `training/Z3lv4F05_krea2_v1/ckpts/` now holds all 10. Re-download check: **10/10 OK**.
+
+## FINISHED 14:30 UTC (final save), samples done ≈ 14:34
+- AI Toolkit job status: `completed`, step 3000, "Training completed", **0 errors** in the log.
+- **12 checkpoints:**
+  - 11 step files, `_000000250` to `_000002750`;
+  - the final step-3000 file `Z3lv4F05_krea2_v1.safetensors` (AI Toolkit names the last save without a step suffix; metadata step = 3000).
+  - Each is 228,587,784 B. Hashes: `run1/CHECKPOINTS.sha256`.
+- **40 preview images:** 7 at step 0, then 3 at each of 500 … 3000.
+- **Measured:**
+  - 2.51–2.64 s/step;
+  - 68.6 s per preview;
+  - **peak VRAM 27.95 GB** of 48.9 GB, with Low VRAM off;
+  - wall time from job start to the end of the last previews ≈ 2 h 57 min (11:37 → 14:34). That includes 8 min of baseline previews and the restart at step 250.
+- **Private backup (HF, private):**
+  - `training/Z3lv4F05_krea2_v1/run1/`: the full output folder (12 checkpoints, `optimizer.pt`, 40 previews, `log.txt` + logs, `config.yaml`) plus `vram.csv`, the submit, change and compat evidence. **105/105 re-download verified.**
+  - Also, from the check-ins: `training/Z3lv4F05_krea2_v1/ckpts/` (10/10).
+- **Nothing public.** No weights in git. Licence risk R1 is still open (`docs/licensing/RISK_REGISTER.md`).
+- **Next step needs owner approval:** the checkpoint evaluation on Krea 2 Turbo (`configs/phase6_eval_prompts.json`, focus 1250–2000).

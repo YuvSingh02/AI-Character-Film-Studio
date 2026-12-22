@@ -1,6 +1,7 @@
 # Where to resume
 
-> **2026-12-22 12:05 UTC: DO NOT DESTROY instance 67286960. Phase 6 training is running** (`benchmarks/phase6-train/README.md`). Its checkpoints are not backed up yet.
+> **2026-12-22 15:15 UTC: Phase 6 training is DONE** (3000 steps, 12 checkpoints). Everything is backed up privately and verified: HF `training/Z3lv4F05_krea2_v1/run1/`, 105/105 files (`benchmarks/phase6-train/README.md`).
+> The instance can be destroyed once you decide whether checkpoint evaluation runs on it. Evaluation needs approval, and on a new instance it needs `restore_instance.sh`, the checkpoints from HF and the Krea Turbo models.
 > The 11:20 UTC backup (`backup/instance-2026-12-22-blackwell`) is verified and covers everything before training.
 > See `benchmarks/backup-2026-12-22/README.md`. `restore_instance.sh` now restores from `backup/instance-2026-12-22-blackwell` by default (`PREFIX=` overrides it).
 
@@ -10,7 +11,7 @@
 | Phase 3 dataset | **Dataset V1 frozen**: 32 images (commit `9184747`, `datasets/dataset_v1/`) |
 | Phase 5 captions | Mick's Tagger, Krea 2 preset, trigger `Z3lv4F05`. 32 captioned, 14 corrected by hand (`docs/audit/phase5_caption_review.md`) |
 | Phase 6 training copy | 31 pairs, ds1_23 excluded (`datasets/dataset_v1_train/MANIFEST.json`). Private HF `datasets/dataset_v1_train/files/`. Rebuild with `scripts/dataset/make_train_copy.py` |
-| Phase 6 plan | `docs/phase6_training_plan.md` + `configs/phase6_krea2_lora.yaml` (save every 250, keep 12) + `configs/phase6_eval_prompts.json`. **Not approved, not run** |
+| Phase 6 training | **Done.** Private run, Option A, licence R1 open. AI Toolkit `5686b55`, 31 images, 3000 steps, 12 checkpoints, previews cut to 3 at step 250 (owner). Compat PASS at 250. Peak VRAM 27.95 GB, 2.5–2.6 s/step |
 | Licence | Klein 9B outputs: OK for non-commercial use. Commercial use needs a BFL licence (`docs/audit/licence_flux2_klein_training.md`). The BFL enquiry is drafted but **not sent** (`docs/licensing/bfl_enquiry_draft.md`) |
 
 ## Open decisions (owner)
