@@ -1,0 +1,24 @@
+{
+ "settings": {
+  "detect_face": "disable",
+  "detect_hand": "enable",
+  "detect_body": "enable",
+  "resolution": 512,
+  "bbox_detector": "yolox_l.torchscript.pt",
+  "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
+  "letterbox": "896x1152 black"
+ },
+ "skeletons": [
+  {
+   "ref": "01",
+   "skeleton": "pose_nf_ref01_896x1152.png",
+   "sha256": "b628aaec752bbf1f40975f88f9739141db8f0b4286b5affe3edc6e15852d77cf"
+  },
+  {
+   "ref": "06",
+   "skeleton": "pose_nf_ref06_896x1152.png",
+   "sha256": "4b055c13b7ece7b312a57d0420e331138b9157c1f3fd4b4636f5452aefb8ab97"
+  }
+ ],
+ "verification": "PASS both: 68-point face mesh removed; body head points (nose/eyes/ears) remain; body, arms, hands and legs identical to the 7C skeletons"
+}

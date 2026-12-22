@@ -1,5 +1,8 @@
 # Progress Log
 
+## Phase 7C-nf — face landmarks off (2026-12-23) · status: **4/4, QC done, backed up; stopped for owner review**
+- Same 4 images; only DWPose `detect_face` disabled. Identity REVIEW ×4 (no measurable gain vs 7C); 06 @1.0 lost the head orientation (pose FAIL). Conclusion: the drift comes from the pose-conditioning path, not the face landmarks. See `benchmarks/phase7c_nf/`.
+
 ## Phase 7C — pose ControlNet pilot (2026-12-23) · status: **4/4 generated, QC done; stopped for owner review**
 - Installed the Ostris edit nodes and controlnet_aux (pinned; pip additions only) and the OpenPose ControlNet-LoRA (228.6 MB, SHA-256 matches HF). Skeletons for ref 01 and ref 06 were verified before generating.
 - 01A s72001 and 06B s72012 at pose 0.8 and 1.0: mean 20.1 s/image, peak VRAM 15.76 GB, 0 OOM.

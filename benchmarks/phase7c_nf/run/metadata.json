@@ -1,0 +1,45 @@
+{
+ "source": "transcribed from box benchmarks/phase7c_nf/run/metadata.json; everything identical to 7C except the skeleton file (face landmarks off) and the output folder (structural diff: nodes 102 and 20 only)",
+ "images": [
+  {
+   "prompt_id": "ref01_outdoor_black_A_p080_nf",
+   "ref": "01",
+   "seed": 72001,
+   "pose_strength": 0.8,
+   "image": "phase7c_nf/ref01_outdoor_black_A_s72001_p080_00001_.png",
+   "sha256": "4f611169b924867b8b4129f83e37365a9913c37b9b0b4c1511673f630d157d97",
+   "seconds": 20.1,
+   "problems": []
+  },
+  {
+   "prompt_id": "ref01_outdoor_black_A_p100_nf",
+   "ref": "01",
+   "seed": 72001,
+   "pose_strength": 1.0,
+   "image": "phase7c_nf/ref01_outdoor_black_A_s72001_p100_00001_.png",
+   "sha256": "f957a9896b87cfc34cc1808c4322fbe4f3941b65f17bd480ee4fc6d10b8692f9",
+   "seconds": 18.1,
+   "problems": []
+  },
+  {
+   "prompt_id": "ref06_premium_gym_B_p080_nf",
+   "ref": "06",
+   "seed": 72012,
+   "pose_strength": 0.8,
+   "image": "phase7c_nf/ref06_premium_gym_B_s72012_p080_00001_.png",
+   "sha256": "29b9c4cfafd785395346f498e0a27aa7d012caa60fd6d92e22c66d0e256c857a",
+   "seconds": 20.1,
+   "problems": []
+  },
+  {
+   "prompt_id": "ref06_premium_gym_B_p100_nf",
+   "ref": "06",
+   "seed": 72012,
+   "pose_strength": 1.0,
+   "image": "phase7c_nf/ref06_premium_gym_B_s72012_p100_00001_.png",
+   "sha256": "b1f289e72636057a5a69a699e9085e86b2cf8faf4d27162e8ca6865a672ccade",
+   "seconds": 18.1,
+   "problems": []
+  }
+ ]
+}

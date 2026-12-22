@@ -1,0 +1,11 @@
+WORKFLOWS_7C_OK 4
+21:07:38 7c_nf_ref01_outdoor_black_A_p080 success 20.1 s
+21:07:38 BATCH_DONE
+21:07:38 image 1 gate: GATE_OK
+21:07:38 continuing with images 2-4
+21:08:49 7c_nf_ref06_premium_gym_B_p100 success 18.1 s
+21:08:49 BATCH_DONE
+21:08:49 oom lines: 0; lora-key-not-loaded: 0
+P7C_POST_OK 4
+21:08:55 PHASE7C_RUN_DONE
+nvidia-smi peak: 15,603 MiB

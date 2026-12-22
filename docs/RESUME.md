@@ -1,5 +1,7 @@
 # Where to resume
 
+> **Phase 7C-nf done**: disabling face landmarks did not fix the identity drift (`benchmarks/phase7c_nf/README.md`). Run with `VARIANT=_nf bash scripts/eval/run_phase7c.sh` after `p7c_pose.py --face disable --tag _nf`.
+
 > **Phase 7C pose pilot done** (4 images, pose better, identity REVIEW ×4): `benchmarks/phase7c/README.md`. Restore the add-on with `scripts/setup/restore_phase7c.sh` after `restore_phase7.sh --mode=7a`. **Instance NOT destroyed.**
 
 > **Phase 7B done** on instance 67376661: 12 images, identity 2/12 (`benchmarks/phase7b/README.md`). Reference sheets wait on the 6 photos (`scripts/eval/make_ref_sheets_7b.py`). **Instance NOT destroyed.**
