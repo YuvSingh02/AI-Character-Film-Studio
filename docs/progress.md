@@ -1,5 +1,9 @@
 # Progress Log
 
+## Phase 7B — Instagram reference scenes, ckpt 1000 (2026-12-23) · status: **12/12 generated, QC vs F05 done, private backup verified; reference comparison pending (photos not received)**
+- Reused instance 67376661 and the 7A environment; nothing downloaded. Mick's Krea workflow has no reference-image input, so prompt-only.
+- 12.5 s/image mean, peak VRAM 15.9 GB, 0 OOM. Identity 2/12 PASS, overall 2/12 PASS. Continuity from ref 01 to ref 02 failed, and both car selfies came out third-person. See `benchmarks/phase7b/`.
+
 ## Phase 7A — lifestyle generation, ckpt 1000 (2026-12-22) · status: **20/20 generated, QC done, private backup verified; stopped**
 - Instance 67376661: RTX 5070 Ti 16 GB. Minimal restore `restore_phase7.sh --mode=7a`: 3 Krea models + LoRA 1000 + master, all hashes OK.
 - Mick's Krea 2 IMG through the editor. Working copies change 8 fields only. Settings as owner spec.

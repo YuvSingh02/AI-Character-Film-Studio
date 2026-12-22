@@ -1,0 +1,46 @@
+{
+ "n": 12,
+ "tally": {
+  "identity": {
+   "PASS": 2,
+   "REVIEW": 7,
+   "FAIL": 3
+  },
+  "pose": {
+   "PASS": 5,
+   "REVIEW": 7,
+   "FAIL": 0
+  },
+  "clothing": {
+   "PASS": 9,
+   "REVIEW": 1,
+   "FAIL": 2
+  },
+  "camera": {
+   "PASS": 10,
+   "REVIEW": 0,
+   "FAIL": 2
+  },
+  "lighting_background": {
+   "PASS": 6,
+   "REVIEW": 4,
+   "FAIL": 2
+  },
+  "phone_realism": {
+   "PASS": 12,
+   "REVIEW": 0,
+   "FAIL": 0
+  },
+  "anatomy": {
+   "PASS": 10,
+   "REVIEW": 2,
+   "FAIL": 0
+  },
+  "overall": {
+   "PASS": 2,
+   "REVIEW": 5,
+   "FAIL": 5
+  }
+ },
+ "basis": "Identity judged only against the F05 master. Pose, clothing, camera and lighting judged against the written scene prompts; the six reference photos were NOT received, so reference comparison sheets and reference-based scoring are pending."
+}

@@ -1,0 +1,415 @@
+{
+ "reviewer": "Claude, manual; review sheets (image + F05 face + crop)",
+ "basis": "Identity judged only against the F05 master. Pose, clothing, camera and lighting judged against the written scene prompts; the six reference photos were NOT received, so reference comparison sheets and reference-based scoring are pending.",
+ "rule": "uncertain identity is never PASS",
+ "images": {
+  "ref01_outdoor_black_A": {
+   "identity": [
+    "PASS",
+    "features match F05; face slightly leaner"
+   ],
+   "pose": [
+    "REVIEW",
+    "one palm flat on table OK; other hand at the table edge, not behind her body; hip shift barely visible"
+   ],
+   "clothing": [
+    "PASS",
+    "black lace-trim camisole, high-waisted black trousers"
+   ],
+   "camera": [
+    "PASS",
+    "across the table, about eye level, head to mid-thigh"
+   ],
+   "lighting_background": [
+    "PASS",
+    "charcoal horizontal fence, grey chairs, concrete ledge, overcast sky"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "PASS",
+    "usable; minor pose deviation"
+   ]
+  },
+  "ref01_outdoor_black_B": {
+   "identity": [
+    "REVIEW",
+    "looks older (lines around the eyes), narrower face"
+   ],
+   "pose": [
+    "REVIEW",
+    "stands beside the table, not behind it; other arm at her side"
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    ""
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "REVIEW",
+    "identity uncertain"
+   ]
+  },
+  "ref02_table_second_pose_A": {
+   "identity": [
+    "FAIL",
+    "different-looking woman: lighter skin, longer face, thinner lips"
+   ],
+   "pose": [
+    "REVIEW",
+    "seated; one palm on the table, the other hand floats toward the camera; not both palms on the table"
+   ],
+   "clothing": [
+    "FAIL",
+    "black button-up shirt, not the lace camisole from 01"
+   ],
+   "camera": [
+    "PASS",
+    "close, from across the table"
+   ],
+   "lighting_background": [
+    "FAIL",
+    "Paris-style street caf\u00e9 with a background person, not the 01 patio"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "floating hand; broken table geometry"
+   ],
+   "overall": [
+    "FAIL",
+    "continuity with 01 lost; identity fails"
+   ]
+  },
+  "ref02_table_second_pose_B": {
+   "identity": [
+    "FAIL",
+    "same drifted face as 03"
+   ],
+   "pose": [
+    "PASS",
+    "both palms apart on the table, leaning in, chin lowered, serious"
+   ],
+   "clothing": [
+    "FAIL",
+    "black button-up shirt, not the camisole"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "FAIL",
+    "street caf\u00e9, not the 01 patio"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "FAIL",
+    "continuity with 01 lost; identity fails"
+   ]
+  },
+  "ref03_gold_evening_A": {
+   "identity": [
+    "REVIEW",
+    "small profile; looks older; not confirmable"
+   ],
+   "pose": [
+    "REVIEW",
+    "looks back over her right shoulder; prompt says left"
+   ],
+   "clothing": [
+    "PASS",
+    "champagne satin, short sleeves, open back, crystal crossed straps, waist embroidery"
+   ],
+   "camera": [
+    "PASS",
+    "landscape, three-quarter rear"
+   ],
+   "lighting_background": [
+    "REVIEW",
+    "soft even light; no clear on-camera flash or hard wall shadow; stray white object at right edge"
+   ],
+   "phone_realism": [
+    "PASS",
+    "muted vintage colours"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "REVIEW",
+    "identity uncertain, flash look missing"
+   ]
+  },
+  "ref03_gold_evening_B": {
+   "identity": [
+    "REVIEW",
+    "profile with fine lines; looks older"
+   ],
+   "pose": [
+    "REVIEW",
+    "right shoulder, not left"
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "REVIEW",
+    "no on-camera flash shadow"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "REVIEW",
+    "identity uncertain, flash look missing"
+   ]
+  },
+  "ref04_car_selfie_A": {
+   "identity": [
+    "REVIEW",
+    "sharper brows, narrower face; partial resemblance"
+   ],
+   "pose": [
+    "REVIEW",
+    "one arm raised to the side holding the phone; not both arms toward the camera above her head"
+   ],
+   "clothing": [
+    "PASS",
+    "chocolate-brown crop top and leggings"
+   ],
+   "camera": [
+    "FAIL",
+    "third-person high-angle shot with the phone visible; not her own front-camera selfie view"
+   ],
+   "lighting_background": [
+    "PASS",
+    "open SUV door, beige leather, dash vent, sun, pale pavement"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "FAIL",
+    "core selfie perspective missed"
+   ]
+  },
+  "ref04_car_selfie_B": {
+   "identity": [
+    "REVIEW",
+    "freckled, narrower face; partial resemblance"
+   ],
+   "pose": [
+    "REVIEW",
+    "same one-arm side pose"
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "FAIL",
+    "same third-person view, not selfie POV"
+   ],
+   "lighting_background": [
+    "PASS",
+    ""
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "FAIL",
+    "core selfie perspective missed"
+   ]
+  },
+  "ref05_night_garden_A": {
+   "identity": [
+    "FAIL",
+    "glam makeup, sculpted brows, fuller lips, different nose; not recognisable as F05"
+   ],
+   "pose": [
+    "PASS",
+    "back to camera, looking over shoulder, hand near opposite shoulder"
+   ],
+   "clothing": [
+    "REVIEW",
+    "bronze backless satin gown OK, but the bag is merged into her back as two pouches at the strap ends"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    "direct flash, warm garden lights, falloff"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "FAIL",
+    "identity fails; bag artefact. 2nd face detection = dress fabric, checked"
+   ]
+  },
+  "ref05_night_garden_B": {
+   "identity": [
+    "REVIEW",
+    "glam look, sharper features; resemblance partial"
+   ],
+   "pose": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    "bronze backless gown, straps, small shoulder bag"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "PASS",
+    ""
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "REVIEW",
+    "identity uncertain"
+   ]
+  },
+  "ref06_premium_gym_A": {
+   "identity": [
+    "REVIEW",
+    "stronger brows, slightly older"
+   ],
+   "pose": [
+    "PASS",
+    "hand at curls near forehead, other arm relaxed, asymmetric stance"
+   ],
+   "clothing": [
+    "PASS",
+    "light grey sports top, black high-waisted leggings"
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "REVIEW",
+    "circular ceiling lights, columns, bag on bench OK; no visible flash or lens flare"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "very defined abs and arms; more athletic than the F05 body"
+   ],
+   "overall": [
+    "REVIEW",
+    "identity and body uncertain"
+   ]
+  },
+  "ref06_premium_gym_B": {
+   "identity": [
+    "PASS",
+    "face close to F05"
+   ],
+   "pose": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "camera": [
+    "PASS",
+    ""
+   ],
+   "lighting_background": [
+    "REVIEW",
+    "warm ambient OK; no visible flash or lens flare"
+   ],
+   "phone_realism": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "overall": [
+    "PASS",
+    "usable"
+   ]
+  }
+ }
+}

@@ -19,6 +19,7 @@
 | 5–6 | RTX PRO 5000 Blackwell (Vast.ai, $0.677/h) | ≈0.1 h GPU (captioning 110 s) + idle instance time for prep/backup | ≈$0.07 GPU work (idle hours billed separately) | 8.89 GB (Qwen3-VL-4B) | +9 GB | Dataset V1 freeze, Tagger, caption review, Phase 6 plan, final backup |
 | 6 | RTX PRO 5000 Blackwell (Vast.ai, $0.677/h) | ≈3.75 h (11:28–15:15 UTC: install, downloads, 2 h 57 min of training, backups) | ≈$2.55 | 26.5 GB (Krea-2-Raw + VAE) + AI Toolkit software | +40 GB | Private LoRA training run 1, 12 checkpoints |
 | 6 eval | RTX PRO 5000 Blackwell (Vast.ai, $0.677/h) | ≈1.2 h (15:15–16:30 UTC incl. idle before approval) | ≈$0.80 | 0 GB | +0.5 GB | 104 eval images (2 passes), sheets, private backup |
+| 7B | RTX 5070 Ti 16 GB (Vast.ai, instance 67376661, price not recorded) | ≈0.08 h run (20:09–20:14 UTC) + idle time since 7A | price × box hours | 0 GB | +0.1 GB | 12 Instagram-scene images, QC, private backup |
 | 7A | RTX 5070 Ti 16 GB (Vast.ai, instance 67376661, price not recorded) | ≈0.75 h box time (≈19:06–19:50 UTC: restore incl. 18.6 GB download ≈19 min, 5.5 min generation, post/backup) | price × 0.75 h | 18.64 GB Krea models + 0.23 GB LoRA + 3 MB master | +20 GB | 20 lifestyle images, QC, private backup |
 | 1 | RTX 6000 Ada (Vast.ai) | ≈0.25 h of scripts (instance billed from ~06:20 UTC) | $0.654/h (≈$0.16 for the scripts; instance time billed separately) | 0 GB weights | ~15 GB code + packages | 2 runs, run 1 invalid (port clash) |
 
