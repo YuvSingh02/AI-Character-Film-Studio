@@ -1,9 +1,8 @@
 # Where to resume
 
-> **2026-12-22 15:15 UTC: Phase 6 training is DONE** (3000 steps, 12 checkpoints). Everything is backed up privately and verified: HF `training/Z3lv4F05_krea2_v1/run1/`, 105/105 files (`benchmarks/phase6-train/README.md`).
-> The instance can be destroyed once you decide whether checkpoint evaluation runs on it. Evaluation needs approval, and on a new instance it needs `restore_instance.sh`, the checkpoints from HF and the Krea Turbo models.
-> The 11:20 UTC backup (`backup/instance-2026-12-22-blackwell`) is verified and covers everything before training.
-> See `benchmarks/backup-2026-12-22/README.md`. `restore_instance.sh` now restores from `backup/instance-2026-12-22-blackwell` by default (`PREFIX=` overrides it).
+> **2026-12-22 16:40 UTC: SAFE TO DESTROY instance 67286960.** Final full backup verified (`benchmarks/backup-2026-12-22-final/README.md`). `restore_instance.sh` now defaults to `backup/instance-2026-12-22-final`.
+> **Primary LoRA: checkpoint 1000** (`configs/primary_lora.json`). All 12 checkpoints are preserved in private HF.
+> Older verified backups: `backup/instance-2026-12-22-blackwell` (11:20 UTC, before training) and `backup/instance-2026-12-21`. Use `PREFIX=` to restore one of them.
 
 ## Current state (2026-12-22)
 | Item | Status |
@@ -11,13 +10,13 @@
 | Phase 3 dataset | **Dataset V1 frozen**: 32 images (commit `9184747`, `datasets/dataset_v1/`) |
 | Phase 5 captions | Mick's Tagger, Krea 2 preset, trigger `Z3lv4F05`. 32 captioned, 14 corrected by hand (`docs/audit/phase5_caption_review.md`) |
 | Phase 6 training copy | 31 pairs, ds1_23 excluded (`datasets/dataset_v1_train/MANIFEST.json`). Private HF `datasets/dataset_v1_train/files/`. Rebuild with `scripts/dataset/make_train_copy.py` |
-| Phase 6 eval | **Done.** 104 images via Mick's Krea 2 IMG in the editor. Best overall: ckpt **1000** (62% PASS over 2 seeds); best inside Mick's window: **1500** (54%). Owner picks (`docs/audit/phase6_checkpoint_eval.md`) |
+| Phase 6 eval | **Done.** 104 images via Mick's Krea 2 IMG in the editor. Best overall: ckpt **1000** (62% PASS over 2 seeds); best inside Mick's window: **1500** (54%). **Owner selected 1000 as primary** (`configs/primary_lora.json`, `docs/audit/phase6_checkpoint_eval.md`) |
 | Phase 6 training | **Done.** Private run, Option A, licence R1 open. AI Toolkit `5686b55`, 31 images, 3000 steps, 12 checkpoints, previews cut to 3 at step 250 (owner). Compat PASS at 250. Peak VRAM 27.95 GB, 2.5–2.6 s/step |
 | Licence | Klein 9B outputs: OK for non-commercial use. Commercial use needs a BFL licence (`docs/audit/licence_flux2_klein_training.md`). The BFL enquiry is drafted but **not sent** (`docs/licensing/bfl_enquiry_draft.md`) |
 
 ## Open decisions (owner)
 1. The licence route: A non-commercial / B BFL licence (enquiry) / C regenerate with Klein 4B.
-2. Approve the Phase 6 install, downloads (Krea-2-Raw 26.28 GB + VAE 0.25 GB + software) and training.
+2. Next phase (Phase 7 production with the primary LoRA) needs approval. No generation or training is pending.
 
 ## Resume on a new instance
 1. Rent a GPU with driver ≥ 580, ≥ 48 GB VRAM and ≥ 200 GB disk (Phase 6 adds about 45 GB). Set `HF_TOKEN` yourself.
@@ -30,8 +29,17 @@
    ```
    /workspace/acfs-env/ComfyUI/venv/bin/python scripts/setup/fetch_qwen3vl.py --report benchmarks/phase5-tagger/vlm/vlm_verify.json
    ```
-4. Run `python3 scripts/dataset/make_train_copy.py` to rebuild the training copy, then continue with `docs/phase6_training_plan.md` §9.
-5. Always start ComfyUI with `HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0` (`scripts/setup/start_comfyui.sh`).
+4. Put our LoRA back into ComfyUI. The primary goes to `models/loras/krea/`, sha-checked; add `--all` for all 12:
+   ```
+   /workspace/acfs-env/ComfyUI/venv/bin/python scripts/setup/restore_lora.py
+   ```
+   In Mick's Krea 2 IMG workflow use `krea/Z3lv4F05_krea2_v1_000001000.safetensors` at 0.96, with the UNET `krea2_turbo_fp8_scaled`. **Private only (risk R1).**
+5. Only if retraining:
+   - `bash scripts/setup/install_ai_toolkit.sh` (AI Toolkit `5686b55` + UI);
+   - `fetch_phase6_models.py` (Krea-2-Raw + VAE, 26.5 GB, sha-checked);
+   - `python3 scripts/dataset/make_train_copy.py`;
+   - config `configs/phase6_krea2_lora.yaml`; start the UI with `AI_TOOLKIT_AUTH` and submit with `scripts/training/submit_aitk_job.py`.
+6. Always start ComfyUI with `HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0` (`scripts/setup/start_comfyui.sh`).
 
 ---
 
