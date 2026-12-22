@@ -69,7 +69,7 @@ grep -q "available True" "$EV/G3_gpu.txt" && grep -q "sm_89" "$EV/G3_gpu.txt" &&
 # --- start isolated ComfyUI (GPU) on $PORT, downloads blocked
 port_busy "$PORT" && { gate G4 FAIL "port $PORT already in use before start"; }
 cd "$COMFY"
-HF_HUB_OFFLINE=1 nohup venv/bin/python main.py --listen 127.0.0.1 --port $PORT --disable-auto-launch > "$EV/comfy_start.log" 2>&1 &
+HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0 nohup venv/bin/python main.py --listen 127.0.0.1 --port $PORT --disable-auto-launch > "$EV/comfy_start.log" 2>&1 &
 CPID=$!
 OURS=0   # ready = OUR process still alive, its log says it serves on $PORT, and /object_info answers 200
 for i in $(seq 1 90); do

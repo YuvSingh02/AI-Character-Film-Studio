@@ -137,7 +137,7 @@ step "6 Playwright (editor-driven runs)"
 
 step "7 start ComfyUI (no generation)"
 for p in $(seq 8388 8399); do ss -ltn "( sport = :$p )" | grep -q LISTEN || { PORT=$p; break; }; done
-cd "$COMFY" && HF_HUB_OFFLINE=1 nohup venv/bin/python main.py --listen 127.0.0.1 --port "$PORT" --disable-auto-launch > "$LOG/comfy_start.log" 2>&1 &
+cd "$COMFY" && HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0 nohup venv/bin/python main.py --listen 127.0.0.1 --port "$PORT" --disable-auto-launch > "$LOG/comfy_start.log" 2>&1 &
 for i in $(seq 1 60); do curl -sf "127.0.0.1:$PORT/system_stats" >/dev/null && break; sleep 2; done
 curl -s "127.0.0.1:$PORT/system_stats" | head -c 300; echo
 echo "RESTORE_DONE port=$PORT  -> next: docs/RESUME.md"
