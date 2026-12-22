@@ -50,3 +50,12 @@ Note: the approved 2608003 alternative was generated with STYLE empty (anchor de
 
 Copy of the Option A working copy with **one** value changed (owner-approved, 2026-12-22): #547 STYLE `Photorealistic photograph, natural human skin texture, realistic anatomy.` → `Photorealistic photograph.`
 The structural diff against Option A reports only `/nodes[443]/widgets_values[0]`. The CLOSE-FRONT seed stays 2608003.
+
+## 260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal__closefront-s2608003__batch2-21shots.json (Phase 3, batch 2)
+
+Copy of the Option A working copy. Only the **21 scene-prompt strings** were changed (owner-approved shot list, 2026-12-22). Full text is in `configs/phase3_batch2_shots.json`.
+- The 3 reference passes are unchanged: T-POSE #2827, CLOSE-FRONT #2772 (seed 2608003) and BACK-VIEW #2826.
+- STYLE #547 is unchanged. CLOTHES #549 stays empty; each outfit is written into its own prompt.
+- Wiring, extra references, seeds, sampler and sizes are unchanged.
+- The automatic diff reports exactly the 21 `/nodes[i]/widgets_values[0]` paths of those prompt nodes.
+- None of the new prompts asks to keep the original clothing.
