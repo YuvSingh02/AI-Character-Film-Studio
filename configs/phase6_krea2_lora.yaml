@@ -60,7 +60,7 @@ config:
         diff_output_preservation: false         # [UI]
       model:
         arch: krea2                             # [MICK] Krea 2 / [UI]
-        name_or_path: krea/Krea-2-Raw           # [MICK] Raw / [UI] (gated; needs licence accepted on the HF account)
+        name_or_path: /workspace/acfs-env/models-train/krea-2-raw/raw.safetensors   # [MICK] Raw / [UI] krea/Krea-2-Raw, pre-downloaded at rev 6b0ece7 + sha256-verified (fetch_phase6_models.py) [OURS]
         quantize: true                          # [UI] krea2 card
         qtype: qfloat8                          # [UI]
         quantize_te: true                       # [UI] krea2 card
@@ -70,6 +70,8 @@ config:
         model_kwargs:
           # [OURS] reuse the hash-verified local copy (same repo, Phase 5) instead of a second 8.89 GB download
           text_encoder_path: /workspace/acfs-env/ComfyUI/models/LLM/Qwen-VL/Qwen3-VL-4B-Instruct
+          # [OURS] Qwen/Qwen-Image vae/ pre-downloaded at rev 75e0b4b + verified (same files as the UI default)
+          vae_path: /workspace/acfs-env/models-train/qwen-image
       sample:
         sampler: flowmatch                      # [UI]
         sample_every: 250                       # [MICK] and [UI]
