@@ -1,0 +1,23 @@
+{
+  "selected": "2026-12-22 (owner)",
+  "status": "PRIVATE experimental, licence risk R1 open (docs/licensing/RISK_REGISTER.md). No public release, no commercial use.",
+  "trigger": "Z3lv4F05",
+  "primary": {
+    "step": 1000,
+    "file": "Z3lv4F05_krea2_v1_000001000.safetensors",
+    "sha256": "9ba5854f37e42ce97aa43b82199b858e8a8cd3228a8acfb13f088c9743b914b5",
+    "bytes": 228587784,
+    "comfyui_path": "models/loras/krea/Z3lv4F05_krea2_v1_000001000.safetensors",
+    "lora_name_in_workflow": "krea/Z3lv4F05_krea2_v1_000001000.safetensors",
+    "strength": 0.96,
+    "workflow": "Mick's Krea 2 IMG (260713_MICKMUMPITZ_KREA-2-IMG_1-0.json), #28 LoraLoaderModelOnly, UNET krea2_turbo_fp8_scaled",
+    "why": "best combined pass rate 15/24 (62%) over seeds 101+202, no gender flips, fewest FAILs (docs/audit/phase6_checkpoint_eval.md)"
+  },
+  "alternate": {"step": 1500, "file": "Z3lv4F05_krea2_v1_000001500.safetensors", "why": "best inside Mick's 1250-2000 window, 13/24 (54%)"},
+  "all_checkpoints": "benchmarks/phase6-train/run1/CHECKPOINTS.sha256 (12 files, 250..3000, all preserved)",
+  "private_copies": [
+    "yuvraj1205/ai-character-film-studio-private: training/Z3lv4F05_krea2_v1/run1/output/ (all 12 + optimizer.pt + samples + logs)",
+    "yuvraj1205/ai-character-film-studio-private: training/Z3lv4F05_krea2_v1/ckpts/ (250..2500)"
+  ],
+  "prompting_notes": "add 'woman' to prompts; avoid full-body 16:9 gala/landscape framing (triplication seen in eval)"
+}
