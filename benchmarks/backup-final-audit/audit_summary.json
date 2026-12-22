@@ -1,0 +1,18 @@
+{
+ "instance": "67376661 (Vast.ai, RTX 5070 Ti 16 GB)",
+ "date": "2026-12-23",
+ "script": "scripts/backup/audit_instance.py @56b9b09 (content hashes vs private HF metadata; no downloads)",
+ "hf_files": 5977,
+ "bytes_checked": 19659471921,
+ "found_on_private_hf_by_content": 531,
+ "committed_on_github_unmodified": 156,
+ "official_pinned_models": [
+  "ComfyUI/models/diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+  "ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+  "ComfyUI/models/vae/wan_2.1_vae.safetensors"
+ ],
+ "derived_copies": 2,
+ "missing": [],
+ "result": "AUDIT_OK",
+ "uploads_during_audit": {"eval/restore-phase7-instance67376661": "HF_OK 30 verified 0 bad", "backup/final-audit-instance67376661": "HF_OK 2 verified 0 bad"}
+}

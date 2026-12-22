@@ -1,4 +1,59 @@
-# Where to resume
+# Where to resume — Phase 7D
+
+> **2026-12-23 — final backup audit of instance 67376661 (RTX 5070 Ti 16 GB):** see `benchmarks/backup-final-audit/README.md`. Every file on the instance is accounted for: it is on private HF (content-hash match), on GitHub, an official pinned model, or a script-made copy. **Destroy decision: see that README.** Nothing has been generated since Phase 7C-nf.
+
+## Where everything is
+| Asset | Location | Restore |
+|---|---|---|
+| Code, workflows (originals + builders), configs, docs, QC reports | GitHub `YuvSingh02/AI-Character-Film-Studio` (main) | `git clone` |
+| Mick's original workflows (unchanged) | GitHub `workflows/original/` (sha-checked by every builder) | — |
+| Primary LoRA ckpt 1000 + all 12 checkpoints | private HF `training/Z3lv4F05_krea2_v1/` (`configs/primary_lora.json`, sha `9ba5854f…`) | `scripts/setup/restore_lora.py [--all]` |
+| Krea 2 Turbo FP8, Qwen3-VL-4B FP8 TE (with vision weights), Wan 2.1 VAE | official Comfy-Org repos, sha pinned | `restore_phase7.sh --mode=7a` (18.64 GB) |
+| Pose ControlNet-LoRA, DWPose TorchScript ×2, upstream pose workflow | private HF `models/pose_controlnet/` (+ SHA256SUMS) | `scripts/setup/restore_phase7c.sh` |
+| Ostris edit nodes @7756566, controlnet_aux @31f5a05 | GitHub upstream (pinned) + private HF `code/custom_nodes/` archives | `restore_phase7c.sh` |
+| 7A (20), 7B (12), 7C (4), 7C-nf (4) images, faces, sheets, evidence | private HF `eval/phase7a_lifestyle_ckpt1000/`, `eval/phase7b_instagram_ckpt1000/`, `eval/phase7c_pose_pilot/`, `eval/phase7c_nf_pose_pilot/` | download as needed |
+| Reference photos (display copies ≤380 px) + reference sheets | private HF `eval/phase7b_instagram_ckpt1000/references/` and `…/evidence/refs_private/`. **The full-size originals are in the owner's `F05-references.zip`, not on HF or the instance.** | — |
+| Dataset V1, captions, training copy, master F05 | GitHub (manifests) + private HF `datasets/dataset_v1*/`, `character/approved/`; full instance backups in `backup/instance-2026-12-22-final/` | `restore_instance.sh`, `fetch_phase7_data.py` |
+
+## Phase 7 results so far
+| Phase | What | Identity vs F05 | Other |
+|---|---|---|---|
+| 7A | 20 lifestyle prompts | 11/20 PASS | usability 7/20 |
+| 7B | 12 Instagram scenes, prompt only | 2/12 PASS | reference match 2/12 |
+| 7C | pose ControlNet (DWPose incl. face), refs 01/06 @0.8/1.0 | 0/4 (REVIEW ×4; 7B baseline 2/2 PASS) | pose clearly closer |
+| 7C-nf | same, face landmarks off | 0/4 (no measurable gain) | 06 @1.0 lost head orientation |
+
+**Finding:** the pose route improves pose but weakens F05 identity. Face landmarks are not the cause and should stay on (they keep the head orientation).
+
+## Phase 7D — candidate next steps (owner decision; none started)
+| # | Idea | Needs | Downloads |
+|---|---|---|---|
+| a | Pose guidance on the early steps only (e.g. steps 0–4 with the pose model, 4–10 without), so LoRA 1000 shapes the face last. Two core `KSamplerAdvanced` nodes in a working copy | graph change approval | none |
+| b | Identity refine: low-denoise (≈0.3–0.4) img2img pass of a 7C result with LoRA 1000 only (core nodes) | approval | none |
+| c | Strength balance: pose 0.6–0.8 with F05 LoRA 1.0 (instead of 0.96) | approval (changes the owner-fixed 0.96) | none |
+| d | Identity reference LoRA (`yijunwang2/krea2-reid`) with the F05 master as reference | approval, untested stacking | yes (size not stated) |
+
+## Resume on a new instance (Phase 7D)
+1. Rent a GPU (16 GB worked for Krea 2 Turbo FP8 + pose; peak 15.9 GB). Set `HF_TOKEN` yourself.
+2. Run:
+   ```
+   git clone https://github.com/YuvSingh02/AI-Character-Film-Studio.git /workspace/acfs && cd /workspace/acfs
+   bash scripts/setup/restore_phase7.sh --mode=7a      # ComfyUI + 3 Krea models + LoRA 1000 + master, preflight
+   bash scripts/setup/restore_phase7c.sh               # pose nodes + pose LoRA + DWPose (private HF, sha-checked)
+   COMFY=/workspace/acfs-env/ComfyUI PORT=8388 bash scripts/setup/start_comfyui.sh
+   ```
+3. Put the private reference display copies back in `benchmarks/phase7b/refs_private/` (from HF `eval/phase7b_instagram_ckpt1000/references/refs/`). The skeletons are in HF `eval/phase7c_pose_pilot/evidence/pose/` and `eval/phase7c_nf_pose_pilot/evidence/pose/`. Copy them to `ComfyUI/input/acfs/p7c_pose{,_nf}_refNN.png`, or regenerate with `p7c_pose.py`.
+4. Reproduce 7C: `bash scripts/eval/run_phase7c.sh`. Reproduce 7C-nf: `VARIANT=_nf bash scripts/eval/run_phase7c.sh`.
+5. Always start ComfyUI with `HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0` (`start_comfyui.sh` does this).
+
+## Still open
+- Licence R1: the FLUX.2 Klein-generated dataset. The BFL enquiry is drafted, **not sent**. Keep everything private.
+- The public repo contains 107 character preview images from Phases 1–3 (character previews only; no Phase 7 images, references or weights). The owner decides whether to remove them.
+- Hourly price of instance 67376661 not recorded: cost = price × box hours (`docs/cost-tracking.md`).
+
+---
+
+# History
 
 > **Phase 7C-nf done**: disabling face landmarks did not fix the identity drift (`benchmarks/phase7c_nf/README.md`). Run with `VARIANT=_nf bash scripts/eval/run_phase7c.sh` after `p7c_pose.py --face disable --tag _nf`.
 
@@ -13,7 +68,7 @@
 > **Primary LoRA: checkpoint 1000** (`configs/primary_lora.json`). All 12 checkpoints are preserved in private HF.
 > Older verified backups: `backup/instance-2026-12-22-blackwell` (11:20 UTC, before training) and `backup/instance-2026-12-21`. Use `PREFIX=` to restore one of them.
 
-## Current state (2026-12-22)
+## State on 2026-12-22 (before Phase 7)
 | Item | Status |
 |---|---|
 | Phase 3 dataset | **Dataset V1 frozen**: 32 images (commit `9184747`, `datasets/dataset_v1/`) |
