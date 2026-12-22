@@ -58,3 +58,12 @@ Other issues:
 - 01: the hidden left forearm became a hand on the chest, and the lower body behind the table is ambiguous.
 - 06 @0.8: a distant second person appears in the background.
 - 0.8 vs 1.0: little difference; 1.0 leans slightly harder.
+
+## Backups (2026-12-23)
+- **Private HF:** `hf_push_verify.py` re-downloaded every file and compared SHA-256: **`HF_OK 207 verified 0 bad`**. Contents:
+  - `eval/phase7c_pose_pilot/`: images, faces, raw pose, full evidence.
+  - `models/pose_controlnet/`: 3 model files, upstream workflow, SHA256SUMS.
+  - `code/custom_nodes/`: 2 pinned archives.
+  - Resync of `eval/phase7a_lifestyle_ckpt1000/evidence` and `eval/phase7b_instagram_ckpt1000/evidence`, which now include the 7A/7B QC files, reference sheets and private references.
+- The first attempt stopped on a hidden `.cache/` folder left by `hf_hub_download`. `hf_push_verify.py` now ignores `.cache/` on both upload and verify.
+- **GitHub:** text only (no images or weights). Box-side full-path copies of the transcribed files are kept as `*_box.*` and are in the private HF evidence.

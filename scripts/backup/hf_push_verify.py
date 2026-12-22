@@ -23,10 +23,11 @@ def sha(p):
 want = {}
 for arg in sys.argv[1:]:
     loc, rem = arg.split(":", 1)
+    # .cache/ (hf_hub_download local_dir metadata) is never uploaded by the Hub, so never expect it back.
     api.upload_folder(repo_id=REPO, repo_type=TYPE, folder_path=loc, path_in_repo=rem,
-                      commit_message=f"backup {rem}")
+                      commit_message=f"backup {rem}", ignore_patterns=["**/.cache/**", ".cache/**"])
     for p in pathlib.Path(loc).rglob("*"):
-        if p.is_file():
+        if p.is_file() and ".cache" not in p.relative_to(loc).parts:
             want[f"{rem}/{p.relative_to(loc).as_posix()}"] = sha(p)
 bad = 0
 with tempfile.TemporaryDirectory() as td:
