@@ -1,0 +1,6 @@
+# Option C on Blackwell. Editor job vs A-repro job: 1 node differs: 547 string 'Photorealistic photograph, natural human skin texture, realistic anatomy.' -> 'Photorealistic photograph.'
+08:58:13 graph nodes after open: 451
+08:58:13 pressed Run
+08:58:14 job sent by editor: api nodes = 749
+09:10:04 prompt 1c1d0079-536e-42ea-ab78-b1506f7f97a9 status "success" completed True
+09:10:04 output images: 51 elapsed s 710

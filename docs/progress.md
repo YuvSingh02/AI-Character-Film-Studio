@@ -1,5 +1,16 @@
 # Progress Log
 
+## Phase 3 — Blackwell A-repro + Option C (2026-12-22) · status: **done, audited — awaiting owner decision**
+
+- **A-repro** (Option A unchanged, Blackwell): the editor job is identical to Ada's, but the pixels are **not** (0/24 bit-exact; CLOSE-FRONT mean diff 1.15). Images are visually the same scenes.
+- **Option C** (STYLE → "Photorealistic photograph." only): **11 PASS / 11 REVIEW / 2 REJECT = 46%** (Option A: 50%). Close-up freckling is unchanged, so the cause is the per-pass lighting prompts, not STYLE. FOREST went PASS → REVIEW.
+- **Evidence:**
+  - `docs/audit/phase3_ccc_optionC_audit.md`;
+  - `benchmarks/phase3-ccc-optionA-bw/`, `benchmarks/phase3-ccc-optionC/`;
+  - private HF `phase3/ccc_optionA_bw/` and `phase3/ccc_optionC/` (213 files verified).
+- Blackwell restore: `benchmarks/restore-blackwell/`.
+- No training.
+
 ## Phase 3 — Option A run (2026-12-21) · status: **24 images, audited — awaiting owner decision**
 
 - **Change:** CLOSE-FRONT seed 886 → 2608003 only. Proven in both the working-copy diff and the editor-sent job diff (1 of 749 nodes differs).

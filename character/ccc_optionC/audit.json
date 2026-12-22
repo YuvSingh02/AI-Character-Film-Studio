@@ -1,0 +1,160 @@
+{
+  "run": "Option C (STYLE 'Photorealistic photograph.', seed 2608003), Blackwell, editor-queued",
+  "counts": {
+    "PASS": 11,
+    "REVIEW": 11,
+    "REJECT": 2
+  },
+  "pass_rate": 0.458,
+  "optionA_counts": {
+    "PASS": 12,
+    "REVIEW": 10,
+    "REJECT": 2
+  },
+  "items": [
+    {
+      "id": "T-POSE",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "BACK-VIEW",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "CANYON",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "CLOSE-FRONT",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Near-identical to A-repro (mean diff 2.1)."
+    },
+    {
+      "id": "CLOSE-PROFILE",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "DECKCHAIR",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Composition changed (wider, face clearer); identity good."
+    },
+    {
+      "id": "FLYING",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "FLYING-LAVA",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Composition changed; face clearer and closer to master."
+    },
+    {
+      "id": "HIGH-ANGLE",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "PARK-SMOKE",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Composition changed; identity still good."
+    },
+    {
+      "id": "SIDE-WALK",
+      "verdict": "PASS",
+      "optionA": "PASS",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "BACKLIT",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Freckling slightly lighter than A-repro, still heavy."
+    },
+    {
+      "id": "CLOSE-ANGRY",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Unchanged in quality."
+    },
+    {
+      "id": "CLOSE-SAD",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Unchanged in quality."
+    },
+    {
+      "id": "CLOSE-SMILE",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Unchanged in quality."
+    },
+    {
+      "id": "BEACH",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "BED",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "COFFEE",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Hands now closer/larger, still large and older-looking; watch gone."
+    },
+    {
+      "id": "LOW-ANGLE",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "OFFICE",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Composition changed; face down, small blemish, reads older."
+    },
+    {
+      "id": "SKY-LOOKUP",
+      "verdict": "REVIEW",
+      "optionA": "REVIEW",
+      "reason": "Same verdict as Option A; little visible change."
+    },
+    {
+      "id": "FOREST",
+      "verdict": "REVIEW",
+      "optionA": "PASS",
+      "reason": "PASS->REVIEW: composition changed; face turned down into hard backlight, mostly hidden by hair, identity not verifiable."
+    },
+    {
+      "id": "NIGHTCLUB",
+      "verdict": "REJECT",
+      "optionA": "REJECT",
+      "reason": "Fuller smile but nose/face width still differ from master."
+    },
+    {
+      "id": "RUNNING",
+      "verdict": "REJECT",
+      "optionA": "REJECT",
+      "reason": "Unchanged: strain ages her."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# A-repro on Blackwell (instance 67286960). Same working copy as Option A; editor job == Ada Option A job (749/749 nodes identical).
+08:46:09 graph nodes after open: 451
+08:46:09 pressed Run
+08:46:10 job sent by editor: api nodes = 749
+08:57:57 prompt d29060de-583d-4c85-9f44-d2ee6470f944 status "success" completed True
+08:57:57 output images: 51 elapsed s 707
