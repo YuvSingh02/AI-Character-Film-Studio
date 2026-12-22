@@ -11,6 +11,7 @@
 | Phase 3 dataset | **Dataset V1 frozen**: 32 images (commit `9184747`, `datasets/dataset_v1/`) |
 | Phase 5 captions | Mick's Tagger, Krea 2 preset, trigger `Z3lv4F05`. 32 captioned, 14 corrected by hand (`docs/audit/phase5_caption_review.md`) |
 | Phase 6 training copy | 31 pairs, ds1_23 excluded (`datasets/dataset_v1_train/MANIFEST.json`). Private HF `datasets/dataset_v1_train/files/`. Rebuild with `scripts/dataset/make_train_copy.py` |
+| Phase 6 eval | **Done.** 104 images via Mick's Krea 2 IMG in the editor. Best overall: ckpt **1000** (62% PASS over 2 seeds); best inside Mick's window: **1500** (54%). Owner picks (`docs/audit/phase6_checkpoint_eval.md`) |
 | Phase 6 training | **Done.** Private run, Option A, licence R1 open. AI Toolkit `5686b55`, 31 images, 3000 steps, 12 checkpoints, previews cut to 3 at step 250 (owner). Compat PASS at 250. Peak VRAM 27.95 GB, 2.5–2.6 s/step |
 | Licence | Klein 9B outputs: OK for non-commercial use. Commercial use needs a BFL licence (`docs/audit/licence_flux2_klein_training.md`). The BFL enquiry is drafted but **not sent** (`docs/licensing/bfl_enquiry_draft.md`) |
 

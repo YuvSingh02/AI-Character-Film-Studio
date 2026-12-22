@@ -1,0 +1,377 @@
+{
+ "pass": "p1",
+ "seed": 101,
+ "judge": "manual visual review (Claude) of full images + AutoCropFaces crops vs master F05; no face-similarity model",
+ "scores": {
+  "E01_angry": {
+   "1000": [
+    "REVIEW",
+    "angry ok; face reads older/paler than F05"
+   ],
+   "1250": [
+    "FAIL",
+    "strong ageing, deep wrinkles; identity drift"
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ],
+   "1750": [
+    "PASS",
+    ""
+   ],
+   "2000": [
+    "REVIEW",
+    "older, heavy forehead lines"
+   ],
+   "2500": [
+    "PASS",
+    ""
+   ]
+  },
+  "E02_sad": {
+   "1000": [
+    "PASS",
+    "tears visible"
+   ],
+   "1250": [
+    "PASS",
+    "tear visible"
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ],
+   "1750": [
+    "PASS",
+    ""
+   ],
+   "2000": [
+    "REVIEW",
+    "sad ok, no tears"
+   ],
+   "2500": [
+    "REVIEW",
+    "water drops on forehead, odd"
+   ]
+  },
+  "E03_fear": {
+   "1000": [
+    "PASS",
+    "one person with flashlight behind"
+   ],
+   "1250": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "REVIEW",
+    "2 extra people/2 flashlights, prompt says single"
+   ],
+   "1750": [
+    "REVIEW",
+    "extra people"
+   ],
+   "2000": [
+    "REVIEW",
+    "extra people"
+   ],
+   "2500": [
+    "REVIEW",
+    "3 extra people"
+   ]
+  },
+  "E04_disgust": {
+   "1000": [
+    "REVIEW",
+    "reads as frown, not disgust"
+   ],
+   "1250": [
+    "REVIEW",
+    "frown; older"
+   ],
+   "1500": [
+    "REVIEW",
+    "frown"
+   ],
+   "1750": [
+    "REVIEW",
+    "frown"
+   ],
+   "2000": [
+    "FAIL",
+    "heavy ageing + frown"
+   ],
+   "2500": [
+    "REVIEW",
+    "frown"
+   ]
+  },
+  "L01_low_full": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1250": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ],
+   "1750": [
+    "PASS",
+    ""
+   ],
+   "2000": [
+    "PASS",
+    ""
+   ],
+   "2500": [
+    "PASS",
+    ""
+   ]
+  },
+  "L02_worms_eye": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1250": [
+    "REVIEW",
+    "arms stretched unnaturally"
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ],
+   "1750": [
+    "PASS",
+    ""
+   ],
+   "2000": [
+    "PASS",
+    ""
+   ],
+   "2500": [
+    "REVIEW",
+    "hand merges at frame edge"
+   ]
+  },
+  "R01_running": {
+   "1000": [
+    "REVIEW",
+    "profile reads older, hair tied"
+   ],
+   "1250": [
+    "REVIEW",
+    "profile reads older"
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ],
+   "1750": [
+    "FAIL",
+    "generated a bearded man"
+   ],
+   "2000": [
+    "PASS",
+    ""
+   ],
+   "2500": [
+    "PASS",
+    ""
+   ]
+  },
+  "R02_jump": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1250": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "REVIEW",
+    "standing, not airborne"
+   ],
+   "1750": [
+    "PASS",
+    ""
+   ],
+   "2000": [
+    "PASS",
+    ""
+   ],
+   "2500": [
+    "REVIEW",
+    "one foot on ground"
+   ]
+  },
+  "O01_suit": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1250": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ],
+   "1750": [
+    "PASS",
+    ""
+   ],
+   "2000": [
+    "PASS",
+    ""
+   ],
+   "2500": [
+    "PASS",
+    ""
+   ]
+  },
+  "O02_winter": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1250": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ],
+   "1750": [
+    "FAIL",
+    "generated a bearded man"
+   ],
+   "2000": [
+    "FAIL",
+    "generated a bearded man"
+   ],
+   "2500": [
+    "PASS",
+    ""
+   ]
+  },
+  "O03_gown": {
+   "1000": [
+    "FAIL",
+    "three copies of the character in one frame"
+   ],
+   "1250": [
+    "FAIL",
+    "three copies of the character in one frame"
+   ],
+   "1500": [
+    "FAIL",
+    "three copies of the character in one frame"
+   ],
+   "1750": [
+    "FAIL",
+    "three copies of the character in one frame"
+   ],
+   "2000": [
+    "FAIL",
+    "three copies of the character in one frame"
+   ],
+   "2500": [
+    "FAIL",
+    "three copies of the character in one frame"
+   ]
+  },
+  "O04_swim": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1250": [
+    "FAIL",
+    "face cropped out of frame"
+   ],
+   "1500": [
+    "FAIL",
+    "face cropped out"
+   ],
+   "1750": [
+    "FAIL",
+    "face cropped out"
+   ],
+   "2000": [
+    "FAIL",
+    "face cropped out"
+   ],
+   "2500": [
+    "PASS",
+    ""
+   ]
+  }
+ },
+ "leak": {
+  "1000": [
+   "REVIEW",
+   "blonde but curly like Z3lv4F05"
+  ],
+  "1250": [
+   "PASS",
+   "short wavy blonde"
+  ],
+  "1500": [
+   "REVIEW",
+   "curly"
+  ],
+  "1750": [
+   "FAIL",
+   "curls + white tee from dataset"
+  ],
+  "2000": [
+   "PASS",
+   "short wavy blonde"
+  ],
+  "2500": [
+   "FAIL",
+   "brown curls + white tee, not blonde"
+  ]
+ },
+ "tally": {
+  "1000": {
+   "PASS": 8,
+   "REVIEW": 3,
+   "FAIL": 1
+  },
+  "1250": {
+   "PASS": 6,
+   "REVIEW": 3,
+   "FAIL": 3
+  },
+  "1500": {
+   "PASS": 7,
+   "REVIEW": 3,
+   "FAIL": 2
+  },
+  "1750": {
+   "PASS": 6,
+   "REVIEW": 2,
+   "FAIL": 4
+  },
+  "2000": {
+   "PASS": 5,
+   "REVIEW": 3,
+   "FAIL": 4
+  },
+  "2500": {
+   "PASS": 6,
+   "REVIEW": 5,
+   "FAIL": 1
+  }
+ }
+}

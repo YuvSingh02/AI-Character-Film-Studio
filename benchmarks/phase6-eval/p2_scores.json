@@ -1,0 +1,148 @@
+{
+ "pass": "p2",
+ "seed": 202,
+ "scores": {
+  "E01_angry": {
+   "1000": [
+    "REVIEW",
+    "older, heavy lines"
+   ],
+   "1500": [
+    "REVIEW",
+    "older, heavy lines"
+   ]
+  },
+  "E02_sad": {
+   "1000": [
+    "REVIEW",
+    "sad, no tears"
+   ],
+   "1500": [
+    "REVIEW",
+    "sad, no tears"
+   ]
+  },
+  "E03_fear": {
+   "1000": [
+    "PASS",
+    "one person + flashlight"
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ]
+  },
+  "E04_disgust": {
+   "1000": [
+    "REVIEW",
+    "frown, not disgust"
+   ],
+   "1500": [
+    "REVIEW",
+    "frown"
+   ]
+  },
+  "L01_low_full": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ]
+  },
+  "L02_worms_eye": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ]
+  },
+  "R01_running": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ]
+  },
+  "R02_jump": {
+   "1000": [
+    "REVIEW",
+    "feet on ground"
+   ],
+   "1500": [
+    "REVIEW",
+    "feet on ground"
+   ]
+  },
+  "O01_suit": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ]
+  },
+  "O02_winter": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "PASS",
+    ""
+   ]
+  },
+  "O03_gown": {
+   "1000": [
+    "FAIL",
+    "three copies of the character"
+   ],
+   "1500": [
+    "FAIL",
+    "three copies of the character"
+   ]
+  },
+  "O04_swim": {
+   "1000": [
+    "PASS",
+    ""
+   ],
+   "1500": [
+    "FAIL",
+    "face cropped out of frame"
+   ]
+  }
+ },
+ "leak": {
+  "1000": [
+   "PASS",
+   "short wavy blonde, different person"
+  ],
+  "1500": [
+   "REVIEW",
+   "curly blonde"
+  ]
+ },
+ "tally": {
+  "1000": {
+   "PASS": 7,
+   "REVIEW": 4,
+   "FAIL": 1
+  },
+  "1500": {
+   "PASS": 6,
+   "REVIEW": 4,
+   "FAIL": 2
+  }
+ }
+}
