@@ -11,7 +11,7 @@ config:
   name: Z3lv4F05_krea2_v1                      # [OURS]
   process:
     - type: diffusion_trainer                   # [UI]
-      training_folder: /workspace/aitk-output   # [OURS]
+      training_folder: /workspace/acfs-env/ai-toolkit/output   # [UI] default <toolkit>/output (the UI worker logs there)
       device: cuda
       trigger_word: Z3lv4F05                    # [MICK] trigger field used; value [OURS]. Captions already contain it once (checked), so nothing is prepended
       performance_log_every: 10                 # [UI]
