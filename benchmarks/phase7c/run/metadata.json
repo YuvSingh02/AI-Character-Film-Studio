@@ -1,0 +1,64 @@
+{
+ "source": "transcribed from box benchmarks/phase7c/run/metadata.json; prompts = configs/phase7b_instagram_prompts.json (ids ref01_outdoor_black_A, ref06_premium_gym_B), verbatim, validated against the editor-sent job",
+ "settings": {
+  "unet": "krea2_turbo_fp8_scaled.safetensors",
+  "lora": "Z3lv4F05_krea2_v1_000001000.safetensors @0.96",
+  "pose_lora": "krea2_turbo_openpose_controlnet.safetensors @0.8|1.0",
+  "ostris_patch_kv_cache": true,
+  "reference_latents_method": "index_timestep_zero",
+  "width": 896,
+  "height": 1152,
+  "steps": 10,
+  "cfg": 1,
+  "sampler": "er_sde",
+  "scheduler": "simple",
+  "batch": 1,
+  "image_inputs": "skeleton PNG only (validated: the only LoadImage in each sent job)"
+ },
+ "images": [
+  {
+   "prompt_id": "ref01_outdoor_black_A_p080",
+   "ref": "01",
+   "seed": 72001,
+   "pose_strength": 0.8,
+   "image": "phase7c/ref01_outdoor_black_A_s72001_p080_00001_.png",
+   "sha256": "3dd5883830aea0f1376c6262bedd5028658b2a332ccb5001dee7d4103ddf309c",
+   "seconds": 24.1,
+   "problems": []
+  },
+  {
+   "prompt_id": "ref01_outdoor_black_A_p100",
+   "ref": "01",
+   "seed": 72001,
+   "pose_strength": 1.0,
+   "image": "phase7c/ref01_outdoor_black_A_s72001_p100_00001_.png",
+   "sha256": "919fc2cf797ed2335562372c070475c2cc549a3e3fb1b43dadd8461e5d51611c",
+   "seconds": 18.1,
+   "problems": []
+  },
+  {
+   "prompt_id": "ref06_premium_gym_B_p080",
+   "ref": "06",
+   "seed": 72012,
+   "pose_strength": 0.8,
+   "image": "phase7c/ref06_premium_gym_B_s72012_p080_00001_.png",
+   "sha256": "14953e01c2c3ae1983189cb6e14690a5280dd34c547f9649c4214936f8c720f3",
+   "seconds": 20.1,
+   "problems": []
+  },
+  {
+   "prompt_id": "ref06_premium_gym_B_p100",
+   "ref": "06",
+   "seed": 72012,
+   "pose_strength": 1.0,
+   "image": "phase7c/ref06_premium_gym_B_s72012_p100_00001_.png",
+   "sha256": "e35936483b8d2f4440b9494567bbcc70992fa4cbb7f89c1be3648ba45baade14",
+   "seconds": 18.1,
+   "problems": []
+  }
+ ],
+ "previous_7b": {
+  "ref01_outdoor_black_A": "phase7b/ref01_outdoor_black_A_s72001_00001_.png (sha cd833acb685b\u2026)",
+  "ref06_premium_gym_B": "phase7b/ref06_premium_gym_B_s72012_00001_.png (sha 3ad06c4d97c3\u2026)"
+ }
+}

@@ -1,5 +1,7 @@
 # Where to resume
 
+> **Phase 7C pose pilot done** (4 images, pose better, identity REVIEW ×4): `benchmarks/phase7c/README.md`. Restore the add-on with `scripts/setup/restore_phase7c.sh` after `restore_phase7.sh --mode=7a`. **Instance NOT destroyed.**
+
 > **Phase 7B done** on instance 67376661: 12 images, identity 2/12 (`benchmarks/phase7b/README.md`). Reference sheets wait on the 6 photos (`scripts/eval/make_ref_sheets_7b.py`). **Instance NOT destroyed.**
 
 > **2026-12-22 19:50 UTC — Phase 7A done** on instance 67376661 (RTX 5070 Ti 16 GB): 20 images, QC identity 11/20, usability 7/20 (`benchmarks/phase7a/README.md`). Private backup verified. **Instance NOT destroyed**; the owner decides.

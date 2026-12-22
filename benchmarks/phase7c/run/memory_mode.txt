@@ -1,0 +1,4 @@
+[INFO] Model Krea2 prepared for dynamic VRAM loading. 12530MB Staged. 256 patches attached.
+[INFO] Model Krea2TEModel_ prepared for dynamic VRAM loading. 4999MB Staged. 0 patches attached.
+[INFO] Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached.
+(excerpt; same lines for each image; no --lowvram, no OOM; nvidia-smi peak 15,759 MiB)

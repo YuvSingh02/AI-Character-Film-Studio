@@ -1,0 +1,30 @@
+{
+ "settings": {
+  "detect_hand": "enable",
+  "detect_body": "enable",
+  "detect_face": "enable",
+  "resolution": 512,
+  "bbox_detector": "yolox_l.torchscript.pt",
+  "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
+  "scale_stick_for_xinsr_cn": "disable",
+  "letterbox": "fit into 896x1152, black padding, no crop"
+ },
+ "skeletons": [
+  {
+   "ref": "01",
+   "source": "ref01.webp (private display copy, 281x380)",
+   "skeleton": "pose_ref01_896x1152.png",
+   "sha256": "c2e2d5b6f6514cd87ec016d6f1de69cdfd68ce8e93af962070c13efeff94643f"
+  },
+  {
+   "ref": "06",
+   "source": "ref06.webp (private display copy, 247x340)",
+   "skeleton": "pose_ref06_896x1152.png",
+   "sha256": "1d35e5949681de3763801cbd3b76765fa7bb706822a26aa5c49b5b6ca2ce83d3"
+  }
+ ],
+ "verification": {
+  "01": "PASS: head/face, shoulders, right arm to flat palm with hand keypoints, left upper arm (forearm hidden in source), torso lean, left leg behind table; right leg hidden by table (not detected)",
+  "06": "PASS: head tilt, left hand raised to curls, right arm relaxed, hips and legs to frame edge"
+ }
+}

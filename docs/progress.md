@@ -1,5 +1,10 @@
 # Progress Log
 
+## Phase 7C — pose ControlNet pilot (2026-12-23) · status: **4/4 generated, QC done; stopped for owner review**
+- Installed the Ostris edit nodes and controlnet_aux (pinned; pip additions only) and the OpenPose ControlNet-LoRA (228.6 MB, SHA-256 matches HF). Skeletons for ref 01 and ref 06 were verified before generating.
+- 01A s72001 and 06B s72012 at pose 0.8 and 1.0: mean 20.1 s/image, peak VRAM 15.76 GB, 0 OOM.
+- **Pose much closer** (ref 01 lean and palm; ref 06 exact). **Identity REVIEW on all 4** (both were PASS in 7B). Suspect: face landmarks in the skeleton. See `benchmarks/phase7c/`.
+
 ## Phase 7B — Instagram reference scenes, ckpt 1000 (2026-12-23) · status: **12/12 generated, QC vs F05 done, private backup verified; reference comparison pending (photos not received)**
 - Reused instance 67376661 and the 7A environment; nothing downloaded. Mick's Krea workflow has no reference-image input, so prompt-only.
 - 12.5 s/image mean, peak VRAM 15.9 GB, 0 OOM. Identity 2/12 PASS, overall 2/12 PASS. Continuity from ref 01 to ref 02 failed, and both car selfies came out third-person. See `benchmarks/phase7b/`.

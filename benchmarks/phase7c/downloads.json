@@ -1,0 +1,48 @@
+{
+ "source": "transcribed from box benchmarks/phase7c/downloads.json (sha256 computed after download, compared with HF LFS sha256)",
+ "files": [
+  {
+   "repo": "thedeoxen/Krea-2-pose-controlnet",
+   "file": "krea2_turbo_openpose_controlnet.safetensors",
+   "revision": "1da9762ca46e6c9e4014b309bf0147889f10982a",
+   "box_path": "ComfyUI/models/loras/krea/pose/",
+   "bytes": 228587504,
+   "sha256": "0ddc3aafce4abdf7af3309b2f00c1bacdf15df1f2b4fb7adc9ff71795da90ecf",
+   "hf_lfs_sha256_match": true,
+   "licence": "Apache-2.0"
+  },
+  {
+   "repo": "thedeoxen/Krea-2-pose-controlnet",
+   "file": "krea2_controlnet_pose.json",
+   "revision": "1da9762ca46e6c9e4014b309bf0147889f10982a",
+   "box_path": "benchmarks/phase7c/upstream/",
+   "bytes": 20808,
+   "sha256": "598e468d6106d9c0072c079a5534502e704b4a418a8f7aa1703474f758b24d3d",
+   "hf_lfs_sha256_match": null,
+   "note": "non-LFS; size matched"
+  },
+  {
+   "repo": "hr16/yolox-onnx",
+   "file": "yolox_l.torchscript.pt",
+   "revision": "a124b32c3b7c5cebda1c7cd96178f0f9d2050125",
+   "box_path": "custom_nodes/comfyui_controlnet_aux/ckpts/hr16/yolox-onnx/",
+   "bytes": 217697649,
+   "sha256": "80bc14b13c260c24b3014cd42c02994bf52296ab8fa2d80a60b6afe08c93ef42",
+   "hf_lfs_sha256_match": true
+  },
+  {
+   "repo": "hr16/DWPose-TorchScript-BatchSize5",
+   "file": "dw-ll_ucoco_384_bs5.torchscript.pt",
+   "revision": "359d662a9b33b73f6d0f21732baf8845f17bb4be",
+   "box_path": "custom_nodes/comfyui_controlnet_aux/ckpts/hr16/DWPose-TorchScript-BatchSize5/",
+   "bytes": 135059124,
+   "sha256": "d86a0b2b59fddc0901a7076e9f59c9f8602602133ed72511c693fd11eea23d91",
+   "hf_lfs_sha256_match": true
+  }
+ ],
+ "custom_nodes": {
+  "comfyui-krea2-ostris-edit": "7756566160c4a1b24bb1bd9f0ff3ced1a83d7547 (MIT)",
+  "comfyui_controlnet_aux": "31f5a0558a8453ba1305d5fc10b4f75ed8f82b7c (Apache-2.0)"
+ },
+ "comfyui": "306af3a v0.28.2 (unchanged)"
+}

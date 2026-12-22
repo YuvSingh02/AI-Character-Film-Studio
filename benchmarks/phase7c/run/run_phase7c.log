@@ -1,0 +1,10 @@
+WORKFLOWS_7C_OK 4
+20:50:14 7c_ref01_outdoor_black_A_p080 success 24.1 s
+20:50:14 BATCH_DONE
+20:50:14 image 1 gate: GATE_OK
+20:50:14 continuing with images 2-4
+20:51:25 7c_ref06_premium_gym_B_p100 success 18.1 s
+20:51:25 BATCH_DONE
+20:51:25 oom lines: 0; lora-key-not-loaded: 0
+P7C_POST_OK 4
+20:51:30 PHASE7C_RUN_DONE
