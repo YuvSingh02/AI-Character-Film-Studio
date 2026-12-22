@@ -1,0 +1,180 @@
+{
+  "phase": "7A realistic lifestyle photography test",
+  "owner_spec": "2026-12-23, prompts verbatim (character prefix + scene + quality paragraph)",
+  "checkpoint": 1000,
+  "lora_file": "Z3lv4F05_krea2_v1_000001000.safetensors",
+  "lora_strength": 0.96,
+  "trigger": "Z3lv4F05",
+  "unet": "krea2_turbo_fp8_scaled.safetensors",
+  "width": 896,
+  "height": 1152,
+  "steps": 10,
+  "cfg": 1,
+  "sampler": "er_sde",
+  "scheduler": "simple",
+  "batch_size": 1,
+  "character_prefix": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions.",
+  "quality_suffix": "Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph.",
+  "images": [
+    {
+      "n": "01",
+      "id": "01_swiss_alps",
+      "title": "SWISS ALPS",
+      "seed": 71001,
+      "scene": "Standing beside a wooden railing overlooking the Swiss Alps, wearing a fitted burgundy thermal top, black hiking trousers, brown hiking boots and a tan backpack. Her body faces the mountains while she looks back over her shoulder toward the camera with a gentle smile. Wind moves her curls naturally. Snow-covered peaks, pine forests and a distant alpine village. Soft morning sunlight, full-body three-quarter rear view, 35mm travel photography.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Standing beside a wooden railing overlooking the Swiss Alps, wearing a fitted burgundy thermal top, black hiking trousers, brown hiking boots and a tan backpack. Her body faces the mountains while she looks back over her shoulder toward the camera with a gentle smile. Wind moves her curls naturally. Snow-covered peaks, pine forests and a distant alpine village. Soft morning sunlight, full-body three-quarter rear view, 35mm travel photography. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "02",
+      "id": "02_beach_sunset",
+      "title": "BEACH SUNSET",
+      "seed": 71002,
+      "scene": "Walking barefoot along a Mediterranean beach wearing a flowing cream linen summer dress, carrying sandals in one hand and looking peacefully toward the horizon. Small waves touch her ankles. Golden sunset reflected in wet sand, subtle footprints behind her, full-body side profile, candid cinematic photography, 50mm lens.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Walking barefoot along a Mediterranean beach wearing a flowing cream linen summer dress, carrying sandals in one hand and looking peacefully toward the horizon. Small waves touch her ankles. Golden sunset reflected in wet sand, subtle footprints behind her, full-body side profile, candid cinematic photography, 50mm lens. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "03",
+      "id": "03_paris_cafe",
+      "title": "PARIS CAFE",
+      "seed": 71003,
+      "scene": "Sitting beside a large window in a charming Parisian café wearing a fitted chocolate-brown turtleneck, beige trousers and small gold earrings. Holding a ceramic cappuccino cup with both hands, looking directly into the camera with a playful smile. A croissant and open book on a wooden table, European architecture outside. Soft diffused daylight, waist-up three-quarter portrait, 50mm lens.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Sitting beside a large window in a charming Parisian café wearing a fitted chocolate-brown turtleneck, beige trousers and small gold earrings. Holding a ceramic cappuccino cup with both hands, looking directly into the camera with a playful smile. A croissant and open book on a wooden table, European architecture outside. Soft diffused daylight, waist-up three-quarter portrait, 50mm lens. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "04",
+      "id": "04_gym",
+      "title": "GYM",
+      "seed": 71004,
+      "scene": "Performing a controlled dumbbell curl inside a modern gym, wearing a matching olive-green athletic top and high-waisted leggings with white trainers. Natural athletic posture, realistic muscle engagement, focused expression with relaxed facial muscles, curls loosely gathered behind her head. Modern exercise equipment, soft diffused lighting, three-quarter body composition, camera at chest height.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Performing a controlled dumbbell curl inside a modern gym, wearing a matching olive-green athletic top and high-waisted leggings with white trainers. Natural athletic posture, realistic muscle engagement, focused expression with relaxed facial muscles, curls loosely gathered behind her head. Modern exercise equipment, soft diffused lighting, three-quarter body composition, camera at chest height. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "05",
+      "id": "05_bedroom_mirror_selfie",
+      "title": "BEDROOM MIRROR SELFIE",
+      "seed": 71005,
+      "scene": "Taking a casual mirror selfie in a contemporary sunlit bedroom, wearing a fitted black long-sleeve top and light blue straight-leg jeans. Holding a dark smartphone beside her face, leaving her entire face visible, the other hand resting naturally inside her pocket. Relaxed confident expression. Only her reflection visible inside a large mirror. Neatly made bed, wooden flooring, indoor plants and curtains. Authentic smartphone photography.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Taking a casual mirror selfie in a contemporary sunlit bedroom, wearing a fitted black long-sleeve top and light blue straight-leg jeans. Holding a dark smartphone beside her face, leaving her entire face visible, the other hand resting naturally inside her pocket. Relaxed confident expression. Only her reflection visible inside a large mirror. Neatly made bed, wooden flooring, indoor plants and curtains. Authentic smartphone photography. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "06",
+      "id": "06_kitchen",
+      "title": "KITCHEN",
+      "seed": 71006,
+      "scene": "Preparing breakfast in a bright modern kitchen wearing a pastel-blue cotton shirt with rolled sleeves and cream lounge trousers. Arranging strawberries on a plate while turning toward the camera with a spontaneous warm laugh. Fresh fruit, ceramic dishes and orange juice on the countertop. Morning sunlight through sheer curtains, waist-up candid photography, 35mm lens.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Preparing breakfast in a bright modern kitchen wearing a pastel-blue cotton shirt with rolled sleeves and cream lounge trousers. Arranging strawberries on a plate while turning toward the camera with a spontaneous warm laugh. Fresh fruit, ceramic dishes and orange juice on the countertop. Morning sunlight through sheer curtains, waist-up candid photography, 35mm lens. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "07",
+      "id": "07_swimming",
+      "title": "SWIMMING",
+      "seed": 71007,
+      "scene": "Swimming slowly toward the camera in a clear outdoor infinity pool wearing a navy-blue one-piece swimsuit. Wet curls swept naturally away from her face. Head and shoulders above water, relaxed happy expression, realistic water droplets on her skin. Gentle ripples, accurate water reflections, tropical resort surroundings. Camera at water level, soft afternoon daylight.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Swimming slowly toward the camera in a clear outdoor infinity pool wearing a navy-blue one-piece swimsuit. Wet curls swept naturally away from her face. Head and shoulders above water, relaxed happy expression, realistic water droplets on her skin. Gentle ripples, accurate water reflections, tropical resort surroundings. Camera at water level, soft afternoon daylight. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "08",
+      "id": "08_outdoor_shower",
+      "title": "OUTDOOR SHOWER",
+      "seed": 71008,
+      "scene": "Rinsing her hair beneath an outdoor resort shower after swimming, fully wearing a dark green one-piece swimsuit. Eyes gently closed, one hand brushing wet curls away from her forehead. Natural streams of water, realistic droplets, stone walls, tropical plants and wooden flooring. Soft afternoon daylight, tasteful waist-up side-angle composition.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Rinsing her hair beneath an outdoor resort shower after swimming, fully wearing a dark green one-piece swimsuit. Eyes gently closed, one hand brushing wet curls away from her forehead. Natural streams of water, realistic droplets, stone walls, tropical plants and wooden flooring. Soft afternoon daylight, tasteful waist-up side-angle composition. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "09",
+      "id": "09_spa_bathtub",
+      "title": "SPA BATHTUB",
+      "seed": 71009,
+      "scene": "Relaxing inside a white freestanding bathtub in a luxurious spa bathroom, wearing a fully covering black one-piece swimsuit. Arms resting comfortably along the bathtub edges, peaceful expression facing the camera. White bath bubbles, folded towels, wooden furniture and a frosted window. Soft morning light, realistic steam and reflections, medium portrait from slightly above.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Relaxing inside a white freestanding bathtub in a luxurious spa bathroom, wearing a fully covering black one-piece swimsuit. Arms resting comfortably along the bathtub edges, peaceful expression facing the camera. White bath bubbles, folded towels, wooden furniture and a frosted window. Soft morning light, realistic steam and reflections, medium portrait from slightly above. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "10",
+      "id": "10_running",
+      "title": "RUNNING",
+      "seed": 71010,
+      "scene": "Jogging along a curved pathway in Central Park during early autumn, wearing a coral running jacket, charcoal leggings and white running shoes. Captured mid-stride with one foot suspended above the ground, arms bent naturally, curls bouncing, determined but relaxed expression. Fallen leaves, soft morning sunlight, full-body three-quarter front view, fast shutter speed.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Jogging along a curved pathway in Central Park during early autumn, wearing a coral running jacket, charcoal leggings and white running shoes. Captured mid-stride with one foot suspended above the ground, arms bent naturally, curls bouncing, determined but relaxed expression. Fallen leaves, soft morning sunlight, full-body three-quarter front view, fast shutter speed. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "11",
+      "id": "11_park_bench",
+      "title": "PARK BENCH",
+      "seed": 71011,
+      "scene": "Sitting comfortably on a wooden park bench beneath a leafy tree, wearing a cream knitted cardigan, dark blue jeans and white sneakers. One leg crossed naturally over the other, open paperback book resting on her lap. Looking up toward the camera with a thoughtful smile. Green grass, flowers and a winding pathway. Camera positioned at a 45-degree angle, full-body seated portrait, overcast daylight.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Sitting comfortably on a wooden park bench beneath a leafy tree, wearing a cream knitted cardigan, dark blue jeans and white sneakers. One leg crossed naturally over the other, open paperback book resting on her lap. Looking up toward the camera with a thoughtful smile. Green grass, flowers and a winding pathway. Camera positioned at a 45-degree angle, full-body seated portrait, overcast daylight. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "12",
+      "id": "12_garden",
+      "title": "GARDEN",
+      "seed": 71012,
+      "scene": "Kneeling beside a flower bed in an English cottage garden, wearing a pale yellow sundress, holding freshly picked flowers and smiling naturally while looking slightly away from the camera. Colourful roses, lavender, greenery and a rustic stone cottage. Afternoon sunlight filtered through leaves, medium-wide composition, slightly elevated camera.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Kneeling beside a flower bed in an English cottage garden, wearing a pale yellow sundress, holding freshly picked flowers and smiling naturally while looking slightly away from the camera. Colourful roses, lavender, greenery and a rustic stone cottage. Afternoon sunlight filtered through leaves, medium-wide composition, slightly elevated camera. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "13",
+      "id": "13_sad_expression",
+      "title": "SAD EXPRESSION",
+      "seed": 71013,
+      "scene": "Sitting beside a rain-covered bedroom window wearing a soft grey knitted sweater. Deeply sad expression, slightly trembling lower lip, moist eyes looking downward and a single visible tear rolling down her cheek. Natural youthful appearance. Muted blue-grey surroundings, gentle diffused daylight, intimate cinematic close-up portrait, eye-level camera, 85mm lens.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Sitting beside a rain-covered bedroom window wearing a soft grey knitted sweater. Deeply sad expression, slightly trembling lower lip, moist eyes looking downward and a single visible tear rolling down her cheek. Natural youthful appearance. Muted blue-grey surroundings, gentle diffused daylight, intimate cinematic close-up portrait, eye-level camera, 85mm lens. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "14",
+      "id": "14_angry_expression",
+      "title": "ANGRY EXPRESSION",
+      "seed": 71014,
+      "scene": "Standing inside a modern apartment wearing a dark red blouse. Looking directly into the camera with restrained anger, eyebrows drawn together, narrowed eyes, lips pressed firmly together and subtle tension in her jaw. Emotionally convincing expression without exaggerated facial distortion. Soft directional window light, youthful natural skin texture, eye-level close-up portrait, 85mm lens.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Standing inside a modern apartment wearing a dark red blouse. Looking directly into the camera with restrained anger, eyebrows drawn together, narrowed eyes, lips pressed firmly together and subtle tension in her jaw. Emotionally convincing expression without exaggerated facial distortion. Soft directional window light, youthful natural skin texture, eye-level close-up portrait, 85mm lens. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "15",
+      "id": "15_fear",
+      "title": "FEAR",
+      "seed": 71015,
+      "scene": "Standing alone in a dim apartment hallway at night wearing a dark blue sweatshirt. Holding a small flashlight, eyes widened in fear, eyebrows raised and mouth slightly open in a startled gasp. Looking toward something outside the frame. Soft illumination from a nearby doorway keeps her face clearly visible. Suspenseful atmosphere, realistic cinematic shadows, medium close-up, 50mm lens.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Standing alone in a dim apartment hallway at night wearing a dark blue sweatshirt. Holding a small flashlight, eyes widened in fear, eyebrows raised and mouth slightly open in a startled gasp. Looking toward something outside the frame. Soft illumination from a nearby doorway keeps her face clearly visible. Suspenseful atmosphere, realistic cinematic shadows, medium close-up, 50mm lens. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "16",
+      "id": "16_evening_gown",
+      "title": "EVENING GOWN",
+      "seed": 71016,
+      "scene": "Standing alone in an empty luxury ballroom wearing an elegant emerald-green floor-length silk evening gown and black heels. Relaxed shoulders, one hand resting beside her waist, looking directly into the camera with a confident expression. Crystal chandeliers, polished marble flooring and warm ambient lighting. Exactly one woman centred in the portrait frame, entire figure visible from head to shoes, sophisticated editorial fashion photography.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Standing alone in an empty luxury ballroom wearing an elegant emerald-green floor-length silk evening gown and black heels. Relaxed shoulders, one hand resting beside her waist, looking directly into the camera with a confident expression. Crystal chandeliers, polished marble flooring and warm ambient lighting. Exactly one woman centred in the portrait frame, entire figure visible from head to shoes, sophisticated editorial fashion photography. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "17",
+      "id": "17_businesswoman",
+      "title": "BUSINESSWOMAN",
+      "seed": 71017,
+      "scene": "Standing confidently inside a modern high-rise office wearing a tailored charcoal business suit, white blouse and elegant black shoes. Arms naturally crossed, composed confident expression. Floor-to-ceiling windows reveal a realistic Manhattan skyline. Soft daylight, subtle glass reflections, three-quarter view, medium-full portrait, professional corporate photography.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Standing confidently inside a modern high-rise office wearing a tailored charcoal business suit, white blouse and elegant black shoes. Arms naturally crossed, composed confident expression. Floor-to-ceiling windows reveal a realistic Manhattan skyline. Soft daylight, subtle glass reflections, three-quarter view, medium-full portrait, professional corporate photography. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "18",
+      "id": "18_winter_fashion",
+      "title": "WINTER FASHION",
+      "seed": 71018,
+      "scene": "Walking along a snowy European village street wearing a bright red puffer jacket, cream knitted beanie, scarf, dark jeans and winter boots. Several dark curls visible beneath the beanie. Warm smile while holding a takeaway coffee. Snow-covered rooftops, wooden chalets and gentle snowfall. Soft overcast daylight, medium-full candid travel photograph.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Walking along a snowy European village street wearing a bright red puffer jacket, cream knitted beanie, scarf, dark jeans and winter boots. Several dark curls visible beneath the beanie. Warm smile while holding a takeaway coffee. Snow-covered rooftops, wooden chalets and gentle snowfall. Soft overcast daylight, medium-full candid travel photograph. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "19",
+      "id": "19_extreme_low_angle",
+      "title": "EXTREME LOW ANGLE",
+      "seed": 71019,
+      "scene": "Standing confidently on an empty city rooftop wearing a fitted white blouse, black high-waisted trousers and black ankle boots. Camera positioned approximately 30 centimetres above the ground and tilted upward toward her face. Looking down directly into the lens with a confident slight smile. Tall buildings converge into the sky behind her. Entire head and feet visible, realistic perspective, soft daylight, 28mm cinematic photography.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Standing confidently on an empty city rooftop wearing a fitted white blouse, black high-waisted trousers and black ankle boots. Camera positioned approximately 30 centimetres above the ground and tilted upward toward her face. Looking down directly into the lens with a confident slight smile. Tall buildings converge into the sky behind her. Entire head and feet visible, realistic perspective, soft daylight, 28mm cinematic photography. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    },
+    {
+      "n": "20",
+      "id": "20_overhead_bedroom",
+      "title": "OVERHEAD BEDROOM",
+      "seed": 71020,
+      "scene": "Lying comfortably on her back on a neatly arranged white bed, wearing matching lavender cotton pajamas. Natural curls spread across the pillow, one arm resting beside her head, looking directly upward toward the camera with a genuine joyful smile. Soft morning sunlight across the bedsheets. Camera directly above her at a 90-degree overhead angle, waist-up framing, realistic lifestyle photography.",
+      "prompt": "Z3lv4F05, a young adult woman in her mid-twenties, with naturally curly dark brown hair, consistent facial identity and natural feminine body proportions. Lying comfortably on her back on a neatly arranged white bed, wearing matching lavender cotton pajamas. Natural curls spread across the pillow, one arm resting beside her head, looking directly upward toward the camera with a genuine joyful smile. Soft morning sunlight across the bedsheets. Camera directly above her at a 90-degree overhead angle, waist-up framing, realistic lifestyle photography. Authentic photorealistic photography, natural human skin with subtle pores and realistic tonal variations, believable eyes with natural catchlights, realistic hands and fingers, individual hair strands, anatomically correct body proportions, realistic fabric textures and folds, physically believable lighting and contact shadows, accurate perspective, balanced exposure, true-to-life colours, natural depth of field, realistic environmental details, subtle photographic imperfections, genuine candid photography captured in a real location. Natural unretouched appearance. Exactly one woman in a single continuous photograph."
+    }
+  ]
+}

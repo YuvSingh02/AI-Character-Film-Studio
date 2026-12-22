@@ -32,7 +32,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--repo", default="/workspace/acfs")
 ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI")
 ap.add_argument("--mirror", help="offline test: local copy of the backup prefix")
+ap.add_argument("--master-only", action="store_true", help="Phase 7A: only the master F05 image")
 a = ap.parse_args()
+if a.master_only:
+    PATTERNS = PATTERNS[:1]; EXPECT = {}
 
 if a.mirror:
     fetch = lambda rel: str(Path(a.mirror) / rel)

@@ -15,10 +15,12 @@
 #
 #   export HF_TOKEN=...      (read access to the private repo; set it yourself)
 #   git clone https://github.com/YuvSingh02/AI-Character-Film-Studio.git /workspace/acfs
-#   bash /workspace/acfs/scripts/setup/restore_phase7.sh [--dry-run]
+#   bash /workspace/acfs/scripts/setup/restore_phase7.sh [--mode=7a|--mode=bench] [--dry-run]
+#   --mode=7a: Phase 7A lifestyle test, fetches only the master F05 (no Phase 6 baselines) and preflights the 7A workflows
 set -euo pipefail
 BASE=/workspace/acfs-env; COMFY=$BASE/ComfyUI; REPO=${REPO:-/workspace/acfs}
-DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
+DRY=0; MODE=bench
+for arg in "$@"; do case "$arg" in --dry-run) DRY=1;; --mode=7a) MODE=7a;; --mode=bench) MODE=bench;; *) echo "unknown arg $arg"; exit 2;; esac; done
 if [ "$DRY" = 1 ]; then
   echo "DRY RUN: would install packs with phase 7:"; awk -F'\t' '!/^#/ && ($4=="all" || $4 ~ /(^|,)7(,|$)/) {print "  "$1" @ "substr($3,1,7)}' "$REPO/configs/comfyui.lock.tsv"
   echo "would download models:"; grep -o '"Comfy-Org[^"]*"' "$REPO/scripts/setup/download_phase2.sh" | sed 's/^/  /'
@@ -71,7 +73,8 @@ step "4 primary LoRA (checkpoint 1000) from the private repo"
 "$COMFY/venv/bin/python" "$REPO/scripts/setup/restore_lora.py" --repo-dir "$REPO" --dest "$COMFY/models/loras/krea"
 
 step "5 benchmark reference data (master + Phase 6 ckpt-1000 baselines)"
-"$COMFY/venv/bin/python" "$REPO/scripts/setup/fetch_phase7_data.py" --repo "$REPO" --comfy "$COMFY"
+if [ "$MODE" = 7a ]; then "$COMFY/venv/bin/python" "$REPO/scripts/setup/fetch_phase7_data.py" --repo "$REPO" --comfy "$COMFY" --master-only
+else "$COMFY/venv/bin/python" "$REPO/scripts/setup/fetch_phase7_data.py" --repo "$REPO" --comfy "$COMFY"; fi
 
 step "6 Playwright"
 [ -x /workspace/pw-venv/bin/python ] || { python3 -m venv /workspace/pw-venv && /workspace/pw-venv/bin/pip install -q playwright==1.49.1 && /workspace/pw-venv/bin/playwright install --with-deps chromium; }
@@ -81,5 +84,5 @@ step "7 start ComfyUI (offline, Fix F1)"
 COMFY=$COMFY PORT=8388 LOG=$LOG bash "$REPO/scripts/setup/start_comfyui.sh"
 
 step "8 preflight (no queue)"
-"$COMFY/venv/bin/python" "$REPO/scripts/eval/preflight_phase7.py" --repo "$REPO" --port 8388 --evidence "$LOG/preflight"
+"$COMFY/venv/bin/python" "$REPO/scripts/eval/preflight_phase7.py" --repo "$REPO" --port 8388 --evidence "$LOG/preflight" --mode "$MODE"
 echo "RESTORE_PHASE7_DONE -> run: bash $REPO/scripts/eval/run_phase7_bench.sh"

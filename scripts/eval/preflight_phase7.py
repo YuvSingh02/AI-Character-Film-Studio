@@ -11,6 +11,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--repo", default="/workspace/acfs"); ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI")
 ap.add_argument("--port", type=int, default=8388); ap.add_argument("--evidence", required=True)
 ap.add_argument("--pw-python", default="/workspace/pw-venv/bin/python")
+ap.add_argument("--mode", default="bench", choices=["bench", "7a"])
 a = ap.parse_args()
 R, C, E = Path(a.repo), Path(a.comfy), Path(a.evidence); E.mkdir(parents=True, exist_ok=True)
 base = f"http://127.0.0.1:{a.port}"
@@ -45,17 +46,21 @@ for p in pids:
 check(env_ok, "ComfyUI process has HF_HUB_OFFLINE=1 and USE_HUB_KERNELS=0")
 
 check((R / "character/approved/master_F05_s2603051.png").exists(), "master F05 image")
-for p in ("p1", "p2"):
-    n = len(glob.glob(str(C / f"output/eval_krea2/{p}/1000/*.png")))
-    check(n == 13, f"Phase 6 baseline {p}/1000 images: {n}/13")
+if a.mode == "bench":
+    for p in ("p1", "p2"):
+        n = len(glob.glob(str(C / f"output/eval_krea2/{p}/1000/*.png")))
+        check(n == 13, f"Phase 6 baseline {p}/1000 images: {n}/13")
 
-for pas, seed in (("b1", 101), ("b2", 202)):
+for pas, seed in ((("b1", 101), ("b2", 202)) if a.mode == "bench" else ()):
     out = E / f"wf_{pas}"
     r = subprocess.run([sys.executable, str(R / "scripts/eval/make_krea_eval_workflows.py"), "--repo", str(R), "--pass-name", pas,
                         "--steps", "1000", "--seed", str(seed), "--prompts-file", "configs/phase7_bench_prompts.json", "--out", str(out)],
                        capture_output=True, text=True)
     check(r.returncode == 0 and "WORKFLOWS_OK 13" in r.stdout, f"build {pas} workflows: {r.stdout.strip() or r.stderr.strip()[-200:]}")
-first = sorted(glob.glob(str(E / "wf_b1/b1_1000_*.json")))[0]
+if a.mode == "7a":
+    r = subprocess.run([sys.executable, str(R / "scripts/eval/make_krea_7a_workflows.py"), "--repo", str(R), "--out", str(E / "wf_7a")], capture_output=True, text=True)
+    check(r.returncode == 0 and "WORKFLOWS_7A_OK 20" in r.stdout, "build 7A workflows: " + (r.stdout.strip() or r.stderr.strip()[-200:]))
+first = sorted(glob.glob(str(E / ("wf_b1/b1_1000_*.json" if a.mode == "bench" else "wf_7a/7a_01_*.json"))))[0]
 r = subprocess.run([a.pw_python, str(R / "scripts/validation/editor_prompt_check.py"), "--workflow", first, "--out", str(E / "editor_check"),
                     "--port", str(a.port)], capture_output=True, text=True)
 check("EDITOR_PROMPT_OK" in r.stdout, "editor graphToPrompt check on " + Path(first).name)
