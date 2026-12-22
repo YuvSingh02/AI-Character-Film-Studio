@@ -63,3 +63,6 @@ character/ccc_optionC/*.png
 character/ccc_optionC/audit/panels/
 character/ccc_batch2/*.png
 character/ccc_batch2/audit/panels/
+
+# owner reference photos: private (box + private HF only)
+benchmarks/*/refs_private/
