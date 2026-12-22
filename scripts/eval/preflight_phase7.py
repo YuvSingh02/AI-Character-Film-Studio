@@ -23,9 +23,12 @@ def check(ok, msg):
 
 info = get("/object_info")
 wf = json.load(open(R / "workflows/original/260713_MICKMUMPITZ_KREA-2-IMG_1-0.json"))
-need = sorted({n["type"] for n in wf["nodes"]} - {"MarkdownNote", "Note"} | {"AutoCropFaces", "LoadImage"})
+FRONTEND_ONLY = {"MarkdownNote", "Note", "MickmumpitzLabel"}  # MickmumpitzLabel = Mickmumpitz-Nodes web/js/label.js, no server class
+need = sorted({n["type"] for n in wf["nodes"]} - FRONTEND_ONLY | {"AutoCropFaces", "LoadImage"})
 for t in need:
     check(t in info, f"node type {t}")
+exts = get("/extensions")
+check(any(e.endswith("ComfyUI-Mickmumpitz-Nodes/js/label.js") or "Mickmumpitz" in e and e.endswith("label.js") for e in exts), "frontend extension MickmumpitzLabel (label.js) served")
 opt = lambda cls, inp: info.get(cls, {}).get("input", {}).get("required", {}).get(inp, [[]])[0]
 check("krea2_turbo_fp8_scaled.safetensors" in opt("UNETLoader", "unet_name"), "UNET krea2_turbo_fp8_scaled")
 check("qwen3vl_4b_fp8_scaled.safetensors" in opt("CLIPLoader", "clip_name"), "CLIP qwen3vl_4b_fp8_scaled")
