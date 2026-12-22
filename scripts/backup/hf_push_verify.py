@@ -8,7 +8,7 @@ import hashlib, os, pathlib, sys, tempfile
 os.environ.pop("HF_HUB_OFFLINE", None)
 from huggingface_hub import HfApi, hf_hub_download
 
-REPO, TYPE = "yuvraj1205/ai-character-film-studio-private", "dataset"
+REPO, TYPE = "yuvraj1205/ai-character-film-studio-private", "model"
 api = HfApi()
 
 
