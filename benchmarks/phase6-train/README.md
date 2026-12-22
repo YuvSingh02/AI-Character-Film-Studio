@@ -41,3 +41,10 @@
 - Peak VRAM is still 27.95 GB.
 - New ETA: 1,500 steps × 2.55 s ≈ 64 min, plus 6 preview rounds × 3.4 min ≈ 20 min, so the run should finish **≈ 14:32 UTC**.
 - **Private backup:** all 6 checkpoints are in HF `training/Z3lv4F05_krea2_v1/ckpts/`. Re-download check: **6/6 OK**.
+
+## Check-in 14:08 UTC
+- At **step 2546/3000**, 2.51 s/step, 0 errors.
+- 10 checkpoints present (250 to 2500).
+- Peak VRAM is still 27.95 GB.
+- ETA ≈ 14:34 UTC: about 19 min of steps plus 2 preview rounds.
+- **Private backup:** HF `training/Z3lv4F05_krea2_v1/ckpts/` now holds all 10. Re-download check: **10/10 OK**.
