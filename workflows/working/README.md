@@ -67,9 +67,9 @@ Copy of `workflows/original/260713_MICKMUMPITZ_DATASET-TAGGER_1-5.json`. Changes
 | Node | Field | Original | Working copy | Why |
 |---|---|---|---|---|
 | #77 CCC_PromptStudio | model_selection | `10 - Ideogram 4` | `12 - Krea 2` | Krea 2 preset (D8); Mick's own preset text is unchanged |
-| #19 "Set Lora Trigger Word" | value | `""` | `Z3lv4_F05` (proposed, pending owner approval) | `{trigger}` would otherwise be empty (D11) |
+| #19 "Set Lora Trigger Word" | value | `""` | `Z3lv4F05` (proposed, pending owner approval; alphanumeric only, as Mick's note recommends) | `{trigger}` would otherwise be empty (D11) |
 | #17 "Insert Dataset Image Location" | value | `D:\comfy\…\Multiple_Realistic_02` | `/workspace/acfs-env/ComfyUI/output/dataset_v1/` | Linux path, ends with `/`, inside WAS's whitelist (D15, P1-W2) |
 | subgraph "LLM CAPTIONING" #103 Save Text File | file_extension | `.json` | `.txt` | Krea 2 / AI Toolkit captions (D10) |
-| #104 CCC_ShowImageTextPairs (preview only) | widgets | `[64, normalized_1000_xyxy, 64, 64, ""]` | `[64, true, normalized_1000_xyxy, "off", 64, ""]` (the editor drops the first saved value on load, so this lands as `true, normalized_1000_xyxy, off, 64`) | P1-W1. The editor would send `training_resolution=64` and `bbox_format=64`, which the server rejects, so the whole job would fail (proved with `editor_prompt_check.py`). Display-only; captions are unaffected |
+| #104 CCC_ShowImageTextPairs (preview only) | widgets | `[64, normalized_1000_xyxy, 64, 64, ""]` | `[64, true, normalized_1000_xyxy, "off", 64]` (with 5 saved values the editor drops the first one on load, so this lands as `true, normalized_1000_xyxy, off, 64`; verified with `editor_prompt_check.py`) | P1-W1. The editor would send `training_resolution=64` and `bbox_format=64`, which the server rejects, so the whole job would fail (proved with `editor_prompt_check.py`). Display-only; captions are unaffected |
 
 Everything else is unchanged, including the VLM (`Qwen3-VL-4B-Instruct`, `None (FP16)`, seed 6 fixed, max_tokens 1024, keep_model_loaded) and batch loader settings (batch_size 0 = all images, start 1, sequential).
