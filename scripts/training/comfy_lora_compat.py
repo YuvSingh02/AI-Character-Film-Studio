@@ -27,6 +27,8 @@ class Catch(logging.Handler):
             missed.append(m)
 logging.getLogger().addHandler(Catch()); logging.getLogger().setLevel(logging.INFO)
 
+import comfy.options  # noqa: E402
+comfy.options.enable_args_parsing()  # main.py does this; without it --cpu is ignored
 import comfy.sd, comfy.lora, comfy.utils  # noqa: E402
 
 model = comfy.sd.load_diffusion_model(a.unet)
