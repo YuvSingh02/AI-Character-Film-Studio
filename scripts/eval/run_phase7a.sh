@@ -43,7 +43,7 @@ grep -E "loaded (completely|partially)|lowvram|Loading [0-9]+ new model|Requeste
 say "continuing with images 02-20"
 "$PW" scripts/eval/run_ui_batch.py --plan "$W/plan_rest.json" --evidence "$E" | tail -2 | tee -a "$E/run_phase7a.log"
 pkill -f "nvidia-smi --query-gpu=timestamp" || true
-grep -ciE "lora key not loaded" "$(comfylog)" | xargs -I{} say "lora-key-not-loaded lines in ComfyUI log: {}"
+say "lora-key-not-loaded lines in ComfyUI log: $(grep -ciE "lora key not loaded" "$(comfylog)" || true)"
 "$PY" scripts/eval/p7a_post.py --ev "$E" --repo "$REPO" --comfy "$COMFY" | tail -3 | tee -a "$E/run_phase7a.log"
 S=/workspace/p7a_stage; rm -rf "$S"; mkdir -p "$S"
 cp -al "$COMFY/output/phase7a" "$S/images"; cp -al "$COMFY/output/phase7a_faces" "$S/faces"; cp -a "$REPO/benchmarks/phase7a" "$S/evidence"

@@ -1,0 +1,58 @@
+{
+ "n": 20,
+ "tally": {
+  "identity": {
+   "PASS": 11,
+   "REVIEW": 9,
+   "FAIL": 0
+  },
+  "body": {
+   "PASS": 20,
+   "REVIEW": 0,
+   "FAIL": 0
+  },
+  "skin_realism": {
+   "PASS": 19,
+   "REVIEW": 1,
+   "FAIL": 0
+  },
+  "expression": {
+   "PASS": 16,
+   "REVIEW": 3,
+   "FAIL": 1
+  },
+  "clothing": {
+   "PASS": 19,
+   "REVIEW": 1,
+   "FAIL": 0
+  },
+  "pose_camera": {
+   "PASS": 12,
+   "REVIEW": 7,
+   "FAIL": 1
+  },
+  "anatomy": {
+   "PASS": 19,
+   "REVIEW": 1,
+   "FAIL": 0
+  },
+  "background": {
+   "PASS": 17,
+   "REVIEW": 3,
+   "FAIL": 0
+  },
+  "usability": {
+   "PASS": 7,
+   "REVIEW": 11,
+   "FAIL": 2
+  }
+ },
+ "targets": {
+  "identity": 17,
+  "usability": 14
+ },
+ "met": {
+  "identity": false,
+  "usability": false
+ }
+}

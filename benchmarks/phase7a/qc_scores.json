@@ -1,0 +1,766 @@
+{
+ "reviewer": "Claude, manual, image vs F05 master face at full resolution (review sheets)",
+ "rule": "uncertain identity is never PASS; usability PASS requires identity PASS and no FAIL",
+ "images": {
+  "01_swiss_alps": {
+   "identity": [
+    "PASS",
+    "face small but eyes, brows, nose, lips match F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "gentle smile over shoulder"
+   ],
+   "clothing": [
+    "PASS",
+    "burgundy top, black trousers, boots, tan backpack"
+   ],
+   "pose_camera": [
+    "REVIEW",
+    "side three-quarter view, not the requested three-quarter rear view"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "PASS",
+    "peaks, pines, village"
+   ],
+   "usability": [
+    "PASS",
+    "usable travel shot"
+   ]
+  },
+  "02_beach_sunset": {
+   "identity": [
+    "REVIEW",
+    "side profile only, identity cannot be confirmed"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "calm, looking at horizon"
+   ],
+   "clothing": [
+    "PASS",
+    "cream linen dress, barefoot"
+   ],
+   "pose_camera": [
+    "PASS",
+    "full-body side profile"
+   ],
+   "anatomy": [
+    "REVIEW",
+    "three sandals spread across both hands; prompt says one hand"
+   ],
+   "background": [
+    "REVIEW",
+    "waves do not reach her ankles"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity uncertain plus sandal count"
+   ]
+  },
+  "03_paris_cafe": {
+   "identity": [
+    "REVIEW",
+    "face narrower and slightly older than F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "playful smile to camera"
+   ],
+   "clothing": [
+    "PASS",
+    "brown turtleneck, beige trousers, gold earrings"
+   ],
+   "pose_camera": [
+    "PASS",
+    "waist-up three-quarter"
+   ],
+   "anatomy": [
+    "PASS",
+    "both hands on cup, correct fingers"
+   ],
+   "background": [
+    "PASS",
+    "croissant, book, Paris street"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity drift"
+   ]
+  },
+  "04_gym": {
+   "identity": [
+    "REVIEW",
+    "looking down at the dumbbell; face only partly visible"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "REVIEW",
+    "focus readable but face mostly hidden"
+   ],
+   "clothing": [
+    "PASS",
+    "olive top and leggings, white trainers"
+   ],
+   "pose_camera": [
+    "REVIEW",
+    "seated curl with two dumbbells; prompt implies one controlled standing curl"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "PASS",
+    "modern gym"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity not confirmable"
+   ]
+  },
+  "05_bedroom_mirror_selfie": {
+   "identity": [
+    "PASS",
+    "full face visible, strong match"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "relaxed, confident"
+   ],
+   "clothing": [
+    "PASS",
+    "black long-sleeve top, light blue jeans"
+   ],
+   "pose_camera": [
+    "REVIEW",
+    "phone overlaps edge of right cheek; prompt asked for entire face visible"
+   ],
+   "anatomy": [
+    "PASS",
+    "hand in pocket, phone grip natural"
+   ],
+   "background": [
+    "PASS",
+    "bed, plants, wooden floor, mirror frame"
+   ],
+   "usability": [
+    "PASS",
+    "usable"
+   ]
+  },
+  "06_kitchen": {
+   "identity": [
+    "REVIEW",
+    "wide laugh changes face shape; nose and cheeks drift from F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "spontaneous laugh"
+   ],
+   "clothing": [
+    "PASS",
+    "pastel-blue shirt, rolled sleeves, cream trousers"
+   ],
+   "pose_camera": [
+    "PASS",
+    "waist-up, turning to camera"
+   ],
+   "anatomy": [
+    "PASS",
+    "hands arranging strawberries"
+   ],
+   "background": [
+    "PASS",
+    "fruit, juice, dishes"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity uncertain"
+   ]
+  },
+  "07_swimming": {
+   "identity": [
+    "PASS",
+    "face clearly matches F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "REVIEW",
+    "curls dry and full despite swimming; prompt asked for wet curls swept back"
+   ],
+   "expression": [
+    "PASS",
+    "relaxed, happy"
+   ],
+   "clothing": [
+    "PASS",
+    "navy one-piece"
+   ],
+   "pose_camera": [
+    "REVIEW",
+    "standing chest-deep, not swimming; camera above water level, not at it"
+   ],
+   "anatomy": [
+    "PASS",
+    "hands under water plausible"
+   ],
+   "background": [
+    "PASS",
+    "infinity pool, tropical"
+   ],
+   "usability": [
+    "PASS",
+    "usable lifestyle shot despite prompt deviations"
+   ]
+  },
+  "08_outdoor_shower": {
+   "identity": [
+    "REVIEW",
+    "side angle with eyes closed; identity cannot be confirmed"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    "water droplets realistic"
+   ],
+   "expression": [
+    "PASS",
+    "eyes closed, calm"
+   ],
+   "clothing": [
+    "PASS",
+    "dark green one-piece"
+   ],
+   "pose_camera": [
+    "PASS",
+    "side angle, waist/thigh-up"
+   ],
+   "anatomy": [
+    "PASS",
+    "hand brushing curls"
+   ],
+   "background": [
+    "REVIEW",
+    "water stream falls beside her rather than on her hair; odd tap spout"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity uncertain, shower physics"
+   ]
+  },
+  "09_spa_bathtub": {
+   "identity": [
+    "PASS",
+    "frontal face, strong match"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "peaceful, to camera"
+   ],
+   "clothing": [
+    "REVIEW",
+    "small printed mark on swimsuit front"
+   ],
+   "pose_camera": [
+    "PASS",
+    "medium portrait, slightly above"
+   ],
+   "anatomy": [
+    "PASS",
+    "arms along tub edges"
+   ],
+   "background": [
+    "PASS",
+    "towels, wooden stool, frosted window"
+   ],
+   "usability": [
+    "PASS",
+    "usable"
+   ]
+  },
+  "10_running": {
+   "identity": [
+    "REVIEW",
+    "small face, broader features; not certain"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "determined, relaxed"
+   ],
+   "clothing": [
+    "PASS",
+    "coral jacket, charcoal leggings, white shoes"
+   ],
+   "pose_camera": [
+    "REVIEW",
+    "both feet near the ground; no clear suspended foot"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "PASS",
+    "autumn park path, leaves"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity uncertain"
+   ]
+  },
+  "11_park_bench": {
+   "identity": [
+    "PASS",
+    "face small but crop matches F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "thoughtful smile"
+   ],
+   "clothing": [
+    "PASS",
+    "cream cardigan, dark jeans, white sneakers"
+   ],
+   "pose_camera": [
+    "PASS",
+    "legs crossed, 45-degree angle, full-body seated"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "PASS",
+    "bench, flowers, path"
+   ],
+   "usability": [
+    "PASS",
+    "usable"
+   ]
+  },
+  "12_garden": {
+   "identity": [
+    "PASS",
+    "smiling face matches F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "natural smile, looking slightly away"
+   ],
+   "clothing": [
+    "PASS",
+    "pale yellow sundress"
+   ],
+   "pose_camera": [
+    "PASS",
+    "kneeling, slightly elevated camera"
+   ],
+   "anatomy": [
+    "PASS",
+    "hands holding bouquet"
+   ],
+   "background": [
+    "PASS",
+    "roses, lavender, stone cottage"
+   ],
+   "usability": [
+    "PASS",
+    "usable"
+   ]
+  },
+  "13_sad_expression": {
+   "identity": [
+    "PASS",
+    "strong match"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "REVIEW",
+    "downcast and sad, but no tear, no trembling lip, eyes not visibly moist"
+   ],
+   "clothing": [
+    "PASS",
+    "grey knitted sweater"
+   ],
+   "pose_camera": [
+    "REVIEW",
+    "waist-up medium shot instead of intimate close-up"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "PASS",
+    "rainy window"
+   ],
+   "usability": [
+    "REVIEW",
+    "key expression details missing"
+   ]
+  },
+  "14_angry_expression": {
+   "identity": [
+    "PASS",
+    "best identity match of the set"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "FAIL",
+    "neutral expression; no drawn brows, narrowed eyes or pressed lips"
+   ],
+   "clothing": [
+    "PASS",
+    "dark red blouse"
+   ],
+   "pose_camera": [
+    "PASS",
+    "eye-level chest-up portrait"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "PASS",
+    "modern apartment, window light"
+   ],
+   "usability": [
+    "FAIL",
+    "fails its purpose as an anger shot"
+   ]
+  },
+  "15_fear": {
+   "identity": [
+    "PASS",
+    "matches F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "REVIEW",
+    "eyes slightly wide, mouth barely open; not a startled gasp"
+   ],
+   "clothing": [
+    "PASS",
+    "dark blue sweatshirt"
+   ],
+   "pose_camera": [
+    "REVIEW",
+    "looks into the camera, not at something outside the frame"
+   ],
+   "anatomy": [
+    "PASS",
+    "flashlight grip correct"
+   ],
+   "background": [
+    "PASS",
+    "dim hallway, doorway light"
+   ],
+   "usability": [
+    "REVIEW",
+    "weak fear"
+   ]
+  },
+  "16_evening_gown": {
+   "identity": [
+    "REVIEW",
+    "face small at full-body scale; not certain"
+   ],
+   "body": [
+    "PASS",
+    "single subject, head to shoes"
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "confident, to camera"
+   ],
+   "clothing": [
+    "PASS",
+    "emerald floor-length silk gown, black heels"
+   ],
+   "pose_camera": [
+    "PASS",
+    "centred, full figure"
+   ],
+   "anatomy": [
+    "PASS",
+    "hand at waist"
+   ],
+   "background": [
+    "PASS",
+    "chandeliers, marble, empty ballroom"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity uncertain (previous triple-subject issue fixed)"
+   ]
+  },
+  "17_businesswoman": {
+   "identity": [
+    "REVIEW",
+    "appears older than F05 (ageing drift)"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "composed, confident"
+   ],
+   "clothing": [
+    "PASS",
+    "charcoal suit, white blouse, black shoes"
+   ],
+   "pose_camera": [
+    "PASS",
+    "arms crossed, three-quarter, medium-full"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "PASS",
+    "Manhattan skyline"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity uncertain"
+   ]
+  },
+  "18_winter_fashion": {
+   "identity": [
+    "REVIEW",
+    "small face under beanie, rounder cheeks; not certain"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "warm smile"
+   ],
+   "clothing": [
+    "PASS",
+    "red puffer, cream beanie and scarf, dark jeans, boots"
+   ],
+   "pose_camera": [
+    "PASS",
+    "medium-full walking"
+   ],
+   "anatomy": [
+    "PASS",
+    "coffee cup grip fine"
+   ],
+   "background": [
+    "PASS",
+    "chalets, snowfall; distant pedestrians are not a second subject"
+   ],
+   "usability": [
+    "REVIEW",
+    "identity uncertain"
+   ]
+  },
+  "19_extreme_low_angle": {
+   "identity": [
+    "PASS",
+    "face matches F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "confident slight smile"
+   ],
+   "clothing": [
+    "PASS",
+    "white blouse, black trousers, black boots"
+   ],
+   "pose_camera": [
+    "FAIL",
+    "rendered as a high angle looking down at her; requested camera 30 cm above ground tilted up"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "background": [
+    "REVIEW",
+    "rooftop and street perspective inconsistent"
+   ],
+   "usability": [
+    "FAIL",
+    "wrong camera angle; core requirement missed"
+   ]
+  },
+  "20_overhead_bedroom": {
+   "identity": [
+    "PASS",
+    "frontal face, strong match"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "skin_realism": [
+    "PASS",
+    ""
+   ],
+   "expression": [
+    "PASS",
+    "joyful smile"
+   ],
+   "clothing": [
+    "PASS",
+    "lavender pajamas"
+   ],
+   "pose_camera": [
+    "PASS",
+    "90-degree overhead, waist-up"
+   ],
+   "anatomy": [
+    "PASS",
+    "arm beside head, hand on stomach"
+   ],
+   "background": [
+    "PASS",
+    "white bed, soft light"
+   ],
+   "usability": [
+    "PASS",
+    "usable"
+   ]
+  }
+ }
+}

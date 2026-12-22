@@ -1,5 +1,7 @@
 # Where to resume
 
+> **2026-12-22 19:50 UTC — Phase 7A done** on instance 67376661 (RTX 5070 Ti 16 GB): 20 images, QC identity 11/20, usability 7/20 (`benchmarks/phase7a/README.md`). Private backup verified. **Instance NOT destroyed**; the owner decides.
+
 > **Instance 67286960 is DESTROYED** (owner, after the verified final backup).
 > **2026-12-22 16:40 UTC: was SAFE TO DESTROY.** Final full backup verified (`benchmarks/backup-2026-12-22-final/README.md`). `restore_instance.sh` now defaults to `backup/instance-2026-12-22-final`.
 > **Primary LoRA: checkpoint 1000** (`configs/primary_lora.json`). All 12 checkpoints are preserved in private HF.

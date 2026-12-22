@@ -1,5 +1,12 @@
 # Progress Log
 
+## Phase 7A — lifestyle generation, ckpt 1000 (2026-12-22) · status: **20/20 generated, QC done, private backup verified; stopped**
+- Instance 67376661: RTX 5070 Ti 16 GB. Minimal restore `restore_phase7.sh --mode=7a`: 3 Krea models + LoRA 1000 + master, all hashes OK.
+- Mick's Krea 2 IMG through the editor. Working copies change 8 fields only. Settings as owner spec.
+- Speed: 12.1 s/image steady (32.2 s first). Peak VRAM 15.9 GB. Dynamic VRAM loading was enough (no `--lowvram`). 0 OOM, LoRA fully applied.
+- **QC: identity 11/20 PASS (target 17), usability 7/20 PASS (target 14). Neither target met.** See `benchmarks/phase7a/`.
+- Private HF `eval/phase7a_lifestyle_ckpt1000/` (136 files verified).
+
 ## Phase 5 — Dataset V1 captions (2026-12-22) · status: **32/32 captioned and reviewed; stopped before training**
 - Dataset V1 was frozen at commit `9184747`: 32 images, manifest and checksums, private HF backup.
 - VLM: Qwen3-VL-4B-Instruct `ebb281e`, 8.89 GB, 12/12 files hash-verified.
