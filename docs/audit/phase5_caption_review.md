@@ -49,3 +49,11 @@ Codes: H = described hair or face (against the preset), A = wrong camera angle o
 ## Notes and open points
 - Edits were made as plain `.txt` edits, the format Mick's tagger writes. Mick's separate **Tag Review Edit** workflow was not used for this step. If you want edits done through it, they can be redone there.
 - Image-side observations, not caption issues: ds1_23 has visible skin-texture artifacts on the back and legs. Coverage gaps remain (no angry or sad face, no low angle, no running).
+
+## Backup
+- Private HF `yuvraj1205/ai-character-film-studio-private` holds:
+  - `datasets/dataset_v1/captions/`, `captions_raw/` and `caption_meta/`;
+  - `benchmarks/phase5-tagger/` (full instance copy: history.json, editor screenshots, review crops);
+  - `instance-evidence/pre_phase5_pull/`.
+- `scripts/backup/hf_push_verify.py` re-downloaded all 133 files and checked their hashes: **133 verified, 0 bad**.
+- The instance's `output/dataset_v1/` now holds 32 PNG + 32 final TXT. Both match `SHA256SUMS` and `SHA256SUMS.captions`.
