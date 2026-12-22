@@ -5,7 +5,7 @@ file input, stop on any missing-node/model dialog, press the visible Run button,
 body the editor sent, wait for that prompt to finish, record its outputs. No graph is built or converted here.
 Usage: run_ui_batch.py --plan <plan.json> --evidence <dir> [--port 8388]
 """
-import argparse, json, pathlib, sys, time, urllib.request
+import argparse, json, pathlib, re, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 
 
@@ -52,7 +52,8 @@ with sync_playwright() as p:
             pg.screenshot(path=str(ev / "STOP_dialog.png")); say("STOP dialog:", dlg.first.inner_text()[:400]); sys.exit(2)
         before = set(get(base, "/history?max_items=200").keys())
         n0 = len(sent)
-        pg.locator("button:visible", has_text="Run").first.click()
+        # exact label only: a workflow TAB named "...running..." also contains "Run" (bug seen at R01_running)
+        pg.locator("button:visible").filter(has_text=re.compile(r"^\s*Run\s*$")).first.click()
         t0 = time.time()
         while len(sent) == n0 and time.time() - t0 < 60:
             time.sleep(0.5)
