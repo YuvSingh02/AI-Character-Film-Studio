@@ -1,5 +1,15 @@
 # Progress Log
 
+## Phase 5 — Dataset V1 captions (2026-12-22) · status: **32/32 captioned and reviewed; stopped before training**
+- Dataset V1 was frozen at commit `9184747`: 32 images, manifest and checksums, private HF backup.
+- VLM: Qwen3-VL-4B-Instruct `ebb281e`, 8.89 GB, 12/12 files hash-verified.
+- Ran Mick's Tagger 1.5 through the real editor with preset Krea 2, `.txt` output and trigger `Z3lv4F05`.
+  - run1 failed offline because transformers tried to fetch hub kernels.
+  - **Fix F1:** `USE_HUB_KERNELS=0`.
+  - run2: success, 110 s.
+- Manual review: 14 captions corrected, 18 kept (`docs/audit/phase5_caption_review.md`). Raw and final captions are both kept with checksums.
+- GPU: about 6 min on RTX PRO 5000 at $0.677/h ≈ $0.07.
+
 ## Phase 3 — Batch 2 + consolidation (2026-12-22) · status: **32 usable images, awaiting owner decision**
 
 - **Consolidated** all runs (144 images, 124 unique pixels): 21 genuine PASS, one per scene. The chain rerun was audited (6/20 PASS).

@@ -63,6 +63,11 @@ Also open: whether to finish the paused chain-rerun audit.
 4. Continue from the open decision above. Editor-driven CCC runs use:
    `/workspace/pw-venv/bin/python scripts/generation/run_ccc_original_ui.py --workflow workflows/working/260720_MICKMUMPITZ_CCC_4-01_SMPL__F05-photoreal.json --evidence <dir>`
    followed by `scripts/validation/collect_ccc_original.py` and `audit_panels.py`.
+5. **Tagger / Phase 5+ (Qwen3-VL needed):** the VLM is not one of the 7 restore models. Fetch and verify it with
+   `venv/bin/python scripts/setup/fetch_qwen3vl.py --report benchmarks/phase5-tagger/vlm/vlm_verify.json`.
+   That is 8.89 GB, pinned to `ebb281e`, and every file is hash-checked against the Hub. It is also the Phase 6 Krea 2 text encoder.
+6. **Always start ComfyUI with `HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0`** (Fix F1). Use `scripts/setup/start_comfyui.sh`, or `restore_instance.sh`, which now sets both.
+   Without `USE_HUB_KERNELS=0`, transformers 5.27 tries to fetch `kernels-community/activation` while loading Qwen3-VL and the Tagger fails offline (Phase 5 run1).
 
 ## Notes for the next instance
 

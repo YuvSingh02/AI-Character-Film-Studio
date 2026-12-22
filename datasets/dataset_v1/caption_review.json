@@ -1,0 +1,162 @@
+[
+ {
+  "file": "ds1_01.txt",
+  "status": "edited",
+  "reasons": "W"
+ },
+ {
+  "file": "ds1_02.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_03.txt",
+  "status": "edited",
+  "reasons": "A,W"
+ },
+ {
+  "file": "ds1_04.txt",
+  "status": "edited",
+  "reasons": "H,A"
+ },
+ {
+  "file": "ds1_05.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_06.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_07.txt",
+  "status": "edited",
+  "reasons": "W,U"
+ },
+ {
+  "file": "ds1_08.txt",
+  "status": "edited",
+  "reasons": "H,W"
+ },
+ {
+  "file": "ds1_09.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_10.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_11.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_12.txt",
+  "status": "edited",
+  "reasons": "H"
+ },
+ {
+  "file": "ds1_13.txt",
+  "status": "edited",
+  "reasons": "H,W"
+ },
+ {
+  "file": "ds1_14.txt",
+  "status": "edited",
+  "reasons": "A,W"
+ },
+ {
+  "file": "ds1_15.txt",
+  "status": "edited",
+  "reasons": "A"
+ },
+ {
+  "file": "ds1_16.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_17.txt",
+  "status": "edited",
+  "reasons": "H,W"
+ },
+ {
+  "file": "ds1_18.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_19.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_20.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_21.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_22.txt",
+  "status": "edited",
+  "reasons": "H,W"
+ },
+ {
+  "file": "ds1_23.txt",
+  "status": "edited",
+  "reasons": "H,A"
+ },
+ {
+  "file": "ds1_24.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_25.txt",
+  "status": "edited",
+  "reasons": "H,A"
+ },
+ {
+  "file": "ds1_26.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_27.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_28.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_29.txt",
+  "status": "edited",
+  "reasons": "U"
+ },
+ {
+  "file": "ds1_30.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_31.txt",
+  "status": "kept",
+  "reasons": ""
+ },
+ {
+  "file": "ds1_32.txt",
+  "status": "kept",
+  "reasons": ""
+ }
+]

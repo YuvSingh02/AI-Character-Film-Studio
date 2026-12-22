@@ -1,0 +1,8 @@
+10:39:33 system_stats ["main.py", "--listen", "127.0.0.1", "--port", "8388", "--disable-auto-launch"]
+(frontend console warnings omitted: same deprecation notices as earlier runs)
+10:39:40 editor up
+10:39:48 graph nodes after open: 25
+10:39:48 pressed Run
+10:39:49 job sent by editor: api nodes = 15
+10:41:39 prompt 1ab6e4c7-6beb-4b34-9438-311f8d0ecf34 status "success" completed True
+10:41:39 output images: 32 elapsed s 110

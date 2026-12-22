@@ -1,6 +1,8 @@
 # Phase 5 — Captioning Dataset V1 with Mick's Dataset Tagger 1.5 (Krea 2 preset, TXT) · prepared 2026-12-22
 
-**Status: ready, waiting for approval.** Nothing has been captioned, downloaded or generated.
+**Status: DONE 2026-12-22.** The owner approved the trigger and the download. Captioned 32/32 (run2) and manually reviewed: see `docs/audit/phase5_caption_review.md`.
+
+**Fix F1:** run1 failed offline at the hub-kernel fetch. ComfyUI now starts with `USE_HUB_KERNELS=0`; see `scripts/setup/start_comfyui.sh` and `docs/RESUME.md`.
 
 ## Dataset V1 (frozen)
 
