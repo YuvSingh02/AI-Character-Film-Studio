@@ -1,4 +1,38 @@
-# Where to resume (written 2026-12-21, before the first GPU instance is destroyed)
+# Where to resume
+
+> **2026-12-22 11:20 UTC: instance 67286960 (RTX PRO 5000 Blackwell) fully backed up and verified, and SAFE TO DESTROY.**
+> See `benchmarks/backup-2026-12-22/README.md`. `restore_instance.sh` now restores from `backup/instance-2026-12-22-blackwell` by default (`PREFIX=` overrides it).
+
+## Current state (2026-12-22)
+| Item | Status |
+|---|---|
+| Phase 3 dataset | **Dataset V1 frozen**: 32 images (commit `9184747`, `datasets/dataset_v1/`) |
+| Phase 5 captions | Mick's Tagger, Krea 2 preset, trigger `Z3lv4F05`. 32 captioned, 14 corrected by hand (`docs/audit/phase5_caption_review.md`) |
+| Phase 6 training copy | 31 pairs, ds1_23 excluded (`datasets/dataset_v1_train/MANIFEST.json`). Private HF `datasets/dataset_v1_train/files/`. Rebuild with `scripts/dataset/make_train_copy.py` |
+| Phase 6 plan | `docs/phase6_training_plan.md` + `configs/phase6_krea2_lora.yaml` (save every 250, keep 12) + `configs/phase6_eval_prompts.json`. **Not approved, not run** |
+| Licence | Klein 9B outputs: OK for non-commercial use. Commercial use needs a BFL licence (`docs/audit/licence_flux2_klein_training.md`). The BFL enquiry is drafted but **not sent** (`docs/licensing/bfl_enquiry_draft.md`) |
+
+## Open decisions (owner)
+1. The licence route: A non-commercial / B BFL licence (enquiry) / C regenerate with Klein 4B.
+2. Approve the Phase 6 install, downloads (Krea-2-Raw 26.28 GB + VAE 0.25 GB + software) and training.
+
+## Resume on a new instance
+1. Rent a GPU with driver ≥ 580, ≥ 48 GB VRAM and ≥ 200 GB disk (Phase 6 adds about 45 GB). Set `HF_TOKEN` yourself.
+2. Restore the backup:
+   ```
+   git clone https://github.com/YuvSingh02/AI-Character-Film-Studio.git /workspace/acfs
+   bash /workspace/acfs/scripts/setup/restore_instance.sh --exact-lock
+   ```
+3. Fetch the Qwen3-VL caption model (needed for captioning; it also serves as the Phase 6 text encoder):
+   ```
+   /workspace/acfs-env/ComfyUI/venv/bin/python scripts/setup/fetch_qwen3vl.py --report benchmarks/phase5-tagger/vlm/vlm_verify.json
+   ```
+4. Run `python3 scripts/dataset/make_train_copy.py` to rebuild the training copy, then continue with `docs/phase6_training_plan.md` §9.
+5. Always start ComfyUI with `HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0` (`scripts/setup/start_comfyui.sh`).
+
+---
+
+# Earlier resume notes (2026-12-21)
 
 > **2026-12-21 19:00 UTC: restored on instance 67171033 and verified.** See `benchmarks/restore/README.md`. ComfyUI is running on 127.0.0.1:8388. Nothing has been generated since the restore.
 

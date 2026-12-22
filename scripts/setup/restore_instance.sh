@@ -22,7 +22,7 @@
 set -euo pipefail
 BASE=/workspace/acfs-env; COMFY=$BASE/ComfyUI; REPO=/workspace/acfs
 PRIV=yuvraj1205/ai-character-film-studio-private
-PREFIX=backup/instance-2026-12-21
+PREFIX=${PREFIX:-backup/instance-2026-12-22-blackwell}   # older: backup/instance-2026-12-21 (+ -supplement)
 EXACT=0; MODELS=1; DATA=1
 while [ $# -gt 0 ]; do case "$1" in
   --exact-lock) EXACT=1;; --skip-models) MODELS=0;; --skip-data) DATA=0;; *) echo "unknown arg $1"; exit 2;; esac; shift; done
