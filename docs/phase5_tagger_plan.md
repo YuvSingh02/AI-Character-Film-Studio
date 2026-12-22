@@ -7,7 +7,7 @@
 - 32 images: byte-exact copies of the 32 PASS images (`character/dataset_candidates/selection.json`). The sources are untouched.
 - On the instance: `/workspace/acfs-env/ComfyUI/output/dataset_v1/ds1_01.png … ds1_32.png`.
 - Names follow D13 / P1-W2: `.png`, stems without `.` or `png`. The expected caption name `ds1_NN.txt` was checked with the tagger naming replica.
-- Manifest and checksums: `datasets/dataset_v1/MANIFEST.json`, `SHA256SUMS`. Private HF `datasets/dataset_v1/` (32/32 re-download verified). Git tag `dataset-v1`.
+- Manifest and checksums: `datasets/dataset_v1/MANIFEST.json`, `SHA256SUMS`. Private HF `datasets/dataset_v1/` (32/32 re-download verified). Frozen at commit `9184747` (the git tag `dataset-v1` exists locally only; the push proxy refuses tag pushes).
 
 ## Tagger working copy
 
