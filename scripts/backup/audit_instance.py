@@ -15,7 +15,7 @@ REPO = "yuvraj1205/ai-character-film-studio-private"; C = Path("/workspace/acfs-
 AUDIT = [C / "output", C / "models/loras", C / "custom_nodes/comfyui_controlnet_aux/ckpts", A / "benchmarks", A / "character", A / "datasets",
          C / "models/diffusion_models", C / "models/text_encoders", C / "models/vae", C / "input/acfs"]
 OFFICIAL = {"krea2_turbo_fp8_scaled.safetensors", "qwen3vl_4b_fp8_scaled.safetensors", "wan_2.1_vae.safetensors"}
-SKIP_PARTS = {".cache", "__pycache__", ".git"}
+SKIP_PARTS = {".cache", "__pycache__", ".git", "backup-final-audit"}  # the audit output itself is uploaded after the run
 api = HfApi(); hf256, hfblob, n = {}, {}, 0
 for f in api.list_repo_tree(REPO, recursive=True, expand=True):
     if not hasattr(f, "size"): continue
@@ -46,6 +46,7 @@ for root in AUDIT:
         else: rep["missing"].append(dict(path=rel, bytes=size, sha256=s))
 out = A / "benchmarks/backup-final-audit"; out.mkdir(parents=True, exist_ok=True)
 json.dump(rep, open(out / "audit.json", "w"), indent=1)
+json.dump({k: (len(v) if isinstance(v, list) else v) for k, v in rep.items()} | {"official": rep["official"], "missing": rep["missing"]}, open(out / "audit_summary.json", "w"), indent=1)
 print("HF files", n, "| local found", rep["found"], "| github", rep["github"], "| official", len(rep["official"]), "| derived", len(rep["derived"]), "| missing", len(rep["missing"]), "| GB checked", round(rep["bytes_checked"] / 1e9, 2))
 for m in rep["missing"][:60]: print("MISSING", m["bytes"], m["path"])
 print("AUDIT_OK" if not rep["missing"] else f"AUDIT_MISSING {len(rep['missing'])}")
