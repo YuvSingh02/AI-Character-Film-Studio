@@ -15,7 +15,11 @@ REPO = "yuvraj1205/ai-character-film-studio-private"; C = Path("/workspace/acfs-
 AUDIT = [C / "output", C / "models/loras", C / "custom_nodes/comfyui_controlnet_aux/ckpts", A / "benchmarks", A / "character", A / "datasets",
          C / "models/diffusion_models", C / "models/text_encoders", C / "models/vae", C / "input/acfs"]
 OFFICIAL = {"krea2_turbo_fp8_scaled.safetensors", "qwen3vl_4b_fp8_scaled.safetensors", "wan_2.1_vae.safetensors"}
-SKIP_PARTS = {".cache", "__pycache__", ".git", "backup-final-audit"}  # the audit output itself is uploaded after the run
+# Phase 8A/8B: the WAN 2.2 I2V files, text encoder, lightx2v and Instareal LoRAs (official repos, sha256 in configs/phase8a_models.json)
+_m = A / "configs/phase8a_models.json"
+if _m.exists(): OFFICIAL |= {Path(f["file"]).name for s in json.load(open(_m))["sets"].values() for f in s}
+AUDIT += [Path("/workspace/instance-evidence")]
+SKIP_PARTS = {".cache", "__pycache__", ".git", "backup-final-audit", "backup-final-audit-67571204"}  # the audit output itself is uploaded after the run
 api = HfApi(); hf256, hfblob, n = {}, {}, 0
 for f in api.list_repo_tree(REPO, recursive=True, expand=True):
     if not hasattr(f, "size"): continue
@@ -44,7 +48,7 @@ for root in AUDIT:
         elif p.name in OFFICIAL: rep["official"].append(rel)
         elif rel.startswith(str(C / "input/acfs")): rep["derived"].append(rel)  # copies made by scripts from backed-up files
         else: rep["missing"].append(dict(path=rel, bytes=size, sha256=s))
-out = A / "benchmarks/backup-final-audit"; out.mkdir(parents=True, exist_ok=True)
+out = Path(os.environ.get("AUDIT_OUT", str(A / "benchmarks/backup-final-audit"))); out.mkdir(parents=True, exist_ok=True)
 json.dump(rep, open(out / "audit.json", "w"), indent=1)
 json.dump({k: (len(v) if isinstance(v, list) else v) for k, v in rep.items()} | {"official": rep["official"], "missing": rep["missing"]}, open(out / "audit_summary.json", "w"), indent=1)
 print("HF files", n, "| local found", rep["found"], "| github", rep["github"], "| official", len(rep["official"]), "| derived", len(rep["derived"]), "| missing", len(rep["missing"]), "| GB checked", round(rep["bytes_checked"] / 1e9, 2))
