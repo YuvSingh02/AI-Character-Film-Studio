@@ -22,5 +22,5 @@ PY
 (nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format=csv -l 2 > "$E/vram_$MODE.csv" 2>&1 &) ; sleep 1
 "$PW" scripts/video/run_ui_video.py --plan "$E/plan_$MODE.json" --evidence "$E" | tee -a "$E/run_phase8a.log"
 pkill -f "nvidia-smi --query-gpu=timestamp" || true
-say "peak VRAM MiB: $(awk -F', ' 'NR>1{gsub(/ MiB/,"",$2); if($2>m)m=$2}END{print m}' "$E/vram_$MODE.csv")"
+say "peak VRAM MiB: $(awk -F', ' 'NR>1{gsub(/ MiB/,"",$2); if($2+0>m)m=$2+0}END{print m}' "$E/vram_$MODE.csv")"
 say "PHASE8A_${MODE^^}_DONE — stop for review; back up with hf_push_verify.py before anything else"
