@@ -1,4 +1,4 @@
-# Where to resume — after Phase 8B (instance 67571204 backed up, safe to destroy once the audit below says AUDIT_OK)
+# Where to resume — after Phase 8B (instance 67571204: final backup verified, AUDIT_OK, safe to destroy)
 
 ## Restore tomorrow (fresh RTX 6000 Ada 48 GB, or any ≥ 48 GB card, driver ≥ 580, ≥ 110 GB disk)
 ```bash
@@ -15,7 +15,7 @@ What `restore_phase8b_full.sh` does, in order (all pinned and sha256-checked; it
 5. Rebuilds every working copy (Krea 20, video 7, 8A 6) and checks they are byte-identical to the committed ones.
 6. Recreates the 7 video start images (sha-identical to the 8B run) and runs the real-editor preflight of the 7 video copies (no queue).
 
-**Validated 2026-12-23 on 67571204:** `--check` → RESTORE_PHASE8B_FULL_OK (all pins, Krea + WAN models, LoRA present and sha-correct; all 33 data files on HF with matching LFS sha256; 33/33 working copies byte-identical; start images identical). A fresh clone + `fetch_phase8b_data.py` into an empty folder downloaded and sha-verified the data (see `benchmarks/backup-final-audit-67571204/`).
+**Validated 2026-12-23 on 67571204:** `--check` → RESTORE_PHASE8B_FULL_OK (all pins, Krea + WAN models, LoRA present and sha-correct; all 33 data files on HF with matching LFS sha256; 33/33 working copies byte-identical; start images identical). A fresh clone + `fetch_phase8b_data.py` into an empty folder downloaded and sha-verified the data (see `benchmarks/backup-final-audit-67571204/`). **Content audit: AUDIT_OK — 597 files on HF by content, 170 on GitHub, 9 official models, 0 missing.**
 
 ## Where everything is (Phase 8)
 | Asset | Location |
