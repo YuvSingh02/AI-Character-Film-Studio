@@ -1,4 +1,10 @@
-# Where to resume — Phase 7D
+# Where to resume — after Phase 7D
+
+> **2026-12-23 — Phase 7D done** on instance 67498791 (RTX 5060 Ti 16 GB): 10 Instagram carousels, 68 images, a selected image for all 38 shots, identity 59/60 PASS by eye. See `benchmarks/phase7d/README.md`. Private HF: `eval/phase7d_instagram_ckpt1000/`. **Instance NOT destroyed.** Nothing was published.
+>
+> **Next (owner):** (1) decide on another try for 02B, 03A, 04C and 06A (`benchmarks/phase7d/regeneration.md`); (2) settle licence risk R1 before anything is posted.
+>
+> **Reproduce:** `bash scripts/setup/restore_phase7.sh --mode=7a`, then `bash scripts/eval/run_phase7d.sh pilot`, `batch`, `post`, then `p7d_sheets.py candidates` and `final`, then `run_phase7d.sh backup`.
 
 > **2026-12-23 — final backup audit of instance 67376661 (RTX 5070 Ti 16 GB):** see `benchmarks/backup-final-audit/README.md`. Every file on the instance is accounted for: it is on private HF (content-hash match), on GitHub, an official pinned model, or a script-made copy. **Destroy decision: see that README.** Nothing has been generated since Phase 7C-nf.
 
@@ -25,7 +31,7 @@
 
 **Finding:** the pose route improves pose but weakens F05 identity. Face landmarks are not the cause and should stay on (they keep the head orientation).
 
-## Phase 7D — candidate next steps (owner decision; none started)
+## Pose-route ideas from before 7D (not used in 7D; none started)
 | # | Idea | Needs | Downloads |
 |---|---|---|---|
 | a | Pose guidance on the early steps only (e.g. steps 0–4 with the pose model, 4–10 without), so LoRA 1000 shapes the face last. Two core `KSamplerAdvanced` nodes in a working copy | graph change approval | none |
@@ -33,7 +39,7 @@
 | c | Strength balance: pose 0.6–0.8 with F05 LoRA 1.0 (instead of 0.96) | approval (changes the owner-fixed 0.96) | none |
 | d | Identity reference LoRA (`yijunwang2/krea2-reid`) with the F05 master as reference | approval, untested stacking | yes (size not stated) |
 
-## Resume on a new instance (Phase 7D)
+## Resume on a new instance (pose route)
 1. Rent a GPU (16 GB worked for Krea 2 Turbo FP8 + pose; peak 15.9 GB). Set `HF_TOKEN` yourself.
 2. Run:
    ```
