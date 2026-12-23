@@ -255,3 +255,8 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 - Restore added only Krea Turbo FP8, the Qwen3-VL TE, LoRA ckpt 1000 and 2 packs (the WAN VAE was reused). 14 images generated at 864×1536 with the 7D pipeline, all validated.
 - QC: swimsuit continuity fails in scenes 3/4/6 (one-piece on all candidates) and wet-hair continuity is missing. 7 Workflow-B copies are prepared, not generated. See `benchmarks/phase8b/README.md`.
 - 2026-12-24: round 2 (6 images) fixed the swimsuit continuity; 7 clips generated (117 GPU-min, peak 45,911 MiB); Reel v1 35.4 s and v2 34.1 s (3 start frames trimmed per clip). Hair still dry; S05 waterline wobble.
+
+## Final backup of instance 67571204 (2026-12-23/24)
+- `backup_instance.py`: 460 files (1.16 GB) → private HF `backup/instance-67571204-final/`, BACKUP_VERIFIED. Late files (editor screenshots, restore logs) → `…/late/`.
+- `restore_phase8b_full.sh --check` → RESTORE_PHASE8B_FULL_OK. A fresh GitHub clone + `fetch_phase8b_data.py` downloaded 29 files into an empty folder; all 33 are sha-verified.
+- Content audit (`audit_instance.py`, WAN files classed official): see `benchmarks/backup-final-audit-67571204/`.

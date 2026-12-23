@@ -1,4 +1,47 @@
-# Where to resume — Phase 8B Reel done (7 clips + 34 s Reel), awaiting owner review
+# Where to resume — after Phase 8B (instance 67571204 backed up, safe to destroy once the audit below says AUDIT_OK)
+
+## Restore tomorrow (fresh RTX 6000 Ada 48 GB, or any ≥ 48 GB card, driver ≥ 580, ≥ 110 GB disk)
+```bash
+export HF_TOKEN=...                       # read access to yuvraj1205/ai-character-film-studio-private (set it yourself)
+git clone https://github.com/YuvSingh02/AI-Character-Film-Studio.git /workspace/acfs
+bash /workspace/acfs/scripts/setup/restore_phase8b_full.sh --check   # optional: what is present / what would download
+bash /workspace/acfs/scripts/setup/restore_phase8b_full.sh           # ends with RESTORE_PHASE8B_FULL_OK
+```
+What `restore_phase8b_full.sh` does, in order (all pinned and sha256-checked; it never generates or trains):
+1. `restore_phase8.sh`: ComfyUI v0.28.2 `306af3a`, Python 3.13, torch 2.13.0+cu130, Manager / KJNodes / rgthree / RES4LYF / VideoHelperSuite, Playwright 1.49.1.
+2. `restore_phase8b.sh`: AutoCropFaces + Mickmumpitz-Nodes, Krea 2 Turbo FP8 + Qwen3-VL-4B FP8 TE (18.4 GB), LoRA ckpt 1000 (`9ba5854f…`), master F05.
+3. `fetch_phase8a_models.py --execute`: WAN 2.2 I2V high/low FP16, umt5 fp8 TE, wan_2.1_vae, lightx2v I2V 480p rank32, Instareal high/low (65.75 GB, official repos).
+4. `fetch_phase8b_data.py`: the 20 photos, 7 clips and 2 Reels from private HF into `ComfyUI/output/phase8b/` and `benchmarks/phase8b/reel/`.
+5. Rebuilds every working copy (Krea 20, video 7, 8A 6) and checks they are byte-identical to the committed ones.
+6. Recreates the 7 video start images (sha-identical to the 8B run) and runs the real-editor preflight of the 7 video copies (no queue).
+
+**Validated 2026-12-23 on 67571204:** `--check` → RESTORE_PHASE8B_FULL_OK (all pins, Krea + WAN models, LoRA present and sha-correct; all 33 data files on HF with matching LFS sha256; 33/33 working copies byte-identical; start images identical). A fresh clone + `fetch_phase8b_data.py` into an empty folder downloaded and sha-verified the data (see `benchmarks/backup-final-audit-67571204/`).
+
+## Where everything is (Phase 8)
+| Asset | Location |
+|---|---|
+| Final instance backup (outputs, inputs, untracked repo files, logs, env snapshot) | private HF `backup/instance-67571204-final/` — 460 files, 1.16 GB, BACKUP_VERIFIED |
+| Phase 8A pilot clips, sheets, compat checks | private HF `eval/phase8a_i2v_prep/` |
+| Phase 8B photos (20), faces, sheets, 7 clips, Reel v1 (35.4 s) + v2 (34.1 s) | private HF `eval/phase8b_aspen_ckpt1000/` (`images/`, `faces/`, `evidence/videos/`, `evidence/reel/`) |
+| Prompts, seeds, sha256 manifests, configs, workflow copies, timings, QC reports | GitHub: `configs/phase8b_aspen_prompts.json`, `configs/phase8b_video.json`, `benchmarks/phase8a/`, `benchmarks/phase8b/` |
+| WAN / Krea weights | official repos, sha pinned (`configs/phase8a_models.json`, `restore_phase8b.sh`) — not copied to HF |
+
+## Measured performance (for tomorrow's speed work)
+| Step | Settings | Time | Peak VRAM |
+|---|---|---|---|
+| Krea 2 photo | 864×1536, 10 steps er_sde, Turbo FP8 + LoRA 0.96 | 14.1 s (22 s first) | 19.8 GB |
+| WAN copy A (official) | FP16, 20 steps, CFG 3.5, euler/simple, 720×1280×81 | 1,985.9 s (incl. first load) | 47.2 GB |
+| WAN copy B (Mick-style) | FP16, 8 steps res_2s/beta57 (16 model passes), CFG 1, NAG, lightx2v I2V 0.6, Instareal | 1,000–1,009 s (8 clips) | 45.9 GB |
+Copy B = 16.7 min per 5 s clip → 7-clip Reel ≈ 2 h GPU.
+
+## Tomorrow's objectives (owner, 2026-12-24) — starting points
+1. **Speed without losing realism.** Candidates, each to be tested one at a time against the 8B clips with the same seed: FP8_scaled experts (14.3 GB each, the files Mick and the template ship); SageAttention / torch.compile (not installed yet); the native WAN 2.2 I2V lightx2v 4-step LoRAs (`Kijai/WanVideo_comfy` "Wan22 I2V lightx2v 4step 260412 rank64" high/low, 630.7 MB each, listed in `benchmarks/phase8a/model_metadata.json`) instead of the WAN 2.1 480p LoRA; res_2s → a 1-stage sampler halves model passes.
+2. **Node-by-node comparison with Mick's original** `workflows/original/260713_MICKMUMPITZ_WAN-2-2-VID_1-0.json`: the full deviation list is in `docs/phase8a_i2v_preparation.md` §9 (T2V latent → WanImageToVideo + LoadImage; T2V → I2V experts at FP16; lightx2v T2V → I2V 480p; character LoRA, Lenovo, Stock Photography off; our prompts + negatives; fixed seeds; `/` paths). Builder: `scripts/video/make_wan_8a_workflows.py` (`build_B`).
+3. **Known quality issues to investigate:** start-frame exposure pop (frames 0→2 brighten up to +22 levels; Reel v2 trims 3 frames per clip); S05 swimsuit wobble at the waterline; S02 turns to profile; hair never renders wet in Krea; slow blinks; 8A copy B "talking" mouth (gone in 8B with the extended negative).
+4. **Identity / physics:** best identity in S04 and S07; motion strongest in S01/S03/S06.
+
+Hourly GPU rate is not recorded anywhere; cost = rate × hours (Phase 8A ≈ 1.5 h, Phase 8B ≈ 3.1 h + final backup ≈ 0.5 h).
+
 
 > **2026-12-24 — Phase 8B complete** on instance 67571204: round 2 fixed the swimsuit (03d/04c/06c), 7 Workflow-B clips (1,001–1,009 s each, peak 45.9 GB), Reel v2 34.1 s (start-frame pop trimmed). Report: `benchmarks/phase8b/README.md`; numbers `benchmarks/phase8b/video_results.json`. Private HF `eval/phase8b_aspen_ckpt1000/evidence/reel/`. Known gaps: hair never wet; S05 swimsuit wobble; S02 over-turns. **Instance NOT destroyed.**
 > Reproduce video: `bash scripts/video/run_phase8b_video.sh 01a,02a,03d,04c,05a,06c,07a`.
