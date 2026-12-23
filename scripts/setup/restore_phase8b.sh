@@ -6,6 +6,7 @@
 #   models: download_phase2.sh skips any file already present at the right size (wan_2.1_vae is shared with WAN),
 #           so only Krea 2 Turbo FP8 and the Qwen3-VL-4B FP8 text encoder come down; all 3 are sha256-checked
 #   LoRA  : checkpoint 1000 only (restore_lora.py, sha256 vs CHECKPOINTS.sha256); master F05 face reference
+#   (MickmumpitzLabel is frontend-only: web/js/label.js, not in object_info)
 #   then a ComfyUI restart (this also unloads the WAN models from the GPU) and a node / pin check.
 set -euo pipefail
 BASE=/workspace/acfs-env; COMFY=$BASE/ComfyUI; REPO=${REPO:-/workspace/acfs}; LOG=$REPO/benchmarks/restore-phase8b; mkdir -p "$LOG"
@@ -32,6 +33,6 @@ step "4 LoRA checkpoint 1000 + master F05"
 "$COMFY/venv/bin/python" "$REPO/scripts/setup/fetch_phase7_data.py" --repo "$REPO" --comfy "$COMFY" --master-only
 step "5 restart ComfyUI (unloads WAN) + node check"
 COMFY=$COMFY PORT=8388 LOG=$LOG bash "$REPO/scripts/setup/start_comfyui.sh"
-curl -s 127.0.0.1:8388/object_info | "$COMFY/venv/bin/python" -c "import json,sys;d=json.load(sys.stdin);print('node types',len(d));m=[k for k in ['UNETLoader','LoraLoaderModelOnly','EmptyLatentImage','KSampler','SaveImage','MickmumpitzLabel','AutoCropFaces','WanImageToVideo','WanVideoNAG','VHS_VideoCombine','Film Grain'] if k not in d];print('missing',m);sys.exit(1 if m else 0)"
+curl -s 127.0.0.1:8388/object_info | "$COMFY/venv/bin/python" -c "import json,sys;d=json.load(sys.stdin);print('node types',len(d));m=[k for k in ['UNETLoader','LoraLoaderModelOnly','EmptyLatentImage','KSampler','SaveImage','AutoCropFaces','WanImageToVideo','WanVideoNAG','VHS_VideoCombine','Film Grain'] if k not in d];print('missing',m);sys.exit(1 if m else 0)"
 step "6 disk after"; df -B1G /workspace | tail -1
 echo RESTORE_PHASE8B_DONE
