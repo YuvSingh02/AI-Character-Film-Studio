@@ -1,0 +1,79 @@
+{
+ "phase": "8B video preparation (Workflow B, not generated)",
+ "target": {
+  "width": 720,
+  "height": 1280,
+  "frames": 81,
+  "fps": 16,
+  "seconds": 5.06
+ },
+ "negative_mick": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走, 8k, UHD, hyper-realism, cinematic, glossy finish,",
+ "negative_add": "talking, speaking, lip movement, mouth opening, moving lips, teeth showing, identity drift, changing face, different person, face morphing, facial distortion, warped eyes, asymmetric blinking, body morphing, changing body shape, unnatural limbs, extra limbs, missing limbs, extra fingers, fused fingers, deformed hands, deformed feet, bending joints, frozen movement, frozen frame, slow motion, flickering, brightness flicker, temporal inconsistency, jitter, changing swimwear, swimsuit changing colour or shape, clothing morphing, broken water physics, water passing through body, frozen water, unstable background, background warping, morphing background, bending lines, sudden camera cut, plastic skin, waxy skin, text, watermark, subtitles",
+ "selection": [
+  "01a",
+  "02a",
+  "03a",
+  "04b",
+  "05a",
+  "06b",
+  "07a"
+ ],
+ "pilots": [
+  {
+   "id": "S01_01a",
+   "scene": "01",
+   "source_image": "01a",
+   "source_seed": 82011,
+   "seed": 83001,
+   "prompt": "A photorealistic vertical handheld video of the same young woman with shoulder-length dark curly hair at an Aspen alpine spa, wearing a white bathrobe over a black swimsuit and white spa slippers, on a heated stone terrace beside a steaming outdoor pool with snowy pines and mountains. She takes two relaxed natural steps toward the camera, her bathrobe moving gently with her stride. Her curls bounce subtly. She glances toward the photographer and gives a small closed-mouth smile. The camera tracks backward smoothly at walking speed. Thin steam rises naturally from the pool. Real-time movement, realistic weight transfer and stable facial identity. Her face, hair and outfit stay exactly the same throughout. Real-time speed."
+  },
+  {
+   "id": "S02_02a",
+   "scene": "02",
+   "source_image": "02a",
+   "source_seed": 82021,
+   "seed": 83002,
+   "prompt": "A photorealistic vertical video of the same young woman with shoulder-length dark curly hair standing barefoot beside a steaming outdoor thermal pool in Aspen, wearing an opaque black two-piece swimsuit, with snow-covered mountains behind her. She naturally shifts her weight from one foot to the other, turns her shoulders slightly toward the camera and gives a subtle relaxed smile. A gentle breeze moves a few curls. Her breathing is visible through subtle natural movement. The camera makes a very slow lateral movement. Maintain realistic anatomy and consistent swimsuit geometry throughout. Her face, hair and outfit stay exactly the same throughout. Real-time speed."
+  },
+  {
+   "id": "S03_03a",
+   "scene": "03",
+   "source_image": "03a",
+   "source_seed": 82031,
+   "seed": 83003,
+   "prompt": "A photorealistic vertical video of the same young woman with shoulder-length dark curly hair entering a heated outdoor mountain pool on submerged stone steps, wearing an opaque black swimsuit and holding a stainless-steel handrail, steam over turquoise water. She carefully takes one natural step deeper into the pool while holding the handrail. Her weight transfers realistically onto the submerged foot. Small circular ripples spread outward from her legs. The waterline rises naturally. Gentle steam moves independently in the background. Camera remains steady. Preserve the physical continuity of the handrail, steps, body and water. Her face, hair and outfit stay exactly the same throughout. Real-time speed."
+  },
+  {
+   "id": "S04_04b",
+   "scene": "04",
+   "source_image": "04b",
+   "source_seed": 82042,
+   "seed": 83004,
+   "prompt": "A photorealistic vertical close-up video of the same young woman with dark curly hair relaxing in warm outdoor thermal water, black swimsuit straps visible, water droplets on her skin, mountains and steam behind her. She maintains gentle eye contact, blinks naturally once with both eyes, breathes calmly and gradually develops a very subtle closed-mouth smile. Her head remains nearly still. Damp curls move minimally. Small ripples move across the water. A few droplets travel naturally along her skin. Stable camera, natural real-time motion, no speaking and no mouth opening. Her face, hair and outfit stay exactly the same throughout. Real-time speed."
+  },
+  {
+   "id": "S05_05a",
+   "scene": "05",
+   "source_image": "05a",
+   "source_seed": 82051,
+   "seed": 83005,
+   "prompt": "A photorealistic vertical video of the same young woman with dark curly hair swimming gently in a heated outdoor infinity pool overlooking snow-covered mountains, wearing a black two-piece swimsuit, head and shoulders above the water. She gently glides forward through the warm water with a restrained natural swimming movement. Her shoulders rise and fall subtly, water separates around her and small ripples trail behind. Her head remains above water. The camera tracks her slowly from the pool edge. Preserve her face, realistic water resistance, natural body motion and coherent reflections. Her face, hair and outfit stay exactly the same throughout. Real-time speed."
+  },
+  {
+   "id": "S06_06b",
+   "scene": "06",
+   "source_image": "06b",
+   "source_seed": 82062,
+   "seed": 83006,
+   "prompt": "A photorealistic vertical video of the same young woman with dark curly hair stepping out of a heated outdoor pool on wide stone steps, wearing an opaque black swimsuit, one hand on the metal handrail, droplets on her skin. She takes one controlled step up onto the warm stone terrace, maintaining a natural balance with one hand on the railing. Small droplets fall from her arms and legs onto the stone. Her damp curls respond naturally to the movement. The camera remains steady with a slight backward adjustment. Accurate foot placement, realistic joint movement, stable anatomy and physically believable water behaviour. Her face, hair and outfit stay exactly the same throughout. Real-time speed."
+  },
+  {
+   "id": "S07_07a",
+   "scene": "07",
+   "source_image": "07a",
+   "source_seed": 82071,
+   "seed": 83007,
+   "prompt": "A photorealistic vertical video of the same young woman with dry dark curly hair in a fitted chocolate-brown ribbed midi dress and gold earrings, sitting on a cream sofa beside a glowing stone fireplace in a luxury alpine chalet at blue hour, holding a ceramic mug. She looks briefly toward the fireplace before returning her gaze toward the camera, smiling gently with closed lips. She adjusts the ceramic mug naturally in her hands. The fireplace flames flicker softly and independently. Warm reflections move subtly across the room. Very slow cinematic camera push-in. Natural breathing, stable facial identity and realistic movement. Her face, hair and outfit stay exactly the same throughout. Real-time speed."
+  }
+ ]
+}

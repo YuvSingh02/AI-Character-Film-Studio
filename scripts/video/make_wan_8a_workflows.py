@@ -107,4 +107,4 @@ for p in cfg["pilots"]:
         w, ch = (build_A if v == "A" else build_B)(p, start)
         f = out / f"{a.tag.replace('phase', '')}_{p['id']}_{v}_{a.precision}.json"; f.write_text(json.dumps(w, indent=1, ensure_ascii=False))
         plan.append(dict(file=str(f.resolve()), id=p["id"], variant=v, precision=a.precision, seed=p["seed"], changes=ch))
-(out / "plan.json").write_text(json.dumps(plan, indent=1)); print("WORKFLOWS_8A_OK", len(plan))
+(out / "plan.json").write_text(json.dumps(plan, indent=1)); print(f"WORKFLOWS_{a.tag.replace('phase', '').upper()}_OK", len(plan))

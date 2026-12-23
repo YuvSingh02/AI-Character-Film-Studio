@@ -16,9 +16,9 @@ ANCHOR = {
  "01": "A photorealistic vertical handheld video of the same young woman with shoulder-length dark curly hair at an Aspen alpine spa, wearing a white bathrobe over a black swimsuit and white spa slippers, on a heated stone terrace beside a steaming outdoor pool with snowy pines and mountains.",
  "02": "A photorealistic vertical video of the same young woman with shoulder-length dark curly hair standing barefoot beside a steaming outdoor thermal pool in Aspen, wearing an opaque black two-piece swimsuit, with snow-covered mountains behind her.",
  "03": "A photorealistic vertical video of the same young woman with shoulder-length dark curly hair entering a heated outdoor mountain pool on submerged stone steps, wearing an opaque black swimsuit and holding a stainless-steel handrail, steam over turquoise water.",
- "04": "A photorealistic vertical close-up video of the same young woman with damp dark curly hair relaxing in warm outdoor thermal water, black swimsuit straps visible, water droplets on her skin, mountains and steam behind her.",
- "05": "A photorealistic vertical video of the same young woman with damp dark curly hair swimming gently in a heated outdoor infinity pool overlooking snow-covered mountains, wearing a black two-piece swimsuit, head and shoulders above the water.",
- "06": "A photorealistic vertical video of the same young woman with wet dark curly hair stepping out of a heated outdoor pool on wide stone steps, wearing an opaque black swimsuit, one hand on the metal handrail, droplets on her skin.",
+ "04": "A photorealistic vertical close-up video of the same young woman with dark curly hair relaxing in warm outdoor thermal water, black swimsuit straps visible, water droplets on her skin, mountains and steam behind her.",
+ "05": "A photorealistic vertical video of the same young woman with dark curly hair swimming gently in a heated outdoor infinity pool overlooking snow-covered mountains, wearing a black two-piece swimsuit, head and shoulders above the water.",
+ "06": "A photorealistic vertical video of the same young woman with dark curly hair stepping out of a heated outdoor pool on wide stone steps, wearing an opaque black swimsuit, one hand on the metal handrail, droplets on her skin.",
  "07": "A photorealistic vertical video of the same young woman with dry dark curly hair in a fitted chocolate-brown ribbed midi dress and gold earrings, sitting on a cream sofa beside a glowing stone fireplace in a luxury alpine chalet at blue hour, holding a ceramic mug.",
 }
 pilots = []
