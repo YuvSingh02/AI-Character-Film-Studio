@@ -1,0 +1,31 @@
+{
+ "lora": "lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors",
+ "lora_tensors": 1749,
+ "targets": 731,
+ "per_expert": {
+  "wan2.2_i2v_high_noise_14B_fp16": {
+   "matched": 1053,
+   "missing": 0,
+   "shape_mismatch": 0,
+   "not_applicable_wan21_image_branch": 124
+  },
+  "wan2.2_i2v_low_noise_14B_fp16": {
+   "matched": 1053,
+   "missing": 0,
+   "shape_mismatch": 0,
+   "not_applicable_wan21_image_branch": 124
+  }
+ },
+ "not_applicable_names": [
+  "blocks.N.cross_attn.k_img",
+  "blocks.N.cross_attn.norm_k_img",
+  "blocks.N.cross_attn.v_img",
+  "img_emb.proj.0",
+  "img_emb.proj.1",
+  "img_emb.proj.3",
+  "img_emb.proj.4"
+ ],
+ "runtime": "ComfyUI logged 290 'lora key not loaded' lines during B, all k_img/v_img/norm_k_img/img_emb (0 others)",
+ "instareal_high_low": "400/400 targets matched on both experts, 0 missing, 0 shape mismatch",
+ "resolution_source": "lightx2v/Wan2.1-I2V-14B-720P-StepDistill-CfgDistill-Lightx2v model card: the 720P distilled model = 720P original + (480P step distillation - 480P original); its LoRA is completely identical to the 480P repository's LoRA"
+}

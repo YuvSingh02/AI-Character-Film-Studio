@@ -249,3 +249,4 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 - Done: the software restore (`restore_phase8.sh`); the I2V audit (Mick's WAN workflow is T2V; the official version-matched I2V template was copied unchanged).
 - Done: two working copies (A official, B Mick-style) × 3 Phase 7D sources, cropped to 9:16 without stretching; editor preflight OK, with only the 4 not-yet-downloaded model files missing.
 - Report: `docs/phase8a_i2v_preparation.md`. **No weights downloaded, nothing generated. Waiting for owner approval.**
+- 2026-12-23 P1 pilot: FP16 models downloaded and verified (65.75 GB, 15 min). The speed LoRA was checked first: 1053/1053 applicable tensors match, and only the WAN 2.1 image branch is n/a. A took 1985.9 s, B 1001.6 s; peak 47,223 / 45,927 MiB. Comparison in `benchmarks/phase8a/P1_results.md`. Stopped after two clips.

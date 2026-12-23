@@ -1,4 +1,7 @@
-# Where to resume — Phase 8A (I2V) preparation done, awaiting approval
+# Where to resume — Phase 8A P1 pilot done (A vs B), awaiting owner review
+
+> **2026-12-23 — Phase 8A P1 pilot** on instance 67571204. 65.75 GB of FP16 WAN 2.2 I2V models downloaded and sha-verified; **two clips only** (P1 portrait, copy A official 33.1 min / copy B Mick-style 16.7 min, peak 47.2 / 45.9 GB). Results: `benchmarks/phase8a/P1_results.md`. Videos + sheets: private HF `eval/phase8a_i2v_prep/videos/` and `compare_P1/`. **Instance NOT destroyed.** Next: the owner picks a variant (or fixes) before P2/P3.
+
 
 > **2026-12-23 — Phase 8A prep** on instance 67571204 (RTX 6000 Ada 48 GB). Software only (`scripts/setup/restore_phase8.sh`); the working copies and editor preflight are OK. **No WAN weights downloaded, nothing generated.** Report: `docs/phase8a_i2v_preparation.md`. Private HF: `eval/phase8a_i2v_prep/` (start images, crop previews, editor evidence). **Instance NOT destroyed.**
 >

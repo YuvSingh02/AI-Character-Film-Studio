@@ -31,6 +31,7 @@ for k in V: assert V[k].shape[1:3] == (H, W), (k, V[k].shape, (H, W))
 # face box on the start image
 if a.face: fx, fy, fw, fh = map(int, a.face.split(","))
 else:
+    assert hasattr(cv2, "CascadeClassifier"), "this OpenCV build has no Haar cascades (cv2 5.x): pass --face x,y,w,h"
     g = cv2.cvtColor(S, cv2.COLOR_RGB2GRAY); found = []
     for c, flip in (("haarcascade_frontalface_default.xml", 0), ("haarcascade_profileface.xml", 0), ("haarcascade_profileface.xml", 1)):
         cc = cv2.CascadeClassifier(cv2.data.haarcascades + c); gi = cv2.flip(g, 1) if flip else g

@@ -1,0 +1,65 @@
+{
+ "face_box_start": [
+  314,
+  114,
+  322,
+  412
+ ],
+ "note": "face box from --face 380,180,190,280 (+35% pad); cv2 5.1 has no Haar cascades",
+ "A": {
+  "frames": 81,
+  "seconds": 5.062,
+  "first_frame_vs_start_psnr": 31.34,
+  "face_ncc_vs_start": {
+   "min": 0.248,
+   "mean": 0.597,
+   "last": 0.381
+  },
+  "face_track_motion_px": 117.9,
+  "luminance_flicker": {
+   "mean_abs_step": 0.453,
+   "max_abs_step": 1.414
+  },
+  "corner_temporal_noise": 13.84,
+  "mean_abs_frame_diff": {
+   "median": 14.21,
+   "max": 24.79,
+   "max_at": 30
+  }
+ },
+ "B": {
+  "frames": 81,
+  "seconds": 5.062,
+  "first_frame_vs_start_psnr": 29.97,
+  "face_ncc_vs_start": {
+   "min": 0.589,
+   "mean": 0.741,
+   "last": 0.617
+  },
+  "face_track_motion_px": 48.8,
+  "luminance_flicker": {
+   "mean_abs_step": 0.255,
+   "max_abs_step": 4.279,
+   "largest_steps": [
+    [
+     0,
+     4.24
+    ],
+    [
+     1,
+     2.43
+    ],
+    [
+     2,
+     0.72
+    ]
+   ]
+  },
+  "corner_temporal_noise": 13.879,
+  "mean_abs_frame_diff": {
+   "median": 10.9,
+   "max": 21.01,
+   "max_at": 48
+  }
+ }
+}
