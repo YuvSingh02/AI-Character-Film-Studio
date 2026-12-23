@@ -24,4 +24,8 @@ open(sys.argv[3], "w").write("".join(f"file '{sys.argv[2]}/output/{r['outputs'][
 PY
 mkdir -p "$P/reel"; ffmpeg -v error -y -f concat -safe 0 -i "$E/concat.txt" -c copy -movflags +faststart "$P/reel/F05_aspen_hot_springs_reel_v1.mp4" && \
   ffprobe -v error -show_entries format=duration,size -of compact "$P/reel/F05_aspen_hot_springs_reel_v1.mp4" | tee -a "$E/run.log"
+# v2: drop the first 3 frames of every clip (WAN start-frame exposure pop: frame 0 = the photo, frames 1-2 brighten) and re-encode once
+I=(); F=""; n=0; while read -r l; do f=${l#file \'}; f=${f%\'}; I+=(-i "$f"); F="$F[$n:v]trim=start_frame=3,setpts=PTS-STARTPTS[v$n];"; n=$((n+1)); done < "$E/concat.txt"
+C=""; for i in $(seq 0 $((n-1))); do C="$C[v$i]"; done
+ffmpeg -v error -y "${I[@]}" -filter_complex "$F${C}concat=n=$n:v=1:a=0,format=yuv420p[out]" -map "[out]" -r 16 -c:v libx264 -preset veryfast -crf 8 -movflags +faststart "$P/reel/F05_aspen_hot_springs_reel_v2_trim3.mp4"
 say PHASE8B_VIDEO_DONE

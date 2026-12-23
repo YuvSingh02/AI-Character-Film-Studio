@@ -38,8 +38,8 @@
   ]
  },
  {
-  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S03_03a_B_fp16.json",
-  "id": "S03_03a",
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S03_03d_B_fp16.json",
+  "id": "S03_03d",
   "variant": "B",
   "precision": "fp16",
   "seed": 83003,
@@ -57,8 +57,8 @@
   ]
  },
  {
-  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S04_04b_B_fp16.json",
-  "id": "S04_04b",
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S04_04c_B_fp16.json",
+  "id": "S04_04c",
   "variant": "B",
   "precision": "fp16",
   "seed": 83004,
@@ -95,8 +95,8 @@
   ]
  },
  {
-  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S06_06b_B_fp16.json",
-  "id": "S06_06b",
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S06_06c_B_fp16.json",
+  "id": "S06_06c",
   "variant": "B",
   "precision": "fp16",
   "seed": 83006,

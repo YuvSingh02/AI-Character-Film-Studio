@@ -1,4 +1,8 @@
-# Where to resume — Phase 8B photos done, awaiting owner approval (no video yet)
+# Where to resume — Phase 8B Reel done (7 clips + 34 s Reel), awaiting owner review
+
+> **2026-12-24 — Phase 8B complete** on instance 67571204: round 2 fixed the swimsuit (03d/04c/06c), 7 Workflow-B clips (1,001–1,009 s each, peak 45.9 GB), Reel v2 34.1 s (start-frame pop trimmed). Report: `benchmarks/phase8b/README.md`; numbers `benchmarks/phase8b/video_results.json`. Private HF `eval/phase8b_aspen_ckpt1000/evidence/reel/`. Known gaps: hair never wet; S05 swimsuit wobble; S02 over-turns. **Instance NOT destroyed.**
+> Reproduce video: `bash scripts/video/run_phase8b_video.sh 01a,02a,03d,04c,05a,06c,07a`.
+
 
 > **2026-12-23 — Phase 8B (HOT SPRINGS IN ASPEN)** on instance 67571204. Restored only the Krea models (18.4 GB) + LoRA ckpt 1000 + 2 packs (`restore_phase8b.sh`); 14 photos at 864×1536, seeds 82011–82072, 14.1 s each, peak 19.8 GB. QC: `benchmarks/phase8b/README.md` — **scenes 03/04/06 have no acceptable candidate (one-piece swimsuit, dry hair)**; clean picks 01a, 02a, 05a (cond.), 07a. 7 Workflow-B video copies built and preflighted (provisional photos), **not generated**. Private HF: `eval/phase8b_aspen_ckpt1000/`. **Instance NOT destroyed.**
 >

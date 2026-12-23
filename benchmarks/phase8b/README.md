@@ -1,4 +1,4 @@
-# Phase 8B — HOT SPRINGS IN ASPEN: 14 source photographs + video preparation (2026-12-23)
+# Phase 8B — HOT SPRINGS IN ASPEN: photographs, 7 clips and the first Reel (2026-12-23/24)
 
 The owner's brief is in `docs/phase8b_brief.md`, and the prompts and seeds are in `configs/phase8b_aspen_prompts.json`.
 
@@ -97,3 +97,54 @@ The owner's brief is in `docs/phase8b_brief.md`, and the prompts and seeds are i
 - **Instance time:** ≈ 0.7 h, 20:04 to ~20:45 UTC (restore and downloads ≈ 17 min with the GPU idle, editor checks ≈ 4 min, images 4.2 min, QC and backup).
 - **Cost:** Vast hourly rate × 0.7 h.
 - **Videos, when approved:** rate × ≈ 2.0 h.
+
+---
+## Round 2 + video (owner, 2026-12-24: "ok, make, use your best brain")
+**Round 2:** 6 new photos for scenes 3, 4 and 6 (seeds 82033/34, 82043/44, 82063/64).
+- **Prompt change:** the owner's scene sentences, with the two-piece description, wet hair and framing written *inside* the scene sentence. The exact diffs are under `revised_sentences` in the config.
+- **Run:** 14.1–16.2 s each; peak 19,313 MiB; 0 validation problems.
+
+| Image | Two-piece | Notes | Verdict |
+|---|---|---|---|
+| 03c | ✓ | water mid-shin; an extra rail in the background | alternate |
+| **03d** | ✓ | water at the ankles ✓, hand on the rail ✓; a second rail at the right edge | **select** |
+| **04c** | ✓ (midriff visible under the water) | strong F05 likeness; hair still not wet | **select** |
+| 04d | ✗ (reads as one-piece below the waterline) | | reject |
+| **06c** | ✓ | both feet visible on the top step ✓, rail ✓, wet stone; hair not wet | **select** |
+| 06d | ✓ | feet partly in the water | alternate |
+
+**Final photos:** 01a, 02a, 03d, 04c, 05a, 06c, 07a. All are two-piece, so swimsuit continuity holds.
+**Still missing:** wet hair. Krea 2 with this LoRA keeps the curls dry even with explicit wording.
+
+### Video (Workflow B, unchanged settings)
+- **Generated:** 7/7 clips succeeded.
+- **Time:** 1000.2–1008.9 s each, **7,021.7 s in total (1 h 57 min)**.
+- **Peak VRAM:** **45,911 MiB**; 0 out-of-memory errors.
+- **LoRA keys:** "lora key not loaded" appears only for the WAN 2.1 image-branch keys, as expected (0 others).
+- **Format:** each clip is 720×1280, 81 frames, 16 fps, 5.06 s, h264 at about 48 Mbit/s.
+
+| Clip | Motion vs brief (by eye, frames every 10 + metrics) | Issues |
+|---|---|---|
+| S01 arrival | walks toward the camera with backward tracking ✓; robe and stride natural | feet leave the bottom of the frame late in the clip; start pop +11/+11 levels |
+| S02 poolside | weight shift, then **turns almost to profile** (more than "slightly") | face goes to profile by the end |
+| S03 entering | steps down holding the rail ✓; ripples and water rise ✓ | looks down at the water (face partly down) |
+| S04 portrait | **blinks, closed mouth throughout ✓**, head still ✓ | blink is slow (eyes closed over about 2 sampled frames) |
+| S05 swimming | gentle drift and camera move; she is not really swimming | **swimsuit geometry wobbles at the waterline** (a dark band or tie appears) — weakest clip |
+| S06 leaving | steps up and walks toward the camera ✓; rail and steps coherent ✓ | steps cross slightly, catwalk-style |
+| S07 chalet | looks at the fire, returns her gaze, both hands to the mug, slow push-in ✓; flames move | — |
+
+- **Start-frame pop (all outdoor clips):** frame 0 is the photo itself; frames 1–2 brighten by up to +22 levels in total (S01). This is the same WAN I2V start effect seen in 8A, only stronger here. In a straight concatenation it shows as a flash at every cut.
+
+### The Reel
+- **v1** `reel/F05_aspen_hot_springs_reel_v1.mp4`: the 7 clips in scene order, hard cuts, stream copy (no re-encode). 35.44 s, 567 frames, 11 brightness steps over 3 levels.
+- **v2 (recommended)** `reel/F05_aspen_hot_springs_reel_v2_trim3.mp4`: the first 3 frames of every clip removed, re-encoded once with libx264 CRF 8. **34.13 s**, 546 frames, **0 within-clip brightness steps over 3** (max 2.47).
+- Both are vertical 720×1280 at 16 fps with no audio.
+- **Not done** (outside the brief or needs approval): music, captions, colour grade, frame interpolation to 30 fps, upscaling to 1080×1920.
+
+### Time and cost (round 2 + video)
+- **GPU time:** images ≈ 1.5 min; video 117 min.
+- **Instance time:** ≈ 2.4 h, from about 20:45 to 23:20 UTC.
+- **Phase 8B total:** ≈ 3.1 h.
+- **Cost:** your Vast hourly rate × 3.1 h.
+
+All clips, both Reels, the photos, sheets and evidence are on private HF `eval/phase8b_aspen_ckpt1000/` (`images/`, `faces/`, `evidence/videos/`, `evidence/reel/`, `evidence/video_run/`), with sha256 verified.

@@ -1,0 +1,143 @@
+{
+ "clips": {
+  "S01_01a": {
+   "file": "S01_01a_B_fp16_00001.mp4",
+   "sha256": "a6516821f94f6b98796f09b4c182cd778144e6146f2e9745b93fa86675169c0e",
+   "bytes": 31172344,
+   "generation_seconds": 1008.9,
+   "lum_first3_steps": [
+    11.24,
+    10.66,
+    2.08
+   ],
+   "frame_diff_median": 13.78,
+   "frames": 81,
+   "fps": 16,
+   "size": "720x1280",
+   "duration_s": 5.06
+  },
+  "S02_02a": {
+   "file": "S02_02a_B_fp16_00001.mp4",
+   "sha256": "852002c6975421021251e1d4e12b1f187ecb5715c217e44c016002a28b8c3bfd",
+   "bytes": 29555156,
+   "generation_seconds": 1001.8,
+   "lum_first3_steps": [
+    7.9,
+    3.92,
+    1.48
+   ],
+   "frame_diff_median": 8.57,
+   "frames": 81,
+   "fps": 16,
+   "size": "720x1280",
+   "duration_s": 5.06
+  },
+  "S03_03d": {
+   "file": "S03_03d_B_fp16_00001.mp4",
+   "sha256": "959a476efc11f8f47d928bfe8b885beafd9bdf6fc8a234021c8f50c89b4be93a",
+   "bytes": 30414583,
+   "generation_seconds": 1000.3,
+   "lum_first3_steps": [
+    4.69,
+    7.2,
+    2.28
+   ],
+   "frame_diff_median": 10.51,
+   "frames": 81,
+   "fps": 16,
+   "size": "720x1280",
+   "duration_s": 5.06
+  },
+  "S04_04c": {
+   "file": "S04_04c_B_fp16_00001.mp4",
+   "sha256": "a96572f4ac8ec56a735a4e71a4cf127fed38d1221c8bd82a2f45d2a9ac486706",
+   "bytes": 30279930,
+   "generation_seconds": 1000.2,
+   "lum_first3_steps": [
+    5.83,
+    2.0,
+    0.69
+   ],
+   "frame_diff_median": 5.79,
+   "frames": 81,
+   "fps": 16,
+   "size": "720x1280",
+   "duration_s": 5.06
+  },
+  "S05_05a": {
+   "file": "S05_05a_B_fp16_00001.mp4",
+   "sha256": "737a5c83ea3d4f276445d9c0183894ec757c2aa835a16b7c81e4e3d619891257",
+   "bytes": 30931357,
+   "generation_seconds": 1001.0,
+   "lum_first3_steps": [
+    4.87,
+    6.38,
+    2.4
+   ],
+   "frame_diff_median": 12.21,
+   "frames": 81,
+   "fps": 16,
+   "size": "720x1280",
+   "duration_s": 5.06
+  },
+  "S06_06c": {
+   "file": "S06_06c_B_fp16_00001.mp4",
+   "sha256": "2d52c0e621dc4e8809774401a6551fb1ce9536b5ca1fef3335197d886289bfff",
+   "bytes": 30788653,
+   "generation_seconds": 1004.2,
+   "lum_first3_steps": [
+    6.33,
+    3.71,
+    1.42
+   ],
+   "frame_diff_median": 11.97,
+   "frames": 81,
+   "fps": 16,
+   "size": "720x1280",
+   "duration_s": 5.06
+  },
+  "S07_07a": {
+   "file": "S07_07a_B_fp16_00001.mp4",
+   "sha256": "29ec595ebb9f47bd3f39dffc9e365ad8101fa38be7dda95fd665bba1f4bef42f",
+   "bytes": 30806733,
+   "generation_seconds": 1004.3,
+   "lum_first3_steps": [
+    2.52,
+    0.39,
+    0.05
+   ],
+   "frame_diff_median": 7.78,
+   "frames": 81,
+   "fps": 16,
+   "size": "720x1280",
+   "duration_s": 5.06
+  }
+ },
+ "total_generation_seconds": 7021.7,
+ "peak_vram_mib": 45911,
+ "oom": 0,
+ "lora_keys_not_loaded": "183 lines in the log buffer, all WAN 2.1 image-branch (k_img/v_img/norm_k_img/img_emb), 0 others",
+ "reel": {
+  "v1": {
+   "file": "F05_aspen_hot_springs_reel_v1.mp4",
+   "sha256": "817e355d39cee86597e8bf51284d56ef6466a5330478324aad7e0a12b3425131",
+   "duration_s": 35.437,
+   "frames": 567,
+   "bytes": 213693892,
+   "how": "7 clips, scene order, hard cuts, stream copy",
+   "within_clip_brightness_steps_over_3": 11,
+   "max_step": 11.16
+  },
+  "v2_trim3": {
+   "file": "F05_aspen_hot_springs_reel_v2_trim3.mp4",
+   "sha256": "4d9d55bba7c30401b146edf2dd38f9c9cc58d4ef4f0b2f272303281ebc26d418",
+   "duration_s": 34.125,
+   "frames": 546,
+   "bytes": 184528286,
+   "how": "first 3 frames of each clip removed (the start-frame exposure pop), re-encoded libx264 crf 8 veryfast yuv420p 16 fps",
+   "within_clip_brightness_steps_over_3": 0,
+   "max_step": 2.47,
+   "recommended": true
+  }
+ }
+}
