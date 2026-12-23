@@ -43,13 +43,19 @@ assert MN[194]["widgets_values"]["frame_rate"] == 16 and MN[194]["widgets_values
 def build_A(p, start):
     w = copy.deepcopy(tpl); M = {n["id"]: n for n in w["nodes"]}; S = {n["id"]: n for n in w["definitions"]["subgraphs"][0]["nodes"]}
     M[97]["widgets_values"][0] = start
-    v = M[129]["widgets_values"]; v[0] = p["prompt"]; v[1], v[2] = 720, 1280; assert v[3] == 5 and v[11] is False
-    v[4] = p["seed"]; v[5], v[7] = HI, LO
+    # the subgraph instance exposes inner widgets via properties.proxyWidgets; the inner nodes hold the values
+    # (version-matched template: instance widgets_values == []). Edit the inner nodes; mirror into the instance list if present.
+    assert S[161]["widgets_values"][0] == 5 and S[131]["widgets_values"][0] is False
+    S[93]["widgets_values"][0] = p["prompt"]; S[98]["widgets_values"][0:2] = [720, 1280]
     S[86]["widgets_values"][1] = p["seed"]; S[86]["widgets_values"][2] = "fixed"
+    S[95]["widgets_values"][0], S[96]["widgets_values"][0] = HI, LO
+    v = M[129].get("widgets_values") or []
+    if v:
+        v[0] = p["prompt"]; v[1], v[2] = 720, 1280; assert v[3] == 5 and v[11] is False; v[4] = p["seed"]; v[5], v[7] = HI, LO
     S[89]["widgets_values"][0] = NEG
     S[101]["mode"] = S[102]["mode"] = 4  # 4-step LoRA path unused (switch OFF) -> bypass, no LoRA file needed
     M[108]["widgets_values"][0] = f"video/phase8a/{p['id']}_A_{a.precision}"
-    return w, ["main#97 image", "main#129 text,width,height,noise_seed,unet_name,unet_name_1", "sg#86 seed fixed", "sg#89 negative", "sg#101,#102 bypass", "main#108 prefix"]
+    return w, ["main#97 image", "sg#93 text", "sg#98 720x1280", "sg#95/#96 unet fp16|fp8", "sg#86 seed", "sg#86 seed fixed", "sg#89 negative", "sg#101,#102 bypass", "main#108 prefix"]
 
 
 def build_B(p, start):
