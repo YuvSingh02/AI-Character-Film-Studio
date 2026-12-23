@@ -1,0 +1,254 @@
+[
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_01a.json",
+  "step": 1000,
+  "prompt_id": "01a",
+  "seed": 82011,
+  "prefix": "phase8b/01a_s82011",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_01b.json",
+  "step": 1000,
+  "prompt_id": "01b",
+  "seed": 82012,
+  "prefix": "phase8b/01b_s82012",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_02a.json",
+  "step": 1000,
+  "prompt_id": "02a",
+  "seed": 82021,
+  "prefix": "phase8b/02a_s82021",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_02b.json",
+  "step": 1000,
+  "prompt_id": "02b",
+  "seed": 82022,
+  "prefix": "phase8b/02b_s82022",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_03a.json",
+  "step": 1000,
+  "prompt_id": "03a",
+  "seed": 82031,
+  "prefix": "phase8b/03a_s82031",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_03b.json",
+  "step": 1000,
+  "prompt_id": "03b",
+  "seed": 82032,
+  "prefix": "phase8b/03b_s82032",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_04a.json",
+  "step": 1000,
+  "prompt_id": "04a",
+  "seed": 82041,
+  "prefix": "phase8b/04a_s82041",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_04b.json",
+  "step": 1000,
+  "prompt_id": "04b",
+  "seed": 82042,
+  "prefix": "phase8b/04b_s82042",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_05a.json",
+  "step": 1000,
+  "prompt_id": "05a",
+  "seed": 82051,
+  "prefix": "phase8b/05a_s82051",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_05b.json",
+  "step": 1000,
+  "prompt_id": "05b",
+  "seed": 82052,
+  "prefix": "phase8b/05b_s82052",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_06a.json",
+  "step": 1000,
+  "prompt_id": "06a",
+  "seed": 82061,
+  "prefix": "phase8b/06a_s82061",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_06b.json",
+  "step": 1000,
+  "prompt_id": "06b",
+  "seed": 82062,
+  "prefix": "phase8b/06b_s82062",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_07a.json",
+  "step": 1000,
+  "prompt_id": "07a",
+  "seed": 82071,
+  "prefix": "phase8b/07a_s82071",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/wf/8b_07b.json",
+  "step": 1000,
+  "prompt_id": "07b",
+  "seed": 82072,
+  "prefix": "phase8b/07b_s82072",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "file": "/home/claude/ai-character-film-studio/benchmarks/phase8b/wf/8b_01a.json",
+  "step": 1000,
+  "prompt_id": "01a",
+  "seed": 82011,
+  "prefix": "phase8b/01a_s82011",
+  "changed": [
+   "/nodes/11/widgets_values/0",
+   "/nodes/3/widgets_values/0",
+   "/nodes/5/widgets_values/0",
+   "/nodes/5/widgets_values/1",
+   "/nodes/7/widgets_values/0",
+   "/nodes/7/widgets_values/1",
+   "/nodes/8/widgets_values/0",
+   "/nodes/9/widgets_values/0"
+  ],
+  "pilot": false
+ }
+]

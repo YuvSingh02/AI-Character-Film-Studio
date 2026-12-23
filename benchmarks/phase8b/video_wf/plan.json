@@ -1,0 +1,135 @@
+[
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S01_01a_B_fp16.json",
+  "id": "S01_01a",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 83001,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S02_02a_B_fp16.json",
+  "id": "S02_02a",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 83002,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S03_03a_B_fp16.json",
+  "id": "S03_03a",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 83003,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S04_04b_B_fp16.json",
+  "id": "S04_04b",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 83004,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S05_05a_B_fp16.json",
+  "id": "S05_05a",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 83005,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S06_06b_B_fp16.json",
+  "id": "S06_06b",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 83006,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8b/video_wf/8b_S07_07a_B_fp16.json",
+  "id": "S07_07a",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 83007,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ }
+]

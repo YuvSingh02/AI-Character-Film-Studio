@@ -54,3 +54,4 @@ Recommended instance disk: ≥ 150 GB for Phases 1–7, ≥ 300 GB if Wan traini
 | P2 + P3 | ≈ 0.5–3 GPU-h depending on variant(s) (estimate) | awaiting approval |
 Preparation itself (software restore, metadata, editor checks): GPU idle, well under 1 h of instance time.
 | **Actual 2026-12-23** | download 65.75 GB (18:27–18:42 UTC); A 1985.9 s + B 1001.6 s = 49.8 GPU-min; instance time this step ≈ 1.5 h (18:27–~19:55 UTC) | cost = Vast hourly rate × ≈ 1.5 h |
+| **Phase 8B photos 2026-12-23** | Krea downloads 18.38 GB; 14 images ≈ 3.4 GPU-min (peak 19,759 MiB); instance ≈ 0.7 h | rate × 0.7 h; videos (7 × B) ≈ 2.0 GPU-h when approved |

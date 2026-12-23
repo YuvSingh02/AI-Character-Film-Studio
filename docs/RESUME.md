@@ -1,4 +1,9 @@
-# Where to resume — Phase 8A P1 pilot done (A vs B), awaiting owner review
+# Where to resume — Phase 8B photos done, awaiting owner approval (no video yet)
+
+> **2026-12-23 — Phase 8B (HOT SPRINGS IN ASPEN)** on instance 67571204. Restored only the Krea models (18.4 GB) + LoRA ckpt 1000 + 2 packs (`restore_phase8b.sh`); 14 photos at 864×1536, seeds 82011–82072, 14.1 s each, peak 19.8 GB. QC: `benchmarks/phase8b/README.md` — **scenes 03/04/06 have no acceptable candidate (one-piece swimsuit, dry hair)**; clean picks 01a, 02a, 05a (cond.), 07a. 7 Workflow-B video copies built and preflighted (provisional photos), **not generated**. Private HF: `eval/phase8b_aspen_ckpt1000/`. **Instance NOT destroyed.**
+>
+> **Resume:** owner decides on 03/04/06 (regenerate with the suggested wording?) → `p8b_video_prep.py --select …` → builder → `p8_preflight.py --phase phase8b --image-prefix acfs8b_` → restart ComfyUI (unload Krea) → run the 7 clips (≈ 2 h).
+
 
 > **2026-12-23 — Phase 8A P1 pilot** on instance 67571204. 65.75 GB of FP16 WAN 2.2 I2V models downloaded and sha-verified; **two clips only** (P1 portrait, copy A official 33.1 min / copy B Mick-style 16.7 min, peak 47.2 / 45.9 GB). Results: `benchmarks/phase8a/P1_results.md`. Videos + sheets: private HF `eval/phase8a_i2v_prep/videos/` and `compare_P1/`. **Instance NOT destroyed.** Next: the owner picks a variant (or fixes) before P2/P3.
 

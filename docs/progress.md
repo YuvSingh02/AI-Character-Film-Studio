@@ -250,3 +250,7 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 - Done: two working copies (A official, B Mick-style) × 3 Phase 7D sources, cropped to 9:16 without stretching; editor preflight OK, with only the 4 not-yet-downloaded model files missing.
 - Report: `docs/phase8a_i2v_preparation.md`. **No weights downloaded, nothing generated. Waiting for owner approval.**
 - 2026-12-23 P1 pilot: FP16 models downloaded and verified (65.75 GB, 15 min). The speed LoRA was checked first: 1053/1053 applicable tensors match, and only the WAN 2.1 image branch is n/a. A took 1985.9 s, B 1001.6 s; peak 47,223 / 45,927 MiB. Comparison in `benchmarks/phase8a/P1_results.md`. Stopped after two clips.
+
+## Phase 8B — Aspen Reel photos (2026-12-23)
+- Restore added only Krea Turbo FP8, the Qwen3-VL TE, LoRA ckpt 1000 and 2 packs (the WAN VAE was reused). 14 images generated at 864×1536 with the 7D pipeline, all validated.
+- QC: swimsuit continuity fails in scenes 3/4/6 (one-piece on all candidates) and wet-hair continuity is missing. 7 Workflow-B copies are prepared, not generated. See `benchmarks/phase8b/README.md`.

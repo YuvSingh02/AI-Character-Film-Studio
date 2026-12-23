@@ -1,0 +1,13 @@
+{
+ "note": "720x1280 start images (864x1536 x0.8333 Lanczos, no crop); full sha256 in private HF evidence/video_sources/sources.json",
+ "start_sha256_prefix": {
+  "S01_01a": "dc4ffe2af7b6",
+  "S02_02a": "b9e512393029",
+  "S03_03a": "06c9d13055cd",
+  "S04_04b": "1e8687d9185d",
+  "S05_05a": "08365876bb14",
+  "S06_06b": "f9cb9505c5cf",
+  "S07_07a": "37e8f08e2296"
+ },
+ "preflight": "P8_PREFLIGHT_OK \u2014 7 copies, 17 nodes each, 0 missing node types, 0 missing model files, start image accepted (2026-12-23, no queue)"
+}
