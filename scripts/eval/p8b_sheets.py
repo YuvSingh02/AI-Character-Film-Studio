@@ -28,9 +28,9 @@ imgs = cfg["images"]; num = {it["id"]: i + 1 for i, it in enumerate(imgs)}
 img = lambda i: rp(meta[i]["image"]) if i in meta else None
 face = lambda i: rp(meta[i].get("face")) if i in meta else None
 # 1 contact sheet
-tw, th = 300, 533; sh = Image.new("RGB", (7 * tw, 2 * th), (12, 12, 12))
+tw, th = 300, 533; NV = max("abcd".index(it["variant"]) for it in cfg["images"]) + 1; sh = Image.new("RGB", (7 * tw, NV * th), (12, 12, 12))
 for it in imgs:
-    s, c = int(it["scene"]) - 1, 0 if it["variant"] == "a" else 1
+    s, c = int(it["scene"]) - 1, "abcd".index(it["variant"])
     sh.paste(lab(fit(img(it["id"]), tw, th), f"{num[it['id']]}. {it['id']} s{it['seed']}", 17), (s * tw, c * th))
 sh.save(O / "contact_sheet.jpg", quality=92)
 # 2 faces vs F05
@@ -41,12 +41,21 @@ for s in range(7):
     for j, (p, t) in enumerate([(m_face, "F05 master"), (r_face, "7D 01Ab"), (face(sid + "a"), f"{num[sid + 'a']}. {sid}a"), (face(sid + "b"), f"{num[sid + 'b']}. {sid}b")]):
         fr.paste(lab(fit(p, fs, fs), t, 16), (j * fs, s * fs))
 fr.save(O / "faces_vs_F05.jpg", quality=92)
+R2 = [it for it in imgs if it["variant"] in "cd"]
+if R2:  # round 2: F05 master | the four candidates of each regenerated scene
+    sc = sorted({it["scene"] for it in R2}); f2 = Image.new("RGB", (5 * fs, len(sc) * fs), (12, 12, 12))
+    for r, sid in enumerate(sc):
+        f2.paste(lab(fit(m_face, fs, fs), "F05 master", 16), (0, r * fs))
+        for j, v in enumerate("abcd"):
+            i = sid + v
+            if i in num: f2.paste(lab(fit(face(i), fs, fs), f"{num[i]}. {i}", 16), ((j + 1) * fs, r * fs))
+    f2.save(O / "faces_round2.jpg", quality=92)
 # 3 full body at equal height
 H = 640; refs = [(REF / "images/01Ab_s74002_00001_.png", "7D 01Ab ref"), (REF / "images/03Bb_s74018_00001_.png", "7D 03Bb ref")]
-rw = 498; fb = Image.new("RGB", (rw + 7 * 360, 2 * H), (12, 12, 12))
+rw = 498; fb = Image.new("RGB", (rw + 7 * 360, NV * H), (12, 12, 12))
 for r, (p, t) in enumerate(refs): fb.paste(lab(fit(p, rw, H), t), (0, r * H))
 for it in imgs:
-    s, c = int(it["scene"]) - 1, 0 if it["variant"] == "a" else 1
+    s, c = int(it["scene"]) - 1, "abcd".index(it["variant"])
     fb.paste(lab(fit(img(it["id"]), 360, H), f"{num[it['id']]}. {it['id']}"), (rw + s * 360, c * H))
 fb.save(O / "fullbody.jpg", quality=92)
 # 4 review pages

@@ -19,7 +19,7 @@
  "quality_suffix": "Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage.",
  "prompt_order": "identity + scene image prompt + (outdoor scenes 1-6: environment + swimsuit) + quality; every prompt is complete on its own",
  "seeds": "82000 + 10*scene + (1 for a, 2 for b)",
- "budget": 14,
+ "budget": 20,
  "negative_add_video": "talking, speaking, lip movement, mouth opening, moving lips, teeth showing, identity drift, changing face, different person, face morphing, facial distortion, warped eyes, asymmetric blinking, body morphing, changing body shape, unnatural limbs, extra limbs, missing limbs, extra fingers, fused fingers, deformed hands, deformed feet, bending joints, frozen movement, frozen frame, slow motion, flickering, brightness flicker, temporal inconsistency, jitter, changing swimwear, swimsuit changing colour or shape, clothing morphing, broken water physics, water passing through body, frozen water, unstable background, background warping, morphing background, bending lines, sudden camera cut, plastic skin, waxy skin, text, watermark, subtitles",
  "images": [
   {
@@ -203,6 +203,165 @@
    "image_prompt_scene": "A sophisticated evening lifestyle photograph inside a luxury alpine chalet. The woman wears a fitted chocolate-brown long-sleeve ribbed bodycon midi dress with a tasteful neckline and delicate gold earrings. Her natural dark curls are dry again. She sits comfortably on the edge of a cream sofa beside a glowing stone fireplace, legs naturally crossed at the ankles, one hand resting on the sofa and the other holding a ceramic mug. She looks toward the camera with a warm understated smile. Large windows reveal snow-covered mountains at blue hour. Warm firelight creates subtle highlights on her skin, balanced by cool evening window light. Authentic premium winter holiday atmosphere, realistic fabric texture and natural posture.",
    "motion_prompt": "She looks briefly toward the fireplace before returning her gaze toward the camera, smiling gently with closed lips. She adjusts the ceramic mug naturally in her hands. The fireplace flames flicker softly and independently. Warm reflections move subtly across the room. Very slow cinematic camera push-in. Natural breathing, stable facial identity and realistic movement.",
    "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A sophisticated evening lifestyle photograph inside a luxury alpine chalet. The woman wears a fitted chocolate-brown long-sleeve ribbed bodycon midi dress with a tasteful neckline and delicate gold earrings. Her natural dark curls are dry again. She sits comfortably on the edge of a cream sofa beside a glowing stone fireplace, legs naturally crossed at the ankles, one hand resting on the sofa and the other holding a ceramic mug. She looks toward the camera with a warm understated smile. Large windows reveal snow-covered mountains at blue hour. Warm firelight creates subtle highlights on her skin, balanced by cool evening window light. Authentic premium winter holiday atmosphere, realistic fabric texture and natural posture. Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage."
+  },
+  {
+   "n": "03c",
+   "id": "03c",
+   "scene": "03",
+   "title": "ENTERING THE WATER",
+   "variant": "c",
+   "character": true,
+   "seed": 82033,
+   "outdoor": true,
+   "regeneration": true,
+   "revision": "owner scene prompt + two-piece / wet-hair / framing wording inside the scene sentence (Phase 8B round 2)",
+   "revised_sentences": [
+    {
+     "from": "She wears the established opaque black swimsuit.",
+     "to": "She wears the established opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them."
+    },
+    {
+     "from": "Water reaches just above her ankles.",
+     "to": "The water is shallow and reaches just above her ankles; her shins and knees are dry above the waterline."
+    }
+   ],
+   "image_prompt_scene": "A three-quarter full-body photograph of the woman carefully entering a heated outdoor mountain pool using broad submerged stone steps. She wears the established opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. One hand rests naturally on a stainless-steel handrail. The water is shallow and reaches just above her ankles; her shins and knees are dry above the waterline. Her face is turned gently toward the camera, with a relaxed expression. Clear turquoise water reveals the submerged steps through realistic refraction. Soft steam rises around the water surface. Her curls are still mostly dry. Snow-covered trees and timber resort buildings in the background. Photographed from across the pool, natural perspective and physically coherent anatomy.",
+   "motion_prompt": "She carefully takes one natural step deeper into the pool while holding the handrail. Her weight transfers realistically onto the submerged foot. Small circular ripples spread outward from her legs. The waterline rises naturally. Gentle steam moves independently in the background. Camera remains steady. Preserve the physical continuity of the handrail, steps, body and water.",
+   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A three-quarter full-body photograph of the woman carefully entering a heated outdoor mountain pool using broad submerged stone steps. She wears the established opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. One hand rests naturally on a stainless-steel handrail. The water is shallow and reaches just above her ankles; her shins and knees are dry above the waterline. Her face is turned gently toward the camera, with a relaxed expression. Clear turquoise water reveals the submerged steps through realistic refraction. Soft steam rises around the water surface. Her curls are still mostly dry. Snow-covered trees and timber resort buildings in the background. Photographed from across the pool, natural perspective and physically coherent anatomy. An exclusive private alpine wellness resort in Aspen, Colorado. A rectangular outdoor heated thermal pool surrounded by warm natural stone paving, dark timber chalet architecture, snow-covered pine trees, distant snow-covered Rocky Mountains, pale winter sunshine, cold mountain air and thin layers of natural steam rising from turquoise water. The same elegant opaque black two-piece swimsuit throughout scenes 1–6, with simple shoulder straps and matching classic bottoms. No visible branding. No changes to swimsuit design or colour. Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage."
+  },
+  {
+   "n": "03d",
+   "id": "03d",
+   "scene": "03",
+   "title": "ENTERING THE WATER",
+   "variant": "d",
+   "character": true,
+   "seed": 82034,
+   "outdoor": true,
+   "regeneration": true,
+   "revision": "owner scene prompt + two-piece / wet-hair / framing wording inside the scene sentence (Phase 8B round 2)",
+   "revised_sentences": [
+    {
+     "from": "She wears the established opaque black swimsuit.",
+     "to": "She wears the established opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them."
+    },
+    {
+     "from": "Water reaches just above her ankles.",
+     "to": "The water is shallow and reaches just above her ankles; her shins and knees are dry above the waterline."
+    }
+   ],
+   "image_prompt_scene": "A three-quarter full-body photograph of the woman carefully entering a heated outdoor mountain pool using broad submerged stone steps. She wears the established opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. One hand rests naturally on a stainless-steel handrail. The water is shallow and reaches just above her ankles; her shins and knees are dry above the waterline. Her face is turned gently toward the camera, with a relaxed expression. Clear turquoise water reveals the submerged steps through realistic refraction. Soft steam rises around the water surface. Her curls are still mostly dry. Snow-covered trees and timber resort buildings in the background. Photographed from across the pool, natural perspective and physically coherent anatomy.",
+   "motion_prompt": "She carefully takes one natural step deeper into the pool while holding the handrail. Her weight transfers realistically onto the submerged foot. Small circular ripples spread outward from her legs. The waterline rises naturally. Gentle steam moves independently in the background. Camera remains steady. Preserve the physical continuity of the handrail, steps, body and water.",
+   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A three-quarter full-body photograph of the woman carefully entering a heated outdoor mountain pool using broad submerged stone steps. She wears the established opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. One hand rests naturally on a stainless-steel handrail. The water is shallow and reaches just above her ankles; her shins and knees are dry above the waterline. Her face is turned gently toward the camera, with a relaxed expression. Clear turquoise water reveals the submerged steps through realistic refraction. Soft steam rises around the water surface. Her curls are still mostly dry. Snow-covered trees and timber resort buildings in the background. Photographed from across the pool, natural perspective and physically coherent anatomy. An exclusive private alpine wellness resort in Aspen, Colorado. A rectangular outdoor heated thermal pool surrounded by warm natural stone paving, dark timber chalet architecture, snow-covered pine trees, distant snow-covered Rocky Mountains, pale winter sunshine, cold mountain air and thin layers of natural steam rising from turquoise water. The same elegant opaque black two-piece swimsuit throughout scenes 1–6, with simple shoulder straps and matching classic bottoms. No visible branding. No changes to swimsuit design or colour. Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage."
+  },
+  {
+   "n": "04c",
+   "id": "04c",
+   "scene": "04",
+   "title": "NATURAL PORTRAIT",
+   "variant": "c",
+   "character": true,
+   "seed": 82043,
+   "outdoor": true,
+   "regeneration": true,
+   "revision": "owner scene prompt + two-piece / wet-hair / framing wording inside the scene sentence (Phase 8B round 2)",
+   "revised_sentences": [
+    {
+     "from": "The black swimsuit straps remain visible.",
+     "to": "The shoulder straps of her black two-piece swimsuit top remain visible. Close framing from the upper chest up."
+    },
+    {
+     "from": "Her naturally curly hair is damp, with several wet curls resting beside her cheeks.",
+     "to": "Her curly hair is soaking wet from the pool, darker and heavier than when dry, with wet curls clinging to her neck, cheeks and shoulders."
+    }
+   ],
+   "image_prompt_scene": "An intimate photographic head-and-shoulders portrait of the woman relaxing in warm outdoor thermal water. The shoulder straps of her black two-piece swimsuit top remain visible. Close framing from the upper chest up. Her curly hair is soaking wet from the pool, darker and heavier than when dry, with wet curls clinging to her neck, cheeks and shoulders. Tiny individual water droplets on her forehead, cheeks and shoulders. Authentic pores, natural skin texture, soft winter sunlight reflecting from the water. She looks directly into the camera with a calm, peaceful, closed-mouth smile. Distant mountains and softly rising steam in the background. Natural portrait perspective, realistic eyes and facial proportions.",
+   "motion_prompt": "She maintains gentle eye contact, blinks naturally once with both eyes, breathes calmly and gradually develops a very subtle closed-mouth smile. Her head remains nearly still. Damp curls move minimally. Small ripples move across the water. A few droplets travel naturally along her skin. Stable camera, natural real-time motion, no speaking and no mouth opening.",
+   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. An intimate photographic head-and-shoulders portrait of the woman relaxing in warm outdoor thermal water. The shoulder straps of her black two-piece swimsuit top remain visible. Close framing from the upper chest up. Her curly hair is soaking wet from the pool, darker and heavier than when dry, with wet curls clinging to her neck, cheeks and shoulders. Tiny individual water droplets on her forehead, cheeks and shoulders. Authentic pores, natural skin texture, soft winter sunlight reflecting from the water. She looks directly into the camera with a calm, peaceful, closed-mouth smile. Distant mountains and softly rising steam in the background. Natural portrait perspective, realistic eyes and facial proportions. An exclusive private alpine wellness resort in Aspen, Colorado. A rectangular outdoor heated thermal pool surrounded by warm natural stone paving, dark timber chalet architecture, snow-covered pine trees, distant snow-covered Rocky Mountains, pale winter sunshine, cold mountain air and thin layers of natural steam rising from turquoise water. The same elegant opaque black two-piece swimsuit throughout scenes 1–6, with simple shoulder straps and matching classic bottoms. No visible branding. No changes to swimsuit design or colour. Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage."
+  },
+  {
+   "n": "04d",
+   "id": "04d",
+   "scene": "04",
+   "title": "NATURAL PORTRAIT",
+   "variant": "d",
+   "character": true,
+   "seed": 82044,
+   "outdoor": true,
+   "regeneration": true,
+   "revision": "owner scene prompt + two-piece / wet-hair / framing wording inside the scene sentence (Phase 8B round 2)",
+   "revised_sentences": [
+    {
+     "from": "The black swimsuit straps remain visible.",
+     "to": "The shoulder straps of her black two-piece swimsuit top remain visible. Close framing from the upper chest up."
+    },
+    {
+     "from": "Her naturally curly hair is damp, with several wet curls resting beside her cheeks.",
+     "to": "Her curly hair is soaking wet from the pool, darker and heavier than when dry, with wet curls clinging to her neck, cheeks and shoulders."
+    }
+   ],
+   "image_prompt_scene": "An intimate photographic head-and-shoulders portrait of the woman relaxing in warm outdoor thermal water. The shoulder straps of her black two-piece swimsuit top remain visible. Close framing from the upper chest up. Her curly hair is soaking wet from the pool, darker and heavier than when dry, with wet curls clinging to her neck, cheeks and shoulders. Tiny individual water droplets on her forehead, cheeks and shoulders. Authentic pores, natural skin texture, soft winter sunlight reflecting from the water. She looks directly into the camera with a calm, peaceful, closed-mouth smile. Distant mountains and softly rising steam in the background. Natural portrait perspective, realistic eyes and facial proportions.",
+   "motion_prompt": "She maintains gentle eye contact, blinks naturally once with both eyes, breathes calmly and gradually develops a very subtle closed-mouth smile. Her head remains nearly still. Damp curls move minimally. Small ripples move across the water. A few droplets travel naturally along her skin. Stable camera, natural real-time motion, no speaking and no mouth opening.",
+   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. An intimate photographic head-and-shoulders portrait of the woman relaxing in warm outdoor thermal water. The shoulder straps of her black two-piece swimsuit top remain visible. Close framing from the upper chest up. Her curly hair is soaking wet from the pool, darker and heavier than when dry, with wet curls clinging to her neck, cheeks and shoulders. Tiny individual water droplets on her forehead, cheeks and shoulders. Authentic pores, natural skin texture, soft winter sunlight reflecting from the water. She looks directly into the camera with a calm, peaceful, closed-mouth smile. Distant mountains and softly rising steam in the background. Natural portrait perspective, realistic eyes and facial proportions. An exclusive private alpine wellness resort in Aspen, Colorado. A rectangular outdoor heated thermal pool surrounded by warm natural stone paving, dark timber chalet architecture, snow-covered pine trees, distant snow-covered Rocky Mountains, pale winter sunshine, cold mountain air and thin layers of natural steam rising from turquoise water. The same elegant opaque black two-piece swimsuit throughout scenes 1–6, with simple shoulder straps and matching classic bottoms. No visible branding. No changes to swimsuit design or colour. Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage."
+  },
+  {
+   "n": "06c",
+   "id": "06c",
+   "scene": "06",
+   "title": "LEAVING THE POOL",
+   "variant": "c",
+   "character": true,
+   "seed": 82063,
+   "outdoor": true,
+   "regeneration": true,
+   "revision": "owner scene prompt + two-piece / wet-hair / framing wording inside the scene sentence (Phase 8B round 2)",
+   "revised_sentences": [
+    {
+     "from": "She wears her opaque black swimsuit.",
+     "to": "She wears her opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them."
+    },
+    {
+     "from": "Her dark curls are naturally wet and slightly heavier.",
+     "to": "Her dark curls are soaking wet, darker and heavier, with wet strands clinging to her neck and shoulders."
+    },
+    {
+     "from": "Her whole body is visible, including her head and feet.",
+     "to": "She stands on the top step just above the waterline, so her whole body is visible, including her head and both feet."
+    }
+   ],
+   "image_prompt_scene": "A full-length vertical photograph of the woman emerging from the heated outdoor pool using wide stone steps. She wears her opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. Her dark curls are soaking wet, darker and heavier, with wet strands clinging to her neck and shoulders. One hand rests lightly on the metal handrail. Realistic water droplets remain on her arms and legs, with subtle wet-skin reflections under natural sunlight. Her expression is calm and confident. She stands on the top step just above the waterline, so her whole body is visible, including her head and both feet. The wet stone surface shows soft reflections. White bathrobe resting on the nearby wooden lounger. Snowy pine trees, thin steam and distant mountain scenery.",
+   "motion_prompt": "She takes one controlled step up onto the warm stone terrace, maintaining a natural balance with one hand on the railing. Small droplets fall from her arms and legs onto the stone. Her damp curls respond naturally to the movement. The camera remains steady with a slight backward adjustment. Accurate foot placement, realistic joint movement, stable anatomy and physically believable water behaviour.",
+   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A full-length vertical photograph of the woman emerging from the heated outdoor pool using wide stone steps. She wears her opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. Her dark curls are soaking wet, darker and heavier, with wet strands clinging to her neck and shoulders. One hand rests lightly on the metal handrail. Realistic water droplets remain on her arms and legs, with subtle wet-skin reflections under natural sunlight. Her expression is calm and confident. She stands on the top step just above the waterline, so her whole body is visible, including her head and both feet. The wet stone surface shows soft reflections. White bathrobe resting on the nearby wooden lounger. Snowy pine trees, thin steam and distant mountain scenery. An exclusive private alpine wellness resort in Aspen, Colorado. A rectangular outdoor heated thermal pool surrounded by warm natural stone paving, dark timber chalet architecture, snow-covered pine trees, distant snow-covered Rocky Mountains, pale winter sunshine, cold mountain air and thin layers of natural steam rising from turquoise water. The same elegant opaque black two-piece swimsuit throughout scenes 1–6, with simple shoulder straps and matching classic bottoms. No visible branding. No changes to swimsuit design or colour. Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage."
+  },
+  {
+   "n": "06d",
+   "id": "06d",
+   "scene": "06",
+   "title": "LEAVING THE POOL",
+   "variant": "d",
+   "character": true,
+   "seed": 82064,
+   "outdoor": true,
+   "regeneration": true,
+   "revision": "owner scene prompt + two-piece / wet-hair / framing wording inside the scene sentence (Phase 8B round 2)",
+   "revised_sentences": [
+    {
+     "from": "She wears her opaque black swimsuit.",
+     "to": "She wears her opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them."
+    },
+    {
+     "from": "Her dark curls are naturally wet and slightly heavier.",
+     "to": "Her dark curls are soaking wet, darker and heavier, with wet strands clinging to her neck and shoulders."
+    },
+    {
+     "from": "Her whole body is visible, including her head and feet.",
+     "to": "She stands on the top step just above the waterline, so her whole body is visible, including her head and both feet."
+    }
+   ],
+   "image_prompt_scene": "A full-length vertical photograph of the woman emerging from the heated outdoor pool using wide stone steps. She wears her opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. Her dark curls are soaking wet, darker and heavier, with wet strands clinging to her neck and shoulders. One hand rests lightly on the metal handrail. Realistic water droplets remain on her arms and legs, with subtle wet-skin reflections under natural sunlight. Her expression is calm and confident. She stands on the top step just above the waterline, so her whole body is visible, including her head and both feet. The wet stone surface shows soft reflections. White bathrobe resting on the nearby wooden lounger. Snowy pine trees, thin steam and distant mountain scenery.",
+   "motion_prompt": "She takes one controlled step up onto the warm stone terrace, maintaining a natural balance with one hand on the railing. Small droplets fall from her arms and legs onto the stone. Her damp curls respond naturally to the movement. The camera remains steady with a slight backward adjustment. Accurate foot placement, realistic joint movement, stable anatomy and physically believable water behaviour.",
+   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A full-length vertical photograph of the woman emerging from the heated outdoor pool using wide stone steps. She wears her opaque black two-piece swimsuit: a separate black top with simple shoulder straps and matching classic black bottoms, with her bare midriff visible between them. Her dark curls are soaking wet, darker and heavier, with wet strands clinging to her neck and shoulders. One hand rests lightly on the metal handrail. Realistic water droplets remain on her arms and legs, with subtle wet-skin reflections under natural sunlight. Her expression is calm and confident. She stands on the top step just above the waterline, so her whole body is visible, including her head and both feet. The wet stone surface shows soft reflections. White bathrobe resting on the nearby wooden lounger. Snowy pine trees, thin steam and distant mountain scenery. An exclusive private alpine wellness resort in Aspen, Colorado. A rectangular outdoor heated thermal pool surrounded by warm natural stone paving, dark timber chalet architecture, snow-covered pine trees, distant snow-covered Rocky Mountains, pale winter sunshine, cold mountain air and thin layers of natural steam rising from turquoise water. The same elegant opaque black two-piece swimsuit throughout scenes 1–6, with simple shoulder straps and matching classic bottoms. No visible branding. No changes to swimsuit design or colour. Hyperrealistic contemporary luxury travel photography, authentic human anatomy, realistic skin pores, subtle variations in skin tone, believable natural body proportions, realistic elbows, knees, hands and feet, individual hair strands, physically accurate fabric folds, natural contact shadows, realistic water reflections and refraction, balanced photographic exposure, subtle sensor grain, natural dynamic range, realistic environmental detail, authentic vacation photography, minimal retouching, believable colour reproduction, no artificial plastic skin, no excessive beauty filters, no exaggerated anatomy, no CGI appearance, no watermark, no text, no collage."
   }
- ]
+ ],
+ "round2": "2026-12-24 owner: 'ok, make, use your best brain' -> regenerate 03/04/06 (2 each) with the suggested wording, then the 7 clips"
 }
