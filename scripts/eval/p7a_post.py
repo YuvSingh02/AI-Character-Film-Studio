@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--ev", required=True); ap.add_argument("--repo", default="/workspace/acfs")
 ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI"); ap.add_argument("--port", type=int, default=8388)
 ap.add_argument("--config", default="configs/phase7a_lifestyle_prompts.json"); ap.add_argument("--tag", default="phase7a")
+ap.add_argument("--allow-no-face", action="store_true", help="a missing face crop is only noted (7D has small and turned faces)")
 ap.add_argument("--offline", action="store_true", help="test mode: no ComfyUI (the image stands in for the face crop)")
 a = ap.parse_args()
 E, R, C = Path(a.ev), Path(a.repo), Path(a.comfy); base = f"http://127.0.0.1:{a.port}"
@@ -62,6 +63,9 @@ for r in rows:
     sent = json.load(open(E / "sent" / (Path(r["file"]).stem + ".json")))
     for nid, (cls, want) in WANT.items():
         n = sent.get(nid, {})
+        if nid == "28" and not it.get("character", True):  # 7D scenery/food: the LoRA must be absent and the model unpatched
+            if n or sent.get("7", {}).get("inputs", {}).get("model") != ["1", 0]: probs.append("LoRA not bypassed")
+            continue
         if n.get("class_type") != cls: probs.append(f"node {nid} {n.get('class_type')} != {cls}")
         for k, v in want.items():
             if n.get("inputs", {}).get(k) != v: probs.append(f"{cls}.{k}={n.get('inputs', {}).get(k)!r} want {v!r}")
@@ -76,11 +80,12 @@ for r in rows:
         im = Image.open(img)
         if im.size != (W, H): probs.append(f"size {im.size}")
         if max(ImageStat.Stat(im.convert("L")).stddev) < 3: probs.append("blank")
-        face = (crop(img, it["id"], 1) or [None])[0]
-        cnt = crop(img, it["id"], 8); nfaces = len(cnt) if cnt is not None else None
+        if it.get("character", True):
+            face = (crop(img, it["id"], 1) or [None])[0]
+            cnt = crop(img, it["id"], 8); nfaces = len(cnt) if cnt is not None else None
     else:
         probs.append("output missing")
-    if not face: probs.append("no face crop")
+    if not face and it.get("character", True) and not a.allow_no_face: probs.append("no face crop")
     m = {"n": it["n"], "id": it["id"], "title": it["title"], "seed": it["seed"], "prompt": it["prompt"], "image": str(img) if img else None,
          "sha256": sha(img) if img and img.exists() else None, "seconds": r.get("seconds"), "face": face, "faces_detected": nfaces,
          "advisory": "more than one face detected" if (nfaces or 0) > 1 else "", "problems": probs}

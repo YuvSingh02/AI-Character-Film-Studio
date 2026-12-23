@@ -73,7 +73,7 @@ with sync_playwright() as p:
         imgs = [im for o in h.get("outputs", {}).values() for im in o.get("images", []) if im.get("type") == "output"]
         rec = {"file": it["file"], "step": it["step"], "prompt_id": it["prompt_id"], "seed": it["seed"], "comfy_prompt": pid,
                "status": st, "seconds": round(time.time() - t0, 1), "outputs": imgs,
-               "lora_sent": body["prompt"]["28"]["inputs"].get("lora_name"), "seed_sent": body["prompt"]["7"]["inputs"].get("seed")}
+               "lora_sent": body["prompt"].get("28", {}).get("inputs", {}).get("lora_name"), "seed_sent": body["prompt"]["7"]["inputs"].get("seed")}
         res.write(json.dumps(rec) + "\n"); res.flush()
         say(name, st, rec["seconds"], "s")
         if st != "success":

@@ -8,6 +8,7 @@ Starts from workflows/original/260713_MICKMUMPITZ_KREA-2-IMG_1-0.json (sha256 ch
   #7  KSampler             seed, control       -> 71001..71020, fixed (10 steps / cfg 1 / er_sde / simple = Mick's, asserted)
   #20 SaveImage            filename_prefix     -> phase7a/<id>_s<seed>
 A structural diff asserts that nothing else differs. Writes plan.json for run_ui_batch.py.
+7D: an image with "character": false also gets #28 mode 4 (LoRA bypassed), and "pilot": true images go to plan_pilot.json.
 7B reuse: --config configs/phase7b_instagram_prompts.json --tag phase7b (per-image width/height; same 8 fields)."""
 import argparse, copy, hashlib, json, pathlib
 
@@ -46,10 +47,17 @@ for it in cfg["images"]:
     N[6]["widgets_values"][0], N[6]["widgets_values"][1] = it.get("width", cfg["width"]), it.get("height", cfg["height"])  # 7B: per-image portrait/landscape
     N[7]["widgets_values"][0], N[7]["widgets_values"][1] = it["seed"], "fixed"
     prefix = f"{a.tag}/{it['id']}_s{it['seed']}"; N[20]["widgets_values"][0] = prefix
-    d = set(diff(orig, w)); assert d <= allowed, sorted(d - allowed)
+    lora_on = it.get("character", True)
+    if not lora_on:
+        N[28]["mode"] = 4  # bypass: UNET goes straight to the KSampler
+    ok = allowed if lora_on else allowed | {f"/nodes/{idx[28]}/mode"}
+    d = set(diff(orig, w)); assert d <= ok, sorted(d - ok)
     f = out / f"{a.tag.replace('phase', '')}_{it['id']}.json"; f.write_text(json.dumps(w, indent=2))
-    plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": it["id"], "seed": it["seed"], "prefix": prefix, "changed": sorted(d)})
+    plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": it["id"], "seed": it["seed"], "prefix": prefix, "changed": sorted(d), "pilot": it.get("pilot", False)})
 (out / "plan.json").write_text(json.dumps(plan, indent=1))
 (out / "plan_01.json").write_text(json.dumps(plan[:1], indent=1))
 (out / "plan_rest.json").write_text(json.dumps(plan[1:], indent=1))
+if any(p["pilot"] for p in plan):
+    (out / "plan_pilot.json").write_text(json.dumps([p for p in plan if p["pilot"]], indent=1))
+    (out / "plan_batch.json").write_text(json.dumps([p for p in plan if not p["pilot"]], indent=1))
 print(f"WORKFLOWS_{a.tag.replace('phase', '').upper()}_OK", len(plan), "changed fields per file:", len(plan[0]["changed"]))
