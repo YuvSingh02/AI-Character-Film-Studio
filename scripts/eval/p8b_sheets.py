@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Phase 8B QC sheets (no image is modified). Inputs: the 14 outputs + face crops from p7a_post.py (metadata.json),
-the master F05 and two approved Phase 7D references (01Aa full-length cover, 03Bb beach walk) with their face crops.
+the master F05 and two approved Phase 7D references (01Ab full-length cover, 03Bb beach walk) with their face crops.
 Writes to --out: contact_sheet.jpg (numbered 1-14, row a / row b by scene), faces_vs_F05.jpg (per scene: F05 master |
-7D 01Aa face | candidate a | candidate b), fullbody.jpg (7D full-body references + all 14 at the same height),
+7D 01Ab face | candidate a | candidate b), fullbody.jpg (7D full-body references + all 14 at the same height),
 review/<id>.jpg (each candidate beside the master face and its own face crop)."""
 import argparse, json
 from pathlib import Path
@@ -35,14 +35,14 @@ for it in imgs:
 sh.save(O / "contact_sheet.jpg", quality=92)
 # 2 faces vs F05
 fs = 256; fr = Image.new("RGB", (4 * fs, 7 * fs), (12, 12, 12))
-m_face = rp(MD.get("master_face")) or MASTER; r_face = REF / "faces/01Aa_00001_.png"
+m_face = rp(MD.get("master_face")) or MASTER; r_face = REF / "faces/01Ab_00001_.png"
 for s in range(7):
     sid = f"{s + 1:02d}"
-    for j, (p, t) in enumerate([(m_face, "F05 master"), (r_face, "7D 01Aa"), (face(sid + "a"), f"{num[sid + 'a']}. {sid}a"), (face(sid + "b"), f"{num[sid + 'b']}. {sid}b")]):
+    for j, (p, t) in enumerate([(m_face, "F05 master"), (r_face, "7D 01Ab"), (face(sid + "a"), f"{num[sid + 'a']}. {sid}a"), (face(sid + "b"), f"{num[sid + 'b']}. {sid}b")]):
         fr.paste(lab(fit(p, fs, fs), t, 16), (j * fs, s * fs))
 fr.save(O / "faces_vs_F05.jpg", quality=92)
 # 3 full body at equal height
-H = 640; refs = [(REF / "images/01Aa_s74001_00001_.png", "7D 01Aa ref"), (REF / "images/03Bb_s74018_00001_.png", "7D 03Bb ref")]
+H = 640; refs = [(REF / "images/01Ab_s74002_00001_.png", "7D 01Ab ref"), (REF / "images/03Bb_s74018_00001_.png", "7D 03Bb ref")]
 rw = 498; fb = Image.new("RGB", (rw + 7 * 360, 2 * H), (12, 12, 12))
 for r, (p, t) in enumerate(refs): fb.paste(lab(fit(p, rw, H), t), (0, r * H))
 for it in imgs:
