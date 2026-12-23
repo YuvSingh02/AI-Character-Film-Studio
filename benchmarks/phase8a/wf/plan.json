@@ -1,0 +1,113 @@
+[
+ {
+  "file": "/workspace/acfs/benchmarks/phase8a/wf/8a_P1_portrait_A_fp16.json",
+  "id": "P1_portrait",
+  "variant": "A",
+  "precision": "fp16",
+  "seed": 81001,
+  "changes": [
+   "main#97 image",
+   "sg#93 text",
+   "sg#98 720x1280",
+   "sg#95/#96 unet fp16|fp8",
+   "sg#86 seed",
+   "sg#86 seed fixed",
+   "sg#89 negative",
+   "sg#101,#102 bypass",
+   "main#108 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8a/wf/8a_P1_portrait_B_fp16.json",
+  "id": "P1_portrait",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 81001,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8a/wf/8a_P2_lifestyle_A_fp16.json",
+  "id": "P2_lifestyle",
+  "variant": "A",
+  "precision": "fp16",
+  "seed": 81002,
+  "changes": [
+   "main#97 image",
+   "sg#93 text",
+   "sg#98 720x1280",
+   "sg#95/#96 unet fp16|fp8",
+   "sg#86 seed",
+   "sg#86 seed fixed",
+   "sg#89 negative",
+   "sg#101,#102 bypass",
+   "main#108 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8a/wf/8a_P2_lifestyle_B_fp16.json",
+  "id": "P2_lifestyle",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 81002,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8a/wf/8a_P3_cinematic_A_fp16.json",
+  "id": "P3_cinematic",
+  "variant": "A",
+  "precision": "fp16",
+  "seed": 81003,
+  "changes": [
+   "main#97 image",
+   "sg#93 text",
+   "sg#98 720x1280",
+   "sg#95/#96 unet fp16|fp8",
+   "sg#86 seed",
+   "sg#86 seed fixed",
+   "sg#89 negative",
+   "sg#101,#102 bypass",
+   "main#108 prefix"
+  ]
+ },
+ {
+  "file": "/workspace/acfs/benchmarks/phase8a/wf/8a_P3_cinematic_B_fp16.json",
+  "id": "P3_cinematic",
+  "variant": "B",
+  "precision": "fp16",
+  "seed": 81003,
+  "changes": [
+   "-#5 EmptyHunyuanLatentVideo",
+   "+#300 LoadImage",
+   "+#301 WanImageToVideo 720x1280x81",
+   "links: cond via #301, latent #301->#168",
+   "#106/#104 I2V models",
+   "#136/#135 LoRA list (char off, lightx2v I2V, Lenovo/Stock off, paths /)",
+   "#3 prompt+Instareal",
+   "#4 negative",
+   "#197 seed fixed",
+   "#194 prefix"
+  ]
+ }
+]

@@ -44,3 +44,12 @@ Recommended instance disk: ≥ 150 GB for Phases 1–7, ≥ 300 GB if Wan traini
 
 | Phase | Items generated | Accepted | Acceptance rate | GPU-seconds / item | Cost / accepted item |
 |---|---|---|---|---|---|
+
+## Phase 8A (I2V) — planned, not yet spent
+| Item | Size / time | Status |
+|---|---|---|
+| WAN 2.2 I2V FP16 experts + umt5 fp8 TE + VAE | 64.15 GB | awaiting approval |
+| Copy B extras (lightx2v I2V rank32, Instareal ×2) | 1.60 GB | awaiting approval |
+| Pilot P1 A + B | ≈ 0.75–1.1 GPU-h (estimate) | awaiting approval |
+| P2 + P3 | ≈ 0.5–3 GPU-h depending on variant(s) (estimate) | awaiting approval |
+Preparation itself (software restore, metadata, editor checks): GPU idle, well under 1 h of instance time.

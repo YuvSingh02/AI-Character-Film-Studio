@@ -1,0 +1,119 @@
+[
+ {
+  "workflow": "8a_P1_portrait_A_fp16.json",
+  "nodes_sent": 30,
+  "missing_node_types": [],
+  "missing_model_files": [
+   "clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_high_noise_14B_fp16.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_low_noise_14B_fp16.safetensors' not in combo",
+   "vae_name='wan_2.1_vae.safetensors' not in combo"
+  ],
+  "other_problems": [],
+  "load_image": [
+   "acfs8a_P1_portrait_start_720x1280.png"
+  ],
+  "enabled_power_loras": [],
+  "toasts": []
+ },
+ {
+  "workflow": "8a_P1_portrait_B_fp16.json",
+  "nodes_sent": 17,
+  "missing_node_types": [],
+  "missing_model_files": [
+   "clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_high_noise_14B_fp16.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_low_noise_14B_fp16.safetensors' not in combo",
+   "vae_name='wan_2.1_vae.safetensors' not in combo"
+  ],
+  "other_problems": [],
+  "load_image": [
+   "acfs8a_P1_portrait_start_720x1280.png"
+  ],
+  "enabled_power_loras": [
+   "wan/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors",
+   "wan/Instareal_low.safetensors",
+   "wan/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors",
+   "wan/Instareal_high.safetensors"
+  ],
+  "toasts": []
+ },
+ {
+  "workflow": "8a_P2_lifestyle_A_fp16.json",
+  "nodes_sent": 30,
+  "missing_node_types": [],
+  "missing_model_files": [
+   "clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_high_noise_14B_fp16.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_low_noise_14B_fp16.safetensors' not in combo",
+   "vae_name='wan_2.1_vae.safetensors' not in combo"
+  ],
+  "other_problems": [],
+  "load_image": [
+   "acfs8a_P2_lifestyle_start_720x1280.png"
+  ],
+  "enabled_power_loras": [],
+  "toasts": []
+ },
+ {
+  "workflow": "8a_P2_lifestyle_B_fp16.json",
+  "nodes_sent": 17,
+  "missing_node_types": [],
+  "missing_model_files": [
+   "clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_high_noise_14B_fp16.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_low_noise_14B_fp16.safetensors' not in combo",
+   "vae_name='wan_2.1_vae.safetensors' not in combo"
+  ],
+  "other_problems": [],
+  "load_image": [
+   "acfs8a_P2_lifestyle_start_720x1280.png"
+  ],
+  "enabled_power_loras": [
+   "wan/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors",
+   "wan/Instareal_low.safetensors",
+   "wan/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors",
+   "wan/Instareal_high.safetensors"
+  ],
+  "toasts": []
+ },
+ {
+  "workflow": "8a_P3_cinematic_A_fp16.json",
+  "nodes_sent": 30,
+  "missing_node_types": [],
+  "missing_model_files": [
+   "clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_high_noise_14B_fp16.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_low_noise_14B_fp16.safetensors' not in combo",
+   "vae_name='wan_2.1_vae.safetensors' not in combo"
+  ],
+  "other_problems": [],
+  "load_image": [
+   "acfs8a_P3_cinematic_start_720x1280.png"
+  ],
+  "enabled_power_loras": [],
+  "toasts": []
+ },
+ {
+  "workflow": "8a_P3_cinematic_B_fp16.json",
+  "nodes_sent": 17,
+  "missing_node_types": [],
+  "missing_model_files": [
+   "clip_name='umt5_xxl_fp8_e4m3fn_scaled.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_high_noise_14B_fp16.safetensors' not in combo",
+   "unet_name='wan/wan2.2_i2v_low_noise_14B_fp16.safetensors' not in combo",
+   "vae_name='wan_2.1_vae.safetensors' not in combo"
+  ],
+  "other_problems": [],
+  "load_image": [
+   "acfs8a_P3_cinematic_start_720x1280.png"
+  ],
+  "enabled_power_loras": [
+   "wan/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors",
+   "wan/Instareal_low.safetensors",
+   "wan/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors",
+   "wan/Instareal_high.safetensors"
+  ],
+  "toasts": []
+ }
+]

@@ -1,0 +1,2 @@
+P8A_PREFLIGHT_OK (only model files missing, as expected) — box 67571204, 2026-12-23, real editor graphToPrompt, nothing queued.
+Per-workflow editor prompts + screenshots: private HF eval/phase8a_i2v_prep/preflight/.

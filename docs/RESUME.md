@@ -1,4 +1,9 @@
-# Where to resume — after Phase 7D
+# Where to resume — Phase 8A (I2V) preparation done, awaiting approval
+
+> **2026-12-23 — Phase 8A prep** on instance 67571204 (RTX 6000 Ada 48 GB). Software only (`scripts/setup/restore_phase8.sh`); the working copies and editor preflight are OK. **No WAN weights downloaded, nothing generated.** Report: `docs/phase8a_i2v_preparation.md`. Private HF: `eval/phase8a_i2v_prep/` (start images, crop previews, editor evidence). **Instance NOT destroyed.**
+>
+> **Resume after approval:** `bash scripts/setup/restore_phase8.sh` (new box only), `python3 scripts/video/p8_prepare_sources.py --src <phase7d images> --out benchmarks/phase8a/sources` (or fetch from HF), `/venv/main/bin/python scripts/setup/fetch_phase8a_models.py --execute`, then `bash scripts/video/run_phase8a.sh pilot A,B`.
+
 
 > **2026-12-23 — Phase 7D done** on instance 67498791 (RTX 5060 Ti 16 GB): 10 Instagram carousels, 68 images, a selected image for all 38 shots, identity 59/60 PASS by eye. See `benchmarks/phase7d/README.md`. Private HF: `eval/phase7d_instagram_ckpt1000/`. **Instance NOT destroyed.** Nothing was published.
 >

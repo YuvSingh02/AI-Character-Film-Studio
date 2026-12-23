@@ -1,0 +1,44 @@
+[
+ {
+  "id": "P1_portrait",
+  "source_sha256": "2bb862285b6cfd3ab06ded39e2753e7eef0585a8770cbf5d3d9fd40eb66a2581",
+  "crop": [
+   0,
+   0,
+   648,
+   1152
+  ],
+  "kept_width_pct": 72.3,
+  "scale": 1.1111,
+  "start": "P1_portrait_start_720x1280.png",
+  "start_sha256": "e839e9e6df6af051980e12d677d2ca608cf24b2c52131dd6ace63c0bd31e0041"
+ },
+ {
+  "id": "P2_lifestyle",
+  "source_sha256": "c2f6c2c042d23fc1bc365fc34835a2cdb402f2e74eb027c4657a934e4b9d200b",
+  "crop": [
+   124,
+   0,
+   772,
+   1152
+  ],
+  "kept_width_pct": 72.3,
+  "scale": 1.1111,
+  "start": "P2_lifestyle_start_720x1280.png",
+  "start_sha256": "2747702aee62e25b22abde41e18bfa5b3b4c0ec642769d6ce4aecca81894bc90"
+ },
+ {
+  "id": "P3_cinematic",
+  "source_sha256": "5eab3475abc19dc6a4da7cbed7213599f6fddbf39a81849a7e6c7a9fbf1a30da",
+  "crop": [
+   168,
+   0,
+   816,
+   1152
+  ],
+  "kept_width_pct": 72.3,
+  "scale": 1.1111,
+  "start": "P3_cinematic_start_720x1280.png",
+  "start_sha256": "c934ae1c2981b87a5cdd3edaab9ef5f42985aa894679494991da5a1c7286d11e"
+ }
+]

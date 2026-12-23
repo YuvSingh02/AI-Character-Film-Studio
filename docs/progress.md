@@ -244,3 +244,8 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 **GPU usage:** 0 h. **Download costs:** 0 GB of model weights (code repos cloned to a scratch sandbox for reading only).
 
 **Next proposed action:** owner reviews `docs/dependency-audit.md` §9 decisions, then Phase 1 (environment setup on RTX 6000 Ada, code only, no weights).
+
+## Phase 8A — I2V preparation (2026-12-23, instance 67571204, RTX 6000 Ada 48 GB)
+- Done: the software restore (`restore_phase8.sh`); the I2V audit (Mick's WAN workflow is T2V; the official version-matched I2V template was copied unchanged).
+- Done: two working copies (A official, B Mick-style) × 3 Phase 7D sources, cropped to 9:16 without stretching; editor preflight OK, with only the 4 not-yet-downloaded model files missing.
+- Report: `docs/phase8a_i2v_preparation.md`. **No weights downloaded, nothing generated. Waiting for owner approval.**
