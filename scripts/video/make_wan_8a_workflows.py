@@ -101,7 +101,7 @@ def build_B(p, start):
 
 out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True); plan = []
 for p in cfg["pilots"]:
-    start = f"acfs/{p['id']}_start_720x1280.png"
+    start = f"acfs8a_{p['id']}_start_720x1280.png"  # LoadImage lists only top-level input files
     for v in a.variants.split(","):
         w, ch = (build_A if v == "A" else build_B)(p, start)
         f = out / f"8a_{p['id']}_{v}_{a.precision}.json"; f.write_text(json.dumps(w, indent=1, ensure_ascii=False))

@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Phase 8A preflight (no queue, no download): copies the start images to ComfyUI/input/acfs, checks every node type of
+"""Phase 8A preflight (no queue, no download): copies the start images to ComfyUI/input/acfs8a_*, checks every node type of
 every working copy exists on the server, runs the real editor's graphToPrompt for each (editor_prompt_check.py) and splits
 the result into MISSING MODEL FILES (expected before the approved download) and REAL PROBLEMS. Prints P8A_PREFLIGHT_OK."""
 import json, shutil, subprocess, sys, urllib.request
 from pathlib import Path
 R = Path("/workspace/acfs"); C = Path("/workspace/acfs-env/ComfyUI"); E = R / "benchmarks/phase8a/preflight"; E.mkdir(parents=True, exist_ok=True)
 info = json.load(urllib.request.urlopen("http://127.0.0.1:8388/object_info"))
-(C / "input/acfs").mkdir(parents=True, exist_ok=True)
-for p in (R / "benchmarks/phase8a/sources").glob("*_start_720x1280.png"): shutil.copy(p, C / "input/acfs" / p.name)
+for p in (R / "benchmarks/phase8a/sources").glob("*_start_720x1280.png"): shutil.copy(p, C / "input" / ("acfs8a_" + p.name))  # LoadImage lists top level only
 plan = json.load(open(R / "benchmarks/phase8a/wf/plan.json")); rep = []; real = 0
 MODEL_KEYS = ("unet_name", "lora_name", "clip_name", "vae_name")
 for x in plan:
@@ -22,7 +21,7 @@ for x in plan:
     other = [p for p in chk["problems"] if p not in models]
     li = [v["inputs"].get("image") for v in sent.values() if v["class_type"] == "LoadImage"]
     rgl = [e["lora"] for v in sent.values() if v["class_type"].startswith("Power Lora Loader") for k, e in v["inputs"].items() if isinstance(e, dict) and e.get("on")]
-    real += len(miss_types) + len(other) + (0 if li == [f"acfs/{x['id']}_start_720x1280.png"] else 1)
+    real += len(miss_types) + len(other) + (0 if li == [f"acfs8a_{x['id']}_start_720x1280.png"] else 1)
     rep.append(dict(workflow=Path(x["file"]).name, nodes_sent=len(sent), missing_node_types=miss_types, missing_model_files=sorted({p[2] for p in models}),
                     other_problems=other, load_image=li, enabled_power_loras=rgl, toasts=chk.get("toasts", [])))
     print(Path(x["file"]).name, "nodes", len(sent), "missing_types", miss_types, "models_missing", len(models), "other", other, "image", li)
