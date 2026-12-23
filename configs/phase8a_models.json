@@ -1,0 +1,18 @@
+{
+ "note": "Exact files for Phase 8A. sizes and sha256 from the live HF metadata on 2026-12-23 (benchmarks/phase8a/model_metadata.json). Destinations under ComfyUI/models/. NOT downloaded until owner approval.",
+ "sets": {
+  "core_fp16": [
+   {"repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged", "file": "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp16.safetensors", "bytes": 28577914792, "sha256": "c21c21efa368d529a982a7d89dd11d86608b5937cae9a125d0ffe5491918a100", "dest": "diffusion_models/wan"},
+   {"repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged", "file": "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp16.safetensors", "bytes": 28577914792, "sha256": "edb89340c8a6fbf1a70e76a839ae01eaf7d289f05ea1ebd6b1a3fc6f533826e9", "dest": "diffusion_models/wan"}],
+  "core_fp8": [
+   {"repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged", "file": "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors", "bytes": 14294742832, "sha256": "6122e79d55e0f235698d11d657f3b196c5273c830da00b2b013c5a048d5e6a42", "dest": "diffusion_models/wan"},
+   {"repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged", "file": "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors", "bytes": 14294742832, "sha256": "5471a457b6ac404202a5fbe6c11595a3d5641fc766b00f38763f72303fffc21e", "dest": "diffusion_models/wan"}],
+  "shared": [
+   {"repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged", "file": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors", "bytes": 6735906897, "sha256": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68", "dest": "text_encoders"},
+   {"repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged", "file": "split_files/vae/wan_2.1_vae.safetensors", "bytes": 253815318, "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b", "dest": "vae"}],
+  "mick_style_loras": [
+   {"repo": "Kijai/WanVideo_comfy", "file": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors", "bytes": 373424368, "sha256": "f501375c1a4e3453", "sha256_prefix_only": true, "dest": "loras/wan"},
+   {"repo": "Instara/instareal-wan-2.2", "file": "Instareal_high.safetensors", "bytes": 613556360, "sha256": "e4965262af3a6cdd", "sha256_prefix_only": true, "dest": "loras/wan"},
+   {"repo": "Instara/instareal-wan-2.2", "file": "Instareal_low.safetensors", "bytes": 613556320, "sha256": "ae71316789b10b0d", "sha256_prefix_only": true, "dest": "loras/wan"}]
+ }
+}
