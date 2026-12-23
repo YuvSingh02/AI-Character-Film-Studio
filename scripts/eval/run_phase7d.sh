@@ -52,6 +52,7 @@ post)
 backup)
   S=/workspace/p7d_stage; rm -rf "$S"; mkdir -p "$S"
   cp -al "$COMFY/output/phase7d" "$S/images"; cp -al "$COMFY/output/phase7d_faces" "$S/faces"; cp -a "$P" "$S/evidence"
+  [ -d /workspace/p7d_out/approved ] && cp -al /workspace/p7d_out/approved /workspace/p7d_out/sheets /workspace/p7d_out/candidates "$S/"
   "$PY" scripts/backup/hf_push_verify.py "$S:eval/phase7d_instagram_ckpt1000" | tail -3 | tee -a "$E/run_phase7d.log";;
 *) echo "usage: run_phase7d.sh pilot|batch|post|backup"; exit 2;;
 esac

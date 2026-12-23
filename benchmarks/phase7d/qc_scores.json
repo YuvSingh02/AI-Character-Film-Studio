@@ -1,0 +1,2095 @@
+{
+ "reviewer": "Claude, by eye: each full photograph at about half size plus the face crop next to the F05 master. No face-recognition score.",
+ "rule": "PASS = fine, REVIEW = usable with the noted deviation, FAIL = not usable. 'anatomy' covers pose, framing and anatomy.",
+ "images": {
+  "01Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "01Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "01Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "fake lettering on the boots"
+   ],
+   "anatomy": [
+    "REVIEW",
+    "both hands on the cup, wider than waist-up"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "boots differ from 01A"
+   ]
+  },
+  "01Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "both hands on the cup instead of one on the railing, wider than waist-up"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "01Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "looks to the side, not back at the camera"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "01Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "fake lettering on the boot"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "boots differ from 01A"
+   ]
+  },
+  "01D": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "02Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "02Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "02Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "FAIL",
+    "friend has the same curls and ivory sweater and reads as a second F05"
+   ],
+   "continuity": [
+    "REVIEW",
+    "clone-like friend"
+   ]
+  },
+  "02Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "REVIEW",
+    "friend, seen from behind, has the same curls and a similar sweater"
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "02C": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "high angle rather than fully overhead"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "02Da": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "unreadable awning lettering"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "02Db": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "fake awning lettering"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "03Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "arms at her sides, elbows not lifted to move her hair"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "03Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "arms at her sides, elbows not lifted to move her hair"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "03Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "03Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "03Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "03Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "03D": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "04Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "crouching rather than standing"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "04Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "raised back leg looks slightly unbalanced"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "04Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "feet cropped at the frame edge"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "04Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "04Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "mixed bouquet, 04A and 04B have daisies only"
+   ]
+  },
+  "04Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "mixed bouquet, 04A and 04B have daisies only"
+   ]
+  },
+  "05Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "lamp-lit, no visible direct flash"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "short sleeves, 05C has three-quarter sleeves"
+   ]
+  },
+  "05Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "V-neck, 05B and 05C have a round neck"
+   ]
+  },
+  "05Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "only weak flash look"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "short sleeves, 05C has three-quarter sleeves"
+   ]
+  },
+  "05Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "only weak flash look"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "05Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "05Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "long cuffed sleeves"
+   ]
+  },
+  "05D": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "06Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "front foot cropped, full outfit was requested"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "06Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "feet cropped"
+   ],
+   "realism": [
+    "REVIEW",
+    "fake logo on the door"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "06Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "unreadable wall plaque"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "06Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "unreadable wall sign"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "06Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "06Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "FAIL",
+    "extra leg and foot under the table"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "06D": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "07Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "triangle bikini top, 07B and 07C have a scoop top"
+   ]
+  },
+  "07Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "wrap-front top, 07B and 07C have a scoop top"
+   ]
+  },
+  "07Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "dark red fingertips on the lowered hand"
+   ],
+   "realism": [
+    "REVIEW",
+    "phone maker's logo visible"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "07Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "REVIEW",
+    "phone maker's logo visible"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "07Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "REVIEW",
+    "dark patch on the shoulder"
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "curls not wet, water line not visible"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "07Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "curls not wet, water line not visible"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "07D": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "08Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "friend's hair is wavy, not straight"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "08Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "friend's hair is wavy, not straight"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "08Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "sleeve on the other arm than in 08A"
+   ]
+  },
+  "08Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "extra strap on the bare shoulder"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "08Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "two sleeves, friend cropped"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "top differs from 08A"
+   ]
+  },
+  "08Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "REVIEW",
+    "friend's hair is wavy, not straight"
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "sleeve on the other arm than in 08A"
+   ]
+  },
+  "08D": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "side angle rather than looking down"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "09Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "FAIL",
+    "two extra copies of her at the frame edges"
+   ],
+   "realism": [
+    "FAIL",
+    "impossible reflections"
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "09Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "one knee raised, not requested"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "09Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "REVIEW",
+    "ankle boots, 09A and 09C have tall boots"
+   ]
+  },
+  "09Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "09Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "09Cb": {
+   "identity": [
+    "REVIEW",
+    "looks older than F05"
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "10Aa": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "10Ab": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "10Ba": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "REVIEW",
+    "strawberry held low and partly hidden"
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "10Bb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "10Ca": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "10Cb": {
+   "identity": [
+    "PASS",
+    ""
+   ],
+   "body": [
+    "PASS",
+    ""
+   ],
+   "clothing": [
+    "PASS",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  },
+  "10D": {
+   "identity": [
+    "NA",
+    ""
+   ],
+   "body": [
+    "NA",
+    ""
+   ],
+   "clothing": [
+    "NA",
+    ""
+   ],
+   "anatomy": [
+    "PASS",
+    ""
+   ],
+   "realism": [
+    "PASS",
+    ""
+   ],
+   "instagram": [
+    "PASS",
+    ""
+   ],
+   "continuity": [
+    "PASS",
+    ""
+   ]
+  }
+ },
+ "selected": {
+  "01A": "01Ab",
+  "01B": "01Bb",
+  "01C": "01Ca",
+  "01D": "01D",
+  "02A": "02Ab",
+  "02B": "02Bb",
+  "02C": "02C",
+  "02D": "02Da",
+  "03A": "03Ab",
+  "03B": "03Bb",
+  "03C": "03Cb",
+  "03D": "03D",
+  "04A": "04Aa",
+  "04B": "04Bb",
+  "04C": "04Ca",
+  "05A": "05Ab",
+  "05B": "05Bb",
+  "05C": "05Ca",
+  "05D": "05D",
+  "06A": "06Aa",
+  "06B": "06Bb",
+  "06C": "06Ca",
+  "06D": "06D",
+  "07A": "07Ab",
+  "07B": "07Bb",
+  "07C": "07Cb",
+  "07D": "07D",
+  "08A": "08Aa",
+  "08B": "08Bb",
+  "08C": "08Cb",
+  "08D": "08D",
+  "09A": "09Ab",
+  "09B": "09Bb",
+  "09C": "09Ca",
+  "10A": "10Ab",
+  "10B": "10Bb",
+  "10C": "10Cb",
+  "10D": "10D"
+ },
+ "regenerate": {
+  "02B": "usable, but the friend looks like a second F05: describe her with different hair and clothes",
+  "03A": "usable cover, but the requested pose (elbows lifted, moving her curls) is missing in both seeds",
+  "06A": "usable cover, but the feet are cropped in both seeds; the full outfit was requested",
+  "04C": "usable, but the bouquet is mixed flowers; ask for white daisies only"
+ },
+ "face_index": {
+  "08Cb": 2
+ }
+}

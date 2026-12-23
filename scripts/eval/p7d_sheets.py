@@ -46,12 +46,24 @@ for p in posts:
         h = hashlib.sha256(t.read_bytes()).hexdigest(); assert h == m["sha256"]; man[t.relative_to(O / "approved").as_posix()] = h; cells.append((s, t))
     if cells: grid(cells, 4, 448, 576, O / f"sheets/post{int(p)}_final.jpg")
 grid([(f"{int(p)}. {C[p + 'Aa']['post_name'].title()[:28]}", O / f"approved/Post{int(p)}/{p}A_s{M[sel[p + 'A']]['seed']}.png" if sel[p + "A"] else None) for p in posts], 5, 448, 576, O / "sheets/covers_overview.jpg")
-fc = [(s, M[sel[s]]["face"]) for s in shots if sel[s] and C[sel[s]]["character"]]
+def face(i):  # group shots: the largest-face crop can be the friend, face_index picks the crop of F05
+    k = Q.get("face_index", {}).get(i)
+    return str(Path(M[i]["face"]).parent / f"count_{i}_{k:05d}_.png") if k else M[i]["face"]
+fc = [(s, face(sel[s])) for s in shots if sel[s] and C[sel[s]]["character"]]
 grid([("F05 master", meta["master_face"])] + fc, 6, 320, 320, O / "sheets/f05_face_consistency.jpg")
 (O / "approved/SHA256SUMS").write_text("".join(f"{h}  {f}\n" for f, h in man.items())); shutil.copy(O / "approved/SHA256SUMS", P / "approved.sha256")
 L = ["# Phase 7D QC", "", f"Approved: **{len(man)}/38** shots. Regeneration list: **{len(regen)}**.", "", "| Criterion | PASS | REVIEW | FAIL | n/a |", "|---|---|---|---|---|"]
 L += [f"| {c} | " + " | ".join(str(sum(S[i][c][0] == v for i in C)) for v in ("PASS", "REVIEW", "FAIL", "NA")) + " |" for c in CR]
 L += ["", "| Image | Seed | " + " | ".join(CR) + " | Selected |", "|---" * (len(CR) + 3) + "|"] + [f"| {i} | {C[i]['seed']} | " + " | ".join(S[i][c][0] for c in CR) + f" | {'yes' if sel[C[i]['shot']] == i else ''} |" for i in C]
 L += ["", "## Reasons (not PASS)"] + [f"- **{i}**: " + "; ".join(f"{c} {S[i][c][0]}: {S[i][c][1]}" for c in CR if S[i][c][0] in ("REVIEW", "FAIL")) for i in C if any(S[i][c][0] in ("REVIEW", "FAIL") for c in CR)]
-(P / "qc_report.md").write_text("\n".join(L) + "\n"); (P / "regeneration.md").write_text("# Shots requiring regeneration\n\n" + ("\n".join(f"- **{k}**: {v}" for k, v in regen.items()) or "None") + "\n")
+(P / "qc_report.md").write_text("\n".join(L) + "\n"); (P / "regeneration.md").write_text("# Shots requiring regeneration\n\nEvery shot has a selected image; the ones below are usable but worth another try.\n\n" + ("\n".join(f"- **{k}**: {v}" for k, v in regen.items()) or "None") + "\n")
 print("FINAL_OK approved", len(man), "regenerate", len(regen))
+
+import zipfile
+rej = [i for i in C if i not in sel.values()]; z = O / "F05_Instagram_Phase7D.zip"; top = "F05_Instagram_Phase7D"
+with zipfile.ZipFile(z, "w", zipfile.ZIP_STORED) as f:
+    for x in man: f.write(O / "approved" / x, f"{top}/{x}")
+    for i in rej: f.write(M[i]["image"], f"{top}/Not selected/{i}_s{C[i]['seed']}.png")
+    for x in sorted((O / "sheets").glob("*.jpg")): f.write(x, f"{top}/Contact sheets/{x.name}")
+    for x in ("qc_report.md", "regeneration.md", "approved.sha256", "run/metadata.json", "run/results.jsonl", "run/run_phase7d.log", "run/vram.csv"): f.write(P / x, f"{top}/Report/{Path(x).name}")
+print("ZIP_OK", len(man), "approved", len(rej), "not selected", z.stat().st_size, hashlib.sha256(z.read_bytes()).hexdigest())
