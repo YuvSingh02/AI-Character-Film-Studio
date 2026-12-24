@@ -57,90 +57,6 @@
    "pose_strength": null
   },
   {
-   "shot": 3,
-   "aspect": "3:4",
-   "seed": 94003,
-   "width": 960,
-   "height": 1280,
-   "megapixels": 1.23,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A vertical bedroom mirror photo from behind, framed from just above her head to her upper thighs. She stands with her back to the mirror, weight on one leg, and turns her head to the left into clean profile to look down at the screen of a black iPhone held up beside her shoulder in her raised right hand, fingers spread over the back of the phone, long glossy black almond nails. Ivory satin spaghetti-strap camisole with thin adjustable straps, tucked into a high-waisted light-wash denim mini skirt with back pockets and a rolled hem. Her curls fall down her back on the right side, leaving the near shoulder clear. Neutral expression, lips relaxed. A white wardrobe door panel behind her, a lavender grey wall on the right, a colourful patterned blanket on a bed reflected at the far left. Flat soft daylight, cool neutral tones, slightly bright whites. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_03",
-   "n": "P9D_03",
-   "title": "phase 9D shot 03",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
-   "shot": 4,
-   "aspect": "3:4",
-   "seed": 94004,
-   "width": 960,
-   "height": 1280,
-   "megapixels": 1.23,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A tall mirror selfie in a bedroom. She stands facing the mirror with her left knee bent and lifted out to the side, her foot resting on a low stool at frame right, her right leg straight and her hips turned slightly. Oversized black cropped hoodie with long sleeves and black drawstrings, the hem at her lower ribs, worn with fitted heather grey cotton lounge shorts. Her right hand holds a grey iPhone Pro in a clear case vertically in front of the right side of her face, hiding one eye; the other eye looks at the screen, lips relaxed, neutral expression. Her free arm hangs down at her left side. Large white globe vanity bulbs run down the right edge of the mirror; a clothes rail with a denim jacket and black and white garments stands behind her at the right, an unmade white bed at the left, laundry on a light wood floor. Soft daylight, neutral cool white balance. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_04",
-   "n": "P9D_04",
-   "title": "phase 9D shot 04",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
-   "shot": 5,
-   "aspect": "3:4",
-   "seed": 94005,
-   "width": 960,
-   "height": 1280,
-   "megapixels": 1.23,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. An arm's-length front-camera selfie in bed, framed from the top of her head to just below her chest, her extended left arm reaching out of the frame at the lower right. She sits back against a dark carved mahogany bed: a turned wooden bedpost at the left edge and a carved fan-shaped headboard panel behind her right shoulder, a white wall above. Both eyes closed, eyebrows relaxed, head tilted slightly to her left, lips pushed forward in a playful air-kiss pucker. Pale lilac seamless ribbed crop top with a black bra strap showing at the neckline, a fine silver figaro chain necklace. A brown fleece blanket around her waist. Warm frontal indoor light, soft shadows, rosy natural cheeks, slightly warm white balance. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_05",
-   "n": "P9D_05",
-   "title": "phase 9D shot 05",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
-   "shot": 6,
-   "aspect": "3:4",
-   "seed": 94006,
-   "width": 960,
-   "height": 1280,
-   "megapixels": 1.23,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. Shot from the top of an indoor pool staircase, looking steeply down at her as she stands on the grey slate steps one step below the camera, full body from head to feet. She wears white chunky slide sandals on both feet. Leopard print triangle bikini with thin red trim and red string ties at the hips. Her right hand rests on a brushed steel handrail at frame left; her left hand lightly holds the string at her left hip, a thin gold bangle on that wrist. Her head is tilted down to her left, eyes looking down at the steps under her feet, lips closed, calm. Behind her a kidney-shaped blue indoor pool, wood-plank tile decking, a stainless steel cable balustrade along the stairs and glass railings. Diffuse indoor daylight, cool neutral colours, slight wide-angle distortion. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_06",
-   "n": "P9D_06",
-   "title": "phase 9D shot 06",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
    "shot": 7,
    "aspect": "3:4",
    "seed": 94007,
@@ -162,48 +78,6 @@
    "pose_strength": null
   },
   {
-   "shot": 8,
-   "aspect": "3:4",
-   "seed": 94008,
-   "width": 960,
-   "height": 1280,
-   "megapixels": 1.23,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A slightly clockwise tilted bathroom mirror selfie, framed from the top of her head to her upper thighs, a beige marble countertop edge across the bottom of the frame and a chrome tap at the lower right. She stands facing the mirror, hips turned slightly, her left hand resting against her outer thigh. Her right hand holds a cream silicone-case iPhone upright at chest height on the right of the frame, her face fully visible above it. Head tipped slightly toward the phone, eyes looking into the mirror toward the camera, calm neutral expression, lips relaxed. Red triangle string bikini with white piping and white halter ties, matching red bottoms with white string sides. White square ceramic wall tiles with grey grout. Flat overhead bathroom light, neutral white balance. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_08",
-   "n": "P9D_08",
-   "title": "phase 9D shot 08",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
-   "shot": 9,
-   "aspect": "3:4",
-   "seed": 94009,
-   "width": 960,
-   "height": 1280,
-   "megapixels": 1.23,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A low-light front-camera selfie at night while she reclines against a dark wooden bedhead with a cream cushion behind her right shoulder. Her face sits just above the centre of the frame with a large empty dark teal wall above her head; framed from the top of the wall to her chest. Her eyes glance sharply to her left toward the right side of the frame while her head stays facing forward, eyebrows slightly raised, lips pushed out in a playful pout. Fitted opaque pale pink scoop-neck tank top, a fine gold chain necklace with a tiny heart pendant. Red-pink ambient light falls across her face and shoulders, a cool teal glow on the wall, a strong dark vignette with grainy corners, heavy low-light noise. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_09",
-   "n": "P9D_09",
-   "title": "phase 9D shot 09",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
    "shot": 10,
    "aspect": "3:4",
    "seed": 94010,
@@ -215,48 +89,6 @@
    "id": "P9D_10",
    "n": "P9D_10",
    "title": "phase 9D shot 10",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
-   "shot": 11,
-   "aspect": "1:1",
-   "seed": 94011,
-   "width": 1088,
-   "height": 1088,
-   "megapixels": 1.18,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A square waist-height snapshot in an underground parking garage. She stands three-quarters turned away from the camera, her back and left shoulder toward the lens, and turns her head back over her left shoulder to look straight into the camera with a level, unsmiling gaze, chin slightly lowered. Bright yellow cropped halter top with green trim, a green halter neck tie and a thin green stripe down the side; heather grey ribbed fitted leggings. Her left arm hangs relaxed with the hand resting against the side of her thigh. Her curls fall down her back. A low white concrete divider wall at hip height behind her, a parked white car, a pale blue pillar marked P10, grey pipes and red sprinkler lines on the ceiling, fluorescent tube lights. Cool fluorescent light with a slight green tint. Cropped just below the hips. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_11",
-   "n": "P9D_11",
-   "title": "phase 9D shot 11",
-   "arm": "P9D_text",
-   "prompt_style": "9A-B structure, scene rewritten from the reference",
-   "steps": 8,
-   "extra_lora": {
-    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
-    "strength": 0.6
-   },
-   "pose_strength": null
-  },
-  {
-   "shot": 12,
-   "aspect": "1:1",
-   "seed": 94012,
-   "width": 1088,
-   "height": 1088,
-   "megapixels": 1.18,
-   "prompt": "Z3lv4F05, a beautiful fictional 25-year-old adult woman with shoulder-length dark brown naturally curly hair, expressive brown eyes, warm natural complexion, soft youthful facial features, naturally feminine proportions and a defined waist. Preserve her established facial identity and body proportions. Minimal makeup, natural lips, realistic skin texture. A square wide shot from behind at a sandy lakeshore at sunset, framed from her cap to her thighs. She stands just right of centre, small in the frame, facing away toward the low sun over the water, her head turned slightly to the right in profile. Her right hand holds the brim of a white baseball cap; her curls fall from under the cap down her back. Light blue bikini with thin ties. A calm lake with a vertical orange reflection of the sun, low dark hills on the horizon, dry grass and shrubs at the water's edge, trampled sand in a dark foreground. The upper half of the frame is a clear gradient sky from pale blue to orange, with a small green lens flare left of her head. Backlit golden-hour light, glowing edges, dark low-exposure foreground. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos.",
-   "character": true,
-   "id": "P9D_12",
-   "n": "P9D_12",
-   "title": "phase 9D shot 12",
    "arm": "P9D_text",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,

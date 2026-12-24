@@ -68,14 +68,14 @@
    "id": "P9D_03",
    "n": "P9D_03",
    "title": "phase 9D shot 03",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 4,
@@ -89,14 +89,14 @@
    "id": "P9D_04",
    "n": "P9D_04",
    "title": "phase 9D shot 04",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 5,
@@ -110,14 +110,14 @@
    "id": "P9D_05",
    "n": "P9D_05",
    "title": "phase 9D shot 05",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 6,
@@ -131,14 +131,14 @@
    "id": "P9D_06",
    "n": "P9D_06",
    "title": "phase 9D shot 06",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 7,
@@ -173,14 +173,14 @@
    "id": "P9D_08",
    "n": "P9D_08",
    "title": "phase 9D shot 08",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 9,
@@ -194,14 +194,14 @@
    "id": "P9D_09",
    "n": "P9D_09",
    "title": "phase 9D shot 09",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 10,
@@ -236,14 +236,14 @@
    "id": "P9D_11",
    "n": "P9D_11",
    "title": "phase 9D shot 11",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 12,
@@ -257,14 +257,14 @@
    "id": "P9D_12",
    "n": "P9D_12",
    "title": "phase 9D shot 12",
-   "arm": "P9D_text",
+   "arm": "P9D_pose",
    "prompt_style": "9A-B structure, scene rewritten from the reference",
    "steps": 8,
    "extra_lora": {
     "name": "krea/style/krea-smartphone-photo-slider.safetensors",
     "strength": 0.6
    },
-   "pose_strength": null
+   "pose_strength": 0.4
   },
   {
    "shot": 13,

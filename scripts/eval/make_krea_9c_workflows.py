@@ -11,12 +11,14 @@ UP_SHA = "598e468d6106d9c0072c079a5534502e704b4a418a8f7aa1703474f758b24d3d"
 POSE_LORA = "krea/pose/krea2_turbo_openpose_controlnet.safetensors"; EL = "krea/style/krea-smartphone-photo-slider.safetensors"
 ap = argparse.ArgumentParser(); ap.add_argument("--repo", default="."); ap.add_argument("--upstream", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--config", default="configs/phase9b_pilot_prompts.json"); ap.add_argument("--strengths", default="0.4,0.6")
+ap.add_argument("--skel", default="acfs/p9c_pose_ref{ref}.png"); ap.add_argument("--tag", default="phase9c"); ap.add_argument("--idp", default="P9C")
 a = ap.parse_args(); R = pathlib.Path(a.repo)
 raw = (R / ORIG).read_bytes(); assert hashlib.sha256(raw).hexdigest() == ORIG_SHA, "original workflow changed"
 upraw = pathlib.Path(a.upstream).read_bytes(); assert hashlib.sha256(upraw).hexdigest() == UP_SHA, "upstream workflow differs"
 orig = json.loads(raw); up = json.loads(upraw); cfg = json.load(open(R / a.config)); T = {n["type"]: n for n in up["nodes"]}
 k = {n["id"]: n for n in orig["nodes"]}[7]["widgets_values"]; assert (k[2], k[3], k[4], k[5]) == (10, 1, "er_sde", "simple"), k
 assert cfg["lora_strength"] == 0.96
+for it in cfg["images"]: assert it.get("steps", 8) == 8 and it.get("extra_lora", {}).get("strength", 0.6) == 0.6
 def tmpl(t, nid, pos, wv):
     n = copy.deepcopy(T[t]); n["id"] = nid; n["pos"] = pos; n["size"] = [320, 120]; n["widgets_values"] = wv; n["mode"] = 0
     for i in n.get("inputs", []): i["link"] = None
@@ -27,9 +29,9 @@ def build(it, s):
     N[1]["widgets_values"][0] = cfg["unet"]; N[28]["widgets_values"][0] = "krea/" + cfg["lora_file"]; assert N[28]["widgets_values"][1] == 0.96
     N[4]["widgets_values"][0] = it["prompt"]; N[6]["widgets_values"][0], N[6]["widgets_values"][1] = it["width"], it["height"]
     N[7]["widgets_values"][0], N[7]["widgets_values"][1], N[7]["widgets_values"][2] = it["seed"], "fixed", 8
-    tag = f"p{int(round(s * 100)):03d}"; prefix = f"phase9c/P9C_{ref}_s{it['seed']}_{tag}"; N[20]["widgets_values"][0] = prefix
+    tag = f"p{int(round(s * 100)):03d}"; prefix = f"{a.tag}/{a.idp}_{ref}_s{it['seed']}_{tag}"; N[20]["widgets_values"][0] = prefix
     w["nodes"] += [tmpl("Krea2OstrisEditModelPatch", 100, [380, 120], [True]), tmpl("LoraLoaderModelOnly", 101, [380, 820], [POSE_LORA, s]),
-                   tmpl("LoadImage", 102, [140, 960], [f"acfs/p9c_pose_ref{ref}.png", "image"]), tmpl("TextEncodeKrea2OstrisEdit", 103, [580, 640], [it["prompt"]]),
+                   tmpl("LoadImage", 102, [140, 960], [a.skel.format(ref=ref), "image"]), tmpl("TextEncodeKrea2OstrisEdit", 103, [580, 640], [it["prompt"]]),
                    tmpl("FluxKontextMultiReferenceLatentMethod", 104, [820, 640], ["index_timestep_zero"]), tmpl("LoraLoaderModelOnly", 105, [380, 680], [EL, 0.6])]
     N = {n["id"]: n for n in w["nodes"]}; nl = [w["last_link_id"]]
     def unlink(lid):
@@ -50,7 +52,7 @@ for it in cfg["images"]:
             for key in set(n) | set(w2[nid]):
                 if key not in ("inputs", "outputs", "widgets_values"): assert n.get(key) == w2[nid].get(key), (nid, key)
         assert set(w2) - set(o2) == {100, 101, 102, 103, 104, 105}
-        f = out / f"9c_P9C_{ref}_{tag}.json"; f.write_text(json.dumps(w, indent=2))
-        plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": f"P9C_{ref}_{tag}", "seed": it["seed"], "prefix": prefix,
+        f = out / f"{a.tag.replace('phase', '')}_{a.idp}_{ref}_{tag}.json"; f.write_text(json.dumps(w, indent=2))
+        plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": f"{a.idp}_{ref}_{tag}", "seed": it["seed"], "prefix": prefix,
                      "ref": ref, "pose_strength": s, "src_id": it["id"]})
 (out / "plan.json").write_text(json.dumps(plan, indent=1)); print("WORKFLOWS_9C_OK", len(plan))
