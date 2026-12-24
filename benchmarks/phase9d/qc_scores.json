@@ -1,0 +1,132 @@
+{
+ "01": {
+  "mode": "text",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "REVIEW",
+  "camera": "FAIL",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "Prone on the bed with hand at chin, socks, rhinestone pockets, pearl bracelet and floral quilt all present; but shot front-on at eye level, not the close rotated top-down selfie; knuckle under chin, not at the lip"
+ },
+ "02": {
+  "mode": "text",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "REVIEW",
+  "camera": "REVIEW",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "Now face down with knees bent and feet raised (fixed vs 9B/9C); but propped on forearms facing the camera, no hand holding the ankle, cheek not on the mat; camera from the front, not steeply along her body; no red lipstick"
+ },
+ "03": {
+  "mode": "pose",
+  "identity": "REVIEW",
+  "clothing": "PASS",
+  "pose": "PASS",
+  "camera": "PASS",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "Back to the mirror, head in profile looking at the phone, camisole and denim skirt, wardrobe, lavender wall and patterned blanket; face only in profile; phone upright instead of sideways"
+ },
+ "04": {
+  "mode": "pose",
+  "identity": "PASS",
+  "clothing": "REVIEW",
+  "pose": "PASS",
+  "camera": "PASS",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "Knee on the stool, phone hiding one eye, free arm down, vanity bulbs and clothes rail; clothing = hoodie + grey lounge shorts (deliberate deviation from the reference)"
+ },
+ "05": {
+  "mode": "pose",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "PASS",
+  "camera": "PASS",
+  "expression": "FAIL",
+  "realism": "PASS",
+  "note": "Lilac ribbed top, bra straps, silver chain, carved bed and arm out of frame all right; eyes OPEN and no air kiss"
+ },
+ "06": {
+  "mode": "pose",
+  "identity": "REVIEW",
+  "clothing": "PASS",
+  "pose": "PASS",
+  "camera": "PASS",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "FIXED: white sandals on both feet, looking down at the steps, steep overhead view, left hand on the rail, right hand at the hip tie; sandals are strappy platforms rather than plain slides; face mostly downturned"
+ },
+ "07": {
+  "mode": "text",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "FAIL",
+  "camera": "REVIEW",
+  "expression": "REVIEW",
+  "realism": "PASS",
+  "note": "Black ruched bikini, gold flower earring, wet curls, turquoise water, arm to the lens; but she faces the camera instead of angling away, looks sideways rather than down"
+ },
+ "08": {
+  "mode": "pose",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "PASS",
+  "camera": "REVIEW",
+  "expression": "REVIEW",
+  "realism": "PASS",
+  "note": "Red bikini with white piping, cream phone, white tiles, chrome tap, very close match; less tilt; she looks at the phone screen rather than into the mirror"
+ },
+ "09": {
+  "mode": "pose",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "PASS",
+  "camera": "REVIEW",
+  "expression": "REVIEW",
+  "realism": "REVIEW",
+  "note": "Pink tank, heart necklace, teal wall, sideways glance right; but no pout, and the red ambient light, dark vignette and low-light grain are missing (clean, well-exposed image)"
+ },
+ "10": {
+  "mode": "text",
+  "identity": "REVIEW",
+  "clothing": "PASS",
+  "pose": "REVIEW",
+  "camera": "PASS",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "Top-down, asleep, pink tee, leopard pillow, pastel blanket (waist-up crop and plain bedding are deliberate deviations); both arms above the head instead of one; face looks a little older"
+ },
+ "11": {
+  "mode": "pose",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "PASS",
+  "camera": "REVIEW",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "Looks back over her shoulder with a level unsmiling gaze, yellow/green halter top, grey ribbed leggings, P10 pillar, wall, pipes; framed a little wider and lower than the reference"
+ },
+ "12": {
+  "mode": "pose",
+  "identity": "N/A",
+  "clothing": "PASS",
+  "pose": "PASS",
+  "camera": "FAIL",
+  "expression": "PASS",
+  "realism": "PASS",
+  "note": "From behind holding the cap brim, light blue bikini, sunset lake with reflection and green flare; but far closer than the reference (no expansive sky, figure fills the frame); face hidden"
+ },
+ "13": {
+  "mode": "text",
+  "identity": "PASS",
+  "clothing": "PASS",
+  "pose": "REVIEW",
+  "camera": "REVIEW",
+  "expression": "REVIEW",
+  "realism": "PASS",
+  "note": "Now face down on the sand on a diagonal (head upper left, hips lower right) with headphones, lifeguard tower and hut; but she faces the camera instead of turning her back to it, so the over-the-shoulder look is only partial"
+ }
+}
