@@ -263,3 +263,4 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 - 2026-12-24 Phase 9A: realism research + benchmark proposal (offline). `docs/phase9a_realism_research.md`.
 - 2026-12-24 Phase 9A benchmark: 64/64 on RTX 5070 Ti, peak VRAM 15.9/16.3 GB, RAM 12 GB; A8 = A at −15 % time; B more photographic; C more detail at +75 % time. `benchmarks/phase9a/README.md`.
 - 2026-12-24 Phase 9A extended: 40 images. B8 ok; Elusarca 1.0 best phone look; Realism LoRA keys not loaded (PEFT format). `benchmarks/phase9a_ext/README.md`.
+- 2026-12-24 Phase 9A extended-2: 24 images, Elusarca 0.6/0.8/1.0 at 8 steps. 0.6 best balance; 0.8 upper limit; 1.0 too strong. `benchmarks/phase9a_ext2/README.md`.

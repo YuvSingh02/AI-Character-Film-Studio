@@ -58,3 +58,4 @@ Preparation itself (software restore, metadata, editor checks): GPU idle, well u
 | **Phase 8B round 2 + video 2026-12-24** | 6 images ≈ 1.5 GPU-min; 7 clips 7,021.7 s (117 GPU-min, peak 45,911 MiB); instance ≈ 2.4 h (Phase 8B total ≈ 3.1 h) | rate × ≈ 3.1 h |
 | **Phase 9A benchmark 2026-12-24** | RTX 5070 Ti $0.204/h; 64 images in 39 min; instance ≈ 2.2 h | ≈ $0.45 |
 | **Phase 9A extended 2026-12-24** | 40 images in 21 min, peak VRAM 15.9 GB, RAM 27.6 GB; instance ≈ 0.7 h | ≈ $0.15 |
+| **Phase 9A extended-2 2026-12-24** | 24 images in 11 min, peak VRAM 15.9 GB, RAM 27.3 GB; instance ≈ 0.6 h | ≈ $0.12 |

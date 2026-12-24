@@ -1,5 +1,7 @@
 # Where to resume — after Phase 8B (instance 67571204: final backup verified, AUDIT_OK, safe to destroy)
 
+> **2026-12-24 — Phase 9A extended-2 (24 images):** `benchmarks/phase9a_ext2/README.md`. Elusarca 0.6 at 8 steps = best balance (identity/body closest to B8, no artificial texture); 0.8 = upper limit (pitted skin under flash); 1.0 too strong. Private HF `eval/phase9a_ext2_elusarca8/`.
+>
 > **2026-12-24 — Phase 9A extended (40 images):** `benchmarks/phase9a_ext/README.md`. 8 steps confirmed (−12 %); Elusarca slider 1.0 = most phone-authentic but some identity/body drift, 1.5 too strong; **Krea-2-Realism-LoRA did not load** (PEFT keys, 1,056 'lora key not loaded') → untested. Private HF `eval/phase9a_ext_loras/`.
 >
 > **2026-12-24 — Phase 9A benchmark run (A, A8, B, C; 64 images) on RTX 5070 Ti 67700466 ($0.204/h).** Results `benchmarks/phase9a/README.md`: 8 steps = 10 steps visually (−15 % time); photographic prompts (B) clearly more real but face slightly leaner; 2 MP (C) more skin detail, +75 % time, not adopted by default. Private HF `eval/phase9a_realism_bench/`.
