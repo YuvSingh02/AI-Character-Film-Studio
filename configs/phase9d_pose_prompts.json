@@ -1,0 +1,17 @@
+{
+ "checkpoint": 1000,
+ "lora_file": "Z3lv4F05_krea2_v1_000001000.safetensors",
+ "lora_strength": 0.96,
+ "trigger": "Z3lv4F05",
+ "unet": "krea2_turbo_fp8_scaled.safetensors",
+ "width": 1024,
+ "height": 1280,
+ "steps": 10,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "batch_size": 1,
+ "phase": "9D_pose",
+ "budget": 13,
+ "images": []
+}
