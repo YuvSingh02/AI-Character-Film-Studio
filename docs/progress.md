@@ -261,3 +261,4 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 - `restore_phase8b_full.sh --check` → RESTORE_PHASE8B_FULL_OK. A fresh GitHub clone + `fetch_phase8b_data.py` downloaded 29 files into an empty folder; all 33 are sha-verified.
 - Content audit (`audit_instance.py`, WAN files classed official): see `benchmarks/backup-final-audit-67571204/`.
 - 2026-12-24 Phase 9A: realism research + benchmark proposal (offline). `docs/phase9a_realism_research.md`.
+- 2026-12-24 Phase 9A benchmark: 64/64 on RTX 5070 Ti, peak VRAM 15.9/16.3 GB, RAM 12 GB; A8 = A at −15 % time; B more photographic; C more detail at +75 % time. `benchmarks/phase9a/README.md`.
