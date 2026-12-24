@@ -20,6 +20,7 @@
   {
    "id": "A_S1_1",
    "n": "A_S1_1",
+   "title": "arm A shot 1 seed 1",
    "arm": "A",
    "shot": 1,
    "aspect": "4:5",
@@ -35,6 +36,7 @@
   {
    "id": "A_S1_2",
    "n": "A_S1_2",
+   "title": "arm A shot 1 seed 2",
    "arm": "A",
    "shot": 1,
    "aspect": "4:5",
@@ -50,6 +52,7 @@
   {
    "id": "A_S2_1",
    "n": "A_S2_1",
+   "title": "arm A shot 2 seed 1",
    "arm": "A",
    "shot": 2,
    "aspect": "4:5",
@@ -65,6 +68,7 @@
   {
    "id": "A_S2_2",
    "n": "A_S2_2",
+   "title": "arm A shot 2 seed 2",
    "arm": "A",
    "shot": 2,
    "aspect": "4:5",
@@ -80,6 +84,7 @@
   {
    "id": "A_S3_1",
    "n": "A_S3_1",
+   "title": "arm A shot 3 seed 1",
    "arm": "A",
    "shot": 3,
    "aspect": "9:16",
@@ -95,6 +100,7 @@
   {
    "id": "A_S3_2",
    "n": "A_S3_2",
+   "title": "arm A shot 3 seed 2",
    "arm": "A",
    "shot": 3,
    "aspect": "9:16",
@@ -110,6 +116,7 @@
   {
    "id": "A_S4_1",
    "n": "A_S4_1",
+   "title": "arm A shot 4 seed 1",
    "arm": "A",
    "shot": 4,
    "aspect": "9:16",
@@ -125,6 +132,7 @@
   {
    "id": "A_S4_2",
    "n": "A_S4_2",
+   "title": "arm A shot 4 seed 2",
    "arm": "A",
    "shot": 4,
    "aspect": "9:16",
@@ -140,6 +148,7 @@
   {
    "id": "A_S5_1",
    "n": "A_S5_1",
+   "title": "arm A shot 5 seed 1",
    "arm": "A",
    "shot": 5,
    "aspect": "4:5",
@@ -155,6 +164,7 @@
   {
    "id": "A_S5_2",
    "n": "A_S5_2",
+   "title": "arm A shot 5 seed 2",
    "arm": "A",
    "shot": 5,
    "aspect": "4:5",
@@ -170,6 +180,7 @@
   {
    "id": "A_S6_1",
    "n": "A_S6_1",
+   "title": "arm A shot 6 seed 1",
    "arm": "A",
    "shot": 6,
    "aspect": "4:5",
@@ -185,6 +196,7 @@
   {
    "id": "A_S6_2",
    "n": "A_S6_2",
+   "title": "arm A shot 6 seed 2",
    "arm": "A",
    "shot": 6,
    "aspect": "4:5",
@@ -200,6 +212,7 @@
   {
    "id": "A_S7_1",
    "n": "A_S7_1",
+   "title": "arm A shot 7 seed 1",
    "arm": "A",
    "shot": 7,
    "aspect": "4:5",
@@ -215,6 +228,7 @@
   {
    "id": "A_S7_2",
    "n": "A_S7_2",
+   "title": "arm A shot 7 seed 2",
    "arm": "A",
    "shot": 7,
    "aspect": "4:5",
@@ -230,6 +244,7 @@
   {
    "id": "A_S8_1",
    "n": "A_S8_1",
+   "title": "arm A shot 8 seed 1",
    "arm": "A",
    "shot": 8,
    "aspect": "9:16",
@@ -245,6 +260,7 @@
   {
    "id": "A_S8_2",
    "n": "A_S8_2",
+   "title": "arm A shot 8 seed 2",
    "arm": "A",
    "shot": 8,
    "aspect": "9:16",
@@ -260,6 +276,7 @@
   {
    "id": "A8_S1_1",
    "n": "A8_S1_1",
+   "title": "arm A8 shot 1 seed 1",
    "arm": "A8",
    "shot": 1,
    "aspect": "4:5",
@@ -276,6 +293,7 @@
   {
    "id": "A8_S1_2",
    "n": "A8_S1_2",
+   "title": "arm A8 shot 1 seed 2",
    "arm": "A8",
    "shot": 1,
    "aspect": "4:5",
@@ -292,6 +310,7 @@
   {
    "id": "A8_S2_1",
    "n": "A8_S2_1",
+   "title": "arm A8 shot 2 seed 1",
    "arm": "A8",
    "shot": 2,
    "aspect": "4:5",
@@ -308,6 +327,7 @@
   {
    "id": "A8_S2_2",
    "n": "A8_S2_2",
+   "title": "arm A8 shot 2 seed 2",
    "arm": "A8",
    "shot": 2,
    "aspect": "4:5",
@@ -324,6 +344,7 @@
   {
    "id": "A8_S3_1",
    "n": "A8_S3_1",
+   "title": "arm A8 shot 3 seed 1",
    "arm": "A8",
    "shot": 3,
    "aspect": "9:16",
@@ -340,6 +361,7 @@
   {
    "id": "A8_S3_2",
    "n": "A8_S3_2",
+   "title": "arm A8 shot 3 seed 2",
    "arm": "A8",
    "shot": 3,
    "aspect": "9:16",
@@ -356,6 +378,7 @@
   {
    "id": "A8_S4_1",
    "n": "A8_S4_1",
+   "title": "arm A8 shot 4 seed 1",
    "arm": "A8",
    "shot": 4,
    "aspect": "9:16",
@@ -372,6 +395,7 @@
   {
    "id": "A8_S4_2",
    "n": "A8_S4_2",
+   "title": "arm A8 shot 4 seed 2",
    "arm": "A8",
    "shot": 4,
    "aspect": "9:16",
@@ -388,6 +412,7 @@
   {
    "id": "A8_S5_1",
    "n": "A8_S5_1",
+   "title": "arm A8 shot 5 seed 1",
    "arm": "A8",
    "shot": 5,
    "aspect": "4:5",
@@ -404,6 +429,7 @@
   {
    "id": "A8_S5_2",
    "n": "A8_S5_2",
+   "title": "arm A8 shot 5 seed 2",
    "arm": "A8",
    "shot": 5,
    "aspect": "4:5",
@@ -420,6 +446,7 @@
   {
    "id": "A8_S6_1",
    "n": "A8_S6_1",
+   "title": "arm A8 shot 6 seed 1",
    "arm": "A8",
    "shot": 6,
    "aspect": "4:5",
@@ -436,6 +463,7 @@
   {
    "id": "A8_S6_2",
    "n": "A8_S6_2",
+   "title": "arm A8 shot 6 seed 2",
    "arm": "A8",
    "shot": 6,
    "aspect": "4:5",
@@ -452,6 +480,7 @@
   {
    "id": "A8_S7_1",
    "n": "A8_S7_1",
+   "title": "arm A8 shot 7 seed 1",
    "arm": "A8",
    "shot": 7,
    "aspect": "4:5",
@@ -468,6 +497,7 @@
   {
    "id": "A8_S7_2",
    "n": "A8_S7_2",
+   "title": "arm A8 shot 7 seed 2",
    "arm": "A8",
    "shot": 7,
    "aspect": "4:5",
@@ -484,6 +514,7 @@
   {
    "id": "A8_S8_1",
    "n": "A8_S8_1",
+   "title": "arm A8 shot 8 seed 1",
    "arm": "A8",
    "shot": 8,
    "aspect": "9:16",
@@ -500,6 +531,7 @@
   {
    "id": "A8_S8_2",
    "n": "A8_S8_2",
+   "title": "arm A8 shot 8 seed 2",
    "arm": "A8",
    "shot": 8,
    "aspect": "9:16",
@@ -516,6 +548,7 @@
   {
    "id": "B_S1_1",
    "n": "B_S1_1",
+   "title": "arm B shot 1 seed 1",
    "arm": "B",
    "shot": 1,
    "aspect": "4:5",
@@ -531,6 +564,7 @@
   {
    "id": "B_S1_2",
    "n": "B_S1_2",
+   "title": "arm B shot 1 seed 2",
    "arm": "B",
    "shot": 1,
    "aspect": "4:5",
@@ -546,6 +580,7 @@
   {
    "id": "B_S2_1",
    "n": "B_S2_1",
+   "title": "arm B shot 2 seed 1",
    "arm": "B",
    "shot": 2,
    "aspect": "4:5",
@@ -561,6 +596,7 @@
   {
    "id": "B_S2_2",
    "n": "B_S2_2",
+   "title": "arm B shot 2 seed 2",
    "arm": "B",
    "shot": 2,
    "aspect": "4:5",
@@ -576,6 +612,7 @@
   {
    "id": "B_S3_1",
    "n": "B_S3_1",
+   "title": "arm B shot 3 seed 1",
    "arm": "B",
    "shot": 3,
    "aspect": "9:16",
@@ -591,6 +628,7 @@
   {
    "id": "B_S3_2",
    "n": "B_S3_2",
+   "title": "arm B shot 3 seed 2",
    "arm": "B",
    "shot": 3,
    "aspect": "9:16",
@@ -606,6 +644,7 @@
   {
    "id": "B_S4_1",
    "n": "B_S4_1",
+   "title": "arm B shot 4 seed 1",
    "arm": "B",
    "shot": 4,
    "aspect": "9:16",
@@ -621,6 +660,7 @@
   {
    "id": "B_S4_2",
    "n": "B_S4_2",
+   "title": "arm B shot 4 seed 2",
    "arm": "B",
    "shot": 4,
    "aspect": "9:16",
@@ -636,6 +676,7 @@
   {
    "id": "B_S5_1",
    "n": "B_S5_1",
+   "title": "arm B shot 5 seed 1",
    "arm": "B",
    "shot": 5,
    "aspect": "4:5",
@@ -651,6 +692,7 @@
   {
    "id": "B_S5_2",
    "n": "B_S5_2",
+   "title": "arm B shot 5 seed 2",
    "arm": "B",
    "shot": 5,
    "aspect": "4:5",
@@ -666,6 +708,7 @@
   {
    "id": "B_S6_1",
    "n": "B_S6_1",
+   "title": "arm B shot 6 seed 1",
    "arm": "B",
    "shot": 6,
    "aspect": "4:5",
@@ -681,6 +724,7 @@
   {
    "id": "B_S6_2",
    "n": "B_S6_2",
+   "title": "arm B shot 6 seed 2",
    "arm": "B",
    "shot": 6,
    "aspect": "4:5",
@@ -696,6 +740,7 @@
   {
    "id": "B_S7_1",
    "n": "B_S7_1",
+   "title": "arm B shot 7 seed 1",
    "arm": "B",
    "shot": 7,
    "aspect": "4:5",
@@ -711,6 +756,7 @@
   {
    "id": "B_S7_2",
    "n": "B_S7_2",
+   "title": "arm B shot 7 seed 2",
    "arm": "B",
    "shot": 7,
    "aspect": "4:5",
@@ -726,6 +772,7 @@
   {
    "id": "B_S8_1",
    "n": "B_S8_1",
+   "title": "arm B shot 8 seed 1",
    "arm": "B",
    "shot": 8,
    "aspect": "9:16",
@@ -741,6 +788,7 @@
   {
    "id": "B_S8_2",
    "n": "B_S8_2",
+   "title": "arm B shot 8 seed 2",
    "arm": "B",
    "shot": 8,
    "aspect": "9:16",
@@ -756,6 +804,7 @@
   {
    "id": "C_S1_1",
    "n": "C_S1_1",
+   "title": "arm C shot 1 seed 1",
    "arm": "C",
    "shot": 1,
    "aspect": "4:5",
@@ -771,6 +820,7 @@
   {
    "id": "C_S1_2",
    "n": "C_S1_2",
+   "title": "arm C shot 1 seed 2",
    "arm": "C",
    "shot": 1,
    "aspect": "4:5",
@@ -786,6 +836,7 @@
   {
    "id": "C_S2_1",
    "n": "C_S2_1",
+   "title": "arm C shot 2 seed 1",
    "arm": "C",
    "shot": 2,
    "aspect": "4:5",
@@ -801,6 +852,7 @@
   {
    "id": "C_S2_2",
    "n": "C_S2_2",
+   "title": "arm C shot 2 seed 2",
    "arm": "C",
    "shot": 2,
    "aspect": "4:5",
@@ -816,6 +868,7 @@
   {
    "id": "C_S3_1",
    "n": "C_S3_1",
+   "title": "arm C shot 3 seed 1",
    "arm": "C",
    "shot": 3,
    "aspect": "9:16",
@@ -831,6 +884,7 @@
   {
    "id": "C_S3_2",
    "n": "C_S3_2",
+   "title": "arm C shot 3 seed 2",
    "arm": "C",
    "shot": 3,
    "aspect": "9:16",
@@ -846,6 +900,7 @@
   {
    "id": "C_S4_1",
    "n": "C_S4_1",
+   "title": "arm C shot 4 seed 1",
    "arm": "C",
    "shot": 4,
    "aspect": "9:16",
@@ -861,6 +916,7 @@
   {
    "id": "C_S4_2",
    "n": "C_S4_2",
+   "title": "arm C shot 4 seed 2",
    "arm": "C",
    "shot": 4,
    "aspect": "9:16",
@@ -876,6 +932,7 @@
   {
    "id": "C_S5_1",
    "n": "C_S5_1",
+   "title": "arm C shot 5 seed 1",
    "arm": "C",
    "shot": 5,
    "aspect": "4:5",
@@ -891,6 +948,7 @@
   {
    "id": "C_S5_2",
    "n": "C_S5_2",
+   "title": "arm C shot 5 seed 2",
    "arm": "C",
    "shot": 5,
    "aspect": "4:5",
@@ -906,6 +964,7 @@
   {
    "id": "C_S6_1",
    "n": "C_S6_1",
+   "title": "arm C shot 6 seed 1",
    "arm": "C",
    "shot": 6,
    "aspect": "4:5",
@@ -921,6 +980,7 @@
   {
    "id": "C_S6_2",
    "n": "C_S6_2",
+   "title": "arm C shot 6 seed 2",
    "arm": "C",
    "shot": 6,
    "aspect": "4:5",
@@ -936,6 +996,7 @@
   {
    "id": "C_S7_1",
    "n": "C_S7_1",
+   "title": "arm C shot 7 seed 1",
    "arm": "C",
    "shot": 7,
    "aspect": "4:5",
@@ -951,6 +1012,7 @@
   {
    "id": "C_S7_2",
    "n": "C_S7_2",
+   "title": "arm C shot 7 seed 2",
    "arm": "C",
    "shot": 7,
    "aspect": "4:5",
@@ -966,6 +1028,7 @@
   {
    "id": "C_S8_1",
    "n": "C_S8_1",
+   "title": "arm C shot 8 seed 1",
    "arm": "C",
    "shot": 8,
    "aspect": "9:16",
@@ -981,6 +1044,7 @@
   {
    "id": "C_S8_2",
    "n": "C_S8_2",
+   "title": "arm C shot 8 seed 2",
    "arm": "C",
    "shot": 8,
    "aspect": "9:16",

@@ -45,7 +45,7 @@ for arm, style, steps, res in arms:
         for k in (1, 2):
             w, h = RES[res][ar]
             prompt = " ".join([ID, sa, QA]) if style == "a" else " ".join([ID, sb, QB])
-            it = dict(id=f"{arm}_S{shot}_{k}", n=f"{arm}_S{shot}_{k}", arm=arm, shot=shot, aspect=ar, seed=91000 + 10 * shot + k, width=w, height=h,
+            it = dict(id=f"{arm}_S{shot}_{k}", n=f"{arm}_S{shot}_{k}", title=f"arm {arm} shot {shot} seed {k}", arm=arm, shot=shot, aspect=ar, seed=91000 + 10 * shot + k, width=w, height=h,
                       megapixels=round(w * h / 1e6, 2), prompt_style=style, character=True, prompt=prompt)
             if steps != 10: it["steps"] = steps
             imgs.append(it)
