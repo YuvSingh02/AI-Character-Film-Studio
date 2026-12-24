@@ -260,3 +260,4 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 - `backup_instance.py`: 460 files (1.16 GB) → private HF `backup/instance-67571204-final/`, BACKUP_VERIFIED. Late files (editor screenshots, restore logs) → `…/late/`.
 - `restore_phase8b_full.sh --check` → RESTORE_PHASE8B_FULL_OK. A fresh GitHub clone + `fetch_phase8b_data.py` downloaded 29 files into an empty folder; all 33 are sha-verified.
 - Content audit (`audit_instance.py`, WAN files classed official): see `benchmarks/backup-final-audit-67571204/`.
+- 2026-12-24 Phase 9A: realism research + benchmark proposal (offline). `docs/phase9a_realism_research.md`.

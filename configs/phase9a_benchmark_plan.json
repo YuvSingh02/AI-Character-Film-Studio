@@ -1,0 +1,167 @@
+{
+ "phase": "9A photographic realism benchmark \u2014 PROPOSAL, not run",
+ "status": "awaiting owner approval; no GPU, downloads or generation",
+ "fixed": {
+  "character_lora": "krea/Z3lv4F05_krea2_v1_000001000.safetensors",
+  "lora_strength": 0.96,
+  "workflow": "Mick original Krea 2 IMG (sha-checked), working copies only",
+  "unet": "krea2_turbo_fp8_scaled",
+  "text_encoder": "qwen3vl_4b_fp8_scaled",
+  "vae": "wan_2.1_vae",
+  "post": "ImageAddNoise 0.02 (Mick)",
+  "cfg": 1,
+  "batch": 1,
+  "shots": [
+   "S1 close portrait, window light",
+   "S2 half-body cafe, candid laugh",
+   "S3 full-body street, daylight",
+   "S4 mirror selfie",
+   "S5 night on-camera flash",
+   "S6 outdoor golden hour",
+   "S7 indoor lamp-lit evening",
+   "S8 poolside two-piece"
+  ],
+  "seeds": "91000 + 10*shot + k, k=1..3 (same seeds in every arm)",
+  "no": [
+   "ControlNet",
+   "face swap",
+   "extra identity models",
+   "retraining"
+  ]
+ },
+ "arms": [
+  {
+   "id": "A",
+   "change": "current 7D/8B settings: 10 steps er_sde/simple, ~1.3 MP (864x1536 / 1024x1280), current prompts",
+   "images": 24,
+   "downloads": []
+  },
+  {
+   "id": "A8",
+   "change": "official Turbo step count 8 (else = A)",
+   "images": 24,
+   "downloads": []
+  },
+  {
+   "id": "B",
+   "change": "photographic prompts: camera-roll language, one concrete action, named real light source, camera position, one imperfection; remove hyperrealistic/8k/CGI tokens",
+   "images": 24,
+   "downloads": []
+  },
+  {
+   "id": "C",
+   "change": "B at ~2 MP Krea buckets: 4:5 1264x1580, 9:16 1072x1904 (multiples of 16)",
+   "images": 24,
+   "downloads": []
+  },
+  {
+   "id": "D",
+   "change": "best of B/C + one photo LoRA",
+   "screen": [
+    [
+     "elusarca_slider",
+     1.0,
+     "+ColorCorrect sat -15"
+    ],
+    [
+     "elusarca_slider",
+     1.5,
+     "+ColorCorrect sat -15"
+    ],
+    [
+     "krea2_realism",
+     0.7
+    ],
+    [
+     "krea2_realism",
+     1.0
+    ]
+   ],
+   "screen_images": 32,
+   "confirm": "top 2 x 24",
+   "images": 80,
+   "downloads": [
+    {
+     "name": "krea-smartphone-photo-slider.safetensors",
+     "source": "https://huggingface.co/reverentelusarca/elusarcas-krea2-smartphone-photography-lora",
+     "approx_bytes": 27300000,
+     "licence": "krea-2-community-license"
+    },
+    {
+     "name": "krea2_realism_lora.safetensors",
+     "source": "https://huggingface.co/gokaygokay/Krea-2-Realism-LoRA (mirror bonticario)",
+     "approx_bytes": null,
+     "licence": "krea-2-community-license"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "change": "best of B-D, then refine",
+   "variants": [
+    "E1 Krea 2-pass: latent x1.5, same LoRA, denoise 0.40",
+    "E2 SeedVR2 7B sharp to 2160 px short side",
+    "E3 E1 then E2"
+   ],
+   "images": 72,
+   "downloads": [
+    {
+     "name": "seedvr2_7b_sharp_fp16.safetensors",
+     "source": "https://huggingface.co/Comfy-Org/SeedVR2",
+     "approx_bytes": 16500000000,
+     "alt": "seedvr2_7b_sharp_fp8_e4m3fn 8.24 GB",
+     "licence": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "optional": true,
+   "change": "qwen_image_vae vs wan_2.1_vae on the best arm",
+   "images": 24
+  },
+  {
+   "id": "Q",
+   "optional": true,
+   "change": "Krea 2 Turbo BF16 (26.3 GB) or INT8 ConvRot (13.5 GB) vs FP8 on the best arm",
+   "images": 24
+  }
+ ],
+ "scoring": {
+  "blind": true,
+  "scale": "1-5",
+  "criteria": [
+   "identity vs F05 master",
+   "skin at 100% crop",
+   "eyes",
+   "hair",
+   "fabric",
+   "lighting realism",
+   "phone-photo look",
+   "anatomy hands/feet",
+   "artefacts: text, logos, liquid skin, duplicates"
+  ],
+  "aids": [
+   "face-crop high-frequency energy",
+   "colour saturation statistics",
+   "time and peak VRAM"
+  ],
+  "rule": "adopt a change only if realism improves with no identity drop; higher resolution is not assumed to help"
+ },
+ "estimates": {
+  "gpu": "RTX 6000 Ada 48 GB (all arms) or 16 GB (A-D FP8; E with SeedVR2 fp8/3B)",
+  "images_total_core": 272,
+  "gpu_hours": "1.6-2.0",
+  "instance_hours": "2.5-3.0",
+  "downloads_core_gb": 35,
+  "downloads_max_gb": 75,
+  "cost": "hourly rate x ~3 h"
+ },
+ "recommended_first": [
+  "A",
+  "A8",
+  "B",
+  "C"
+ ],
+ "nvfp4": "not recommended: lower fidelity than FP8 (LPIPS 0.205 vs 0.094, DINO 0.935 vs 0.971 vs BF16) and no native support on Ada; only a speed/VRAM option on Blackwell"
+}

@@ -1,5 +1,7 @@
 # Where to resume — after Phase 8B (instance 67571204: final backup verified, AUDIT_OK, safe to destroy)
 
+> **2026-12-24 — Phase 9A (realism research) done, offline only.** Report `docs/phase9a_realism_research.md`, plan `configs/phase9a_benchmark_plan.json`. Recommended first run: arms A, A8, B, C (96 images, no new downloads). Awaiting owner approval.
+
 ## Restore tomorrow (fresh RTX 6000 Ada 48 GB, or any ≥ 48 GB card, driver ≥ 580, ≥ 110 GB disk)
 ```bash
 export HF_TOKEN=...                       # read access to yuvraj1205/ai-character-film-studio-private (set it yourself)
