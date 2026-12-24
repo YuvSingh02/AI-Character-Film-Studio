@@ -1,5 +1,7 @@
 # Where to resume — after Phase 8B (instance 67571204: final backup verified, AUDIT_OK, safe to destroy)
 
+> **2026-12-24 — Phase 9B pilot (3 of 13): STOPPED at gate.** `benchmarks/phase9b/README.md`. Identity held in all 3; pose/camera from text failed in all 3 (0/3 < 2). Remaining 10 not run. Private HF `eval/phase9b_reference_shots/`.
+>
 > **2026-12-24 — Phase 9A extended-2 (24 images):** `benchmarks/phase9a_ext2/README.md`. Elusarca 0.6 at 8 steps = best balance (identity/body closest to B8, no artificial texture); 0.8 = upper limit (pitted skin under flash); 1.0 too strong. Private HF `eval/phase9a_ext2_elusarca8/`.
 >
 > **2026-12-24 — Phase 9A extended (40 images):** `benchmarks/phase9a_ext/README.md`. 8 steps confirmed (−12 %); Elusarca slider 1.0 = most phone-authentic but some identity/body drift, 1.5 too strong; **Krea-2-Realism-LoRA did not load** (PEFT keys, 1,056 'lora key not loaded') → untested. Private HF `eval/phase9a_ext_loras/`.
