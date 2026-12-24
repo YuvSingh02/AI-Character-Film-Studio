@@ -68,6 +68,7 @@ for r in rows:
             continue
         if n.get("class_type") != cls: probs.append(f"node {nid} {n.get('class_type')} != {cls}")
         for k, v in want.items():
+            if nid == "7" and k == "steps" and it.get("steps") is not None: v = it["steps"]  # 9A arm A8: 8 steps on purpose
             if n.get("inputs", {}).get(k) != v: probs.append(f"{cls}.{k}={n.get('inputs', {}).get(k)!r} want {v!r}")
     W, H = it.get("width", cfg["width"]), it.get("height", cfg["height"])
     if (sent.get("6", {}).get("inputs", {}).get("width"), sent.get("6", {}).get("inputs", {}).get("height")) != (W, H): probs.append("latent size")
