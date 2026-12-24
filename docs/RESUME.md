@@ -1,5 +1,7 @@
 # Where to resume — after Phase 8B (instance 67571204: final backup verified, AUDIT_OK, safe to destroy)
 
+> **2026-12-24 — Phase 9A extended (40 images):** `benchmarks/phase9a_ext/README.md`. 8 steps confirmed (−12 %); Elusarca slider 1.0 = most phone-authentic but some identity/body drift, 1.5 too strong; **Krea-2-Realism-LoRA did not load** (PEFT keys, 1,056 'lora key not loaded') → untested. Private HF `eval/phase9a_ext_loras/`.
+>
 > **2026-12-24 — Phase 9A benchmark run (A, A8, B, C; 64 images) on RTX 5070 Ti 67700466 ($0.204/h).** Results `benchmarks/phase9a/README.md`: 8 steps = 10 steps visually (−15 % time); photographic prompts (B) clearly more real but face slightly leaner; 2 MP (C) more skin detail, +75 % time, not adopted by default. Private HF `eval/phase9a_realism_bench/`.
 >
 > Earlier: **Phase 9A (realism research) done, offline only.** Report `docs/phase9a_realism_research.md`, plan `configs/phase9a_benchmark_plan.json`. Recommended first run: arms A, A8, B, C (96 images, no new downloads). Awaiting owner approval.
