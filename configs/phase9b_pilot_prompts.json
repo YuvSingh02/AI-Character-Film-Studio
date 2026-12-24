@@ -1,0 +1,90 @@
+{
+ "checkpoint": 1000,
+ "lora_file": "Z3lv4F05_krea2_v1_000001000.safetensors",
+ "lora_strength": 0.96,
+ "trigger": "Z3lv4F05",
+ "unet": "krea2_turbo_fp8_scaled.safetensors",
+ "width": 1024,
+ "height": 1280,
+ "steps": 10,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "batch_size": 1,
+ "style_loras": {
+  "elusarca": {
+   "file": "krea-smartphone-photo-slider.safetensors",
+   "repo": "reverentelusarca/elusarcas-krea2-smartphone-photography-lora",
+   "bytes": 28627768,
+   "sha256": "6468a57747ee8953036aedc28eba2034ad6355789151f4f85ef63260ed3fa2ce",
+   "licence": "krea-2-community-license (card)"
+  }
+ },
+ "phase": "9B pilot",
+ "budget": 13,
+ "images": [
+  {
+   "shot": 2,
+   "aspect": "4:5",
+   "seed": 94002,
+   "width": 1024,
+   "height": 1280,
+   "megapixels": 1.31,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. Viewed diagonally from above a red exercise mat, her cheek rests near the lower left edge, knees bent and bare feet raised toward the upper right. She reaches back to hold one ankle, the other foot free. Olive cropped tee and matching shorts, a small sideways smile, a narrow bar of sunlight across her curls. Black interlocking floor tiles and a white laundry basket.",
+   "character": true,
+   "id": "P9B_02",
+   "n": "P9B_02",
+   "title": "phase 9B shot 02",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "68a1ed69191c76935bb3c08f0ae53b0aba0dc333fd20b847cf2d85d4579e3b6d",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 6,
+   "aspect": "3:4",
+   "seed": 94006,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. From the top landing looking steeply down a pool staircase, full body with both white slides visible on the grey steps. She climbs toward the camera in a leopard print two-piece swimsuit edged in red, one hand on the silver rail at frame left, the other near her hip. Chin tucked, eyes watching her footing. Blue pool and wood decking behind her, diffuse indoor daylight.",
+   "character": true,
+   "id": "P9B_06",
+   "n": "P9B_06",
+   "title": "phase 9B shot 06",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "55bcdcbf20c7607bd19c35c6cac291fc4ae390ef22922524cf1e3fefe0455b62",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 13,
+   "aspect": "3:4",
+   "seed": 94013,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. A tilted overhead beach snapshot, her body lying diagonally across dry sand, head at middle left and hips toward the lower right. Black two-piece swimsuit and silver over-ear headphones. She props herself on a bent arm, looks back over her shoulder toward the right with a relaxed sun squint, the other arm along her side. Hard midday shadow, distant lifeguard tower on a sloping horizon.",
+   "character": true,
+   "id": "P9B_13",
+   "n": "P9B_13",
+   "title": "phase 9B shot 13",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "231f1a9526c18d487c1679c0dc5fde836bac57e5ed6f4a852222731310ce2280",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  }
+ ]
+}

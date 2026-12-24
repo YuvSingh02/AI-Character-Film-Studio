@@ -1,0 +1,237 @@
+{
+ "checkpoint": 1000,
+ "lora_file": "Z3lv4F05_krea2_v1_000001000.safetensors",
+ "lora_strength": 0.96,
+ "trigger": "Z3lv4F05",
+ "unet": "krea2_turbo_fp8_scaled.safetensors",
+ "width": 1024,
+ "height": 1280,
+ "steps": 10,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "batch_size": 1,
+ "style_loras": {
+  "elusarca": {
+   "file": "krea-smartphone-photo-slider.safetensors",
+   "repo": "reverentelusarca/elusarcas-krea2-smartphone-photography-lora",
+   "bytes": 28627768,
+   "sha256": "6468a57747ee8953036aedc28eba2034ad6355789151f4f85ef63260ed3fa2ce",
+   "licence": "krea-2-community-license (card)"
+  }
+ },
+ "phase": "9B rest",
+ "budget": 13,
+ "images": [
+  {
+   "shot": 1,
+   "aspect": "3:4",
+   "seed": 94001,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. A handheld selfie lying face down across a bed, camera close to the pillow at a steep diagonal. Her face fills the lower left while her black tank, embellished dark denim shorts and bent legs recede to the upper right. Ringed fingertips touch her lower lip, beaded bracelets on her wrist, eyes on the lens. Dim warm bedside light, soft noisy shadows.",
+   "character": true,
+   "id": "P9B_01",
+   "n": "P9B_01",
+   "title": "phase 9B shot 01",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "338656e0b761f7a3cc443980304beebcda2fc85c0c031c6dabec09221d394399",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 3,
+   "aspect": "3:4",
+   "seed": 94003,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. A vertical bedroom mirror photo from behind, cropped at mid-thigh. She turns her head left into profile to check a dark phone held horizontally just beside her shoulder. White spaghetti strap camisole and pale denim miniskirt with frayed hem. Curls gathered loosely away from the near shoulder. Flat daylight, grey wall and the edge of an open closet.",
+   "character": true,
+   "id": "P9B_03",
+   "n": "P9B_03",
+   "title": "phase 9B shot 03",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "2d827917c05fbae9c1ad35a70f8a75aaead457a02226f6b900411ab8aa72ceaf",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 4,
+   "aspect": "3:4",
+   "seed": 94004,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. In a tall vanity mirror she stands on one leg with the other knee lifted sideways onto a low stool at frame right. Black cropped hoodie and grey fitted lounge shorts. A vertical phone beside her cheek, eyes on its screen, lips relaxed, free arm reaching down for balance. White bulbs down the right edge and hanging clothes behind her.",
+   "character": true,
+   "id": "P9B_04",
+   "n": "P9B_04",
+   "title": "phase 9B shot 04",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "fa672e9b082d283d0e0f5e1629307d6fd3f96e53ee45c2868adf203c8583f1a4",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 5,
+   "aspect": "3:4",
+   "seed": 94005,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. Arm's-length front camera portrait against a carved brown wooden headboard, framed from the top of her curls to her ribs. Pale pink athletic crop top over a black sports bra, fine silver necklace. Both eyes closed and lips puckered in a playful air kiss. Gentle frontal window light, slightly tilted head, narrow strip of white wall.",
+   "character": true,
+   "id": "P9B_05",
+   "n": "P9B_05",
+   "title": "phase 9B shot 05",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "298571d99b49be19592136aaf837f1bceb4fe85fdc8a18cc502af048b4ab5d3c",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 7,
+   "aspect": "3:4",
+   "seed": 94007,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. An overhead front-camera selfie in clear turquoise pool water. The near arm reaches out of the bottom edge toward the unseen lens. Her body runs diagonally away to the right, in a black two-piece swimsuit. She looks down to frame left, lashes lowered, damp curls clumped against her neck. Small ripples refract the submerged waist. Water fills the entire background.",
+   "character": true,
+   "id": "P9B_07",
+   "n": "P9B_07",
+   "title": "phase 9B shot 07",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "39fc773ee58fb0f64f8307cdd06337eb3f357852212a9551f061a738e1a22e42",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 8,
+   "aspect": "3:4",
+   "seed": 94008,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. A slightly clockwise tilted bathroom mirror snapshot from head to upper thighs. Red triangle two-piece swimsuit with white trim. Cream phone upright at chest height on frame right, her face fully visible above it. Head tipped toward her raised hand, quiet questioning gaze at the screen, other arm hanging loose. White square tiles, beige counter corner and chrome tap.",
+   "character": true,
+   "id": "P9B_08",
+   "n": "P9B_08",
+   "title": "phase 9B shot 08",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "e5f17aab888b60e63ee908c1252a458b09c1c947c5be199509355f7c8ddb1c71",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 9,
+   "aspect": "3:4",
+   "seed": 94009,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. A low light front camera selfie reclining against a cushion. Her face sits low in the frame with empty dark teal wall above. Pale camisole, eyes glancing sharply to the right while her head stays forward, lips pursed playfully. Cool screen glow on her eyes, red ambient light across her shoulders, dark grainy corners.",
+   "character": true,
+   "id": "P9B_09",
+   "n": "P9B_09",
+   "title": "phase 9B shot 09",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "8b01d151216cafbf04a86c8e8779404678566c6358bb6a337e8356af6945e65a",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 10,
+   "aspect": "3:4",
+   "seed": 94010,
+   "width": 960,
+   "height": 1280,
+   "megapixels": 1.23,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. Top-down candid portrait asleep on her back, face angled sideways and eyes gently closed. One arm bent above her head and the other stretched along her side. Rumpled pink T-shirt and pale blue cotton sleep shorts. Dark patterned pillow, leopard print cushion and a pastel blanket along one side. Soft phone flash fading toward the edges.",
+   "character": true,
+   "id": "P9B_10",
+   "n": "P9B_10",
+   "title": "phase 9B shot 10",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "86c453219580609363dacd33d19a013e652ef649edfc03cabcf71f07d13a50ac",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 11,
+   "aspect": "1:1",
+   "seed": 94011,
+   "width": 1088,
+   "height": 1088,
+   "megapixels": 1.18,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. Square waist-height snapshot in a parking garage. She stands three quarters away and turns back over her near shoulder to meet the camera with a level, unsmiling gaze. Yellow cropped top with green trim and grey ribbed leggings, one hand resting against the outer thigh. White concrete divider at waist level, pipes and fluorescent strips overhead. Crop just below the hips.",
+   "character": true,
+   "id": "P9B_11",
+   "n": "P9B_11",
+   "title": "phase 9B shot 11",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "54f7f8f2e00990a0d0efe5ad6ab5b055166871497ee06f9b8f926f2de841fe4e",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  },
+  {
+   "shot": 12,
+   "aspect": "1:1",
+   "seed": 94012,
+   "width": 1088,
+   "height": 1088,
+   "megapixels": 1.18,
+   "prompt": "Z3lv4F05, a 25-year-old woman with dark natural curls. Square wide shot from behind at a sandy lakeshore. She stands just right of centre facing the sunset, white baseball cap over dark curls, blue two-piece swimsuit. One hand holds the brim as she turns slightly right toward the water. Low hills, still water and the vertical reflection of the sun. Keep the expansive sky, dark foreground and small green phone lens flare.",
+   "character": true,
+   "id": "P9B_12",
+   "n": "P9B_12",
+   "title": "phase 9B shot 12",
+   "arm": "P9B",
+   "prompt_style": "shots.json verbatim",
+   "reference_sha256": "5abfc3ac09dd9c996ee7d325da697999579711d720b23b9879b755a6e11e17d7",
+   "steps": 8,
+   "extra_lora": {
+    "name": "krea/style/krea-smartphone-photo-slider.safetensors",
+    "strength": 0.6
+   }
+  }
+ ]
+}
