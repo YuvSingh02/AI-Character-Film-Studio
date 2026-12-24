@@ -1,5 +1,7 @@
 # Where to resume — after Phase 8B (instance 67571204: final backup verified, AUDIT_OK, safe to destroy)
 
+> **2026-12-24 — Instance 67700466 final audit: safe to destroy.** Content audit of every Phase 9 file on the box (outputs, faces, skeletons, evidence, owner inputs, logs) against private HF: 1,366 present by sha256; the other 6 are text READMEs/checksums tracked on GitHub. Logs: HF `backup/instance-67700466-final/logs/` (HF_OK 54). Not copied (re-downloadable, pinned): Krea 2 / Qwen3-VL / WAN VAE (official), Elusarca + Realism LoRA (`fetch_phase9a_loras.py`); restore: `restore_phase7.sh --mode=7a` + `restore_phase7c.sh`.
+>
 > **2026-12-24 — Phase 9D (13 images, one per reference):** `benchmarks/phase9d/README.md`. Rewritten prompts; pose 0.4 on the 8 shots with accurate skeletons (pose PASS 8/8), text on 5. Identity 9 PASS / 3 REVIEW / 1 N/A; 06 fixed, 02 and 13 partly. Private HF `eval/phase9d_13_reference_shots/`.
 >
 > **2026-12-24 — Phase 9C pose-guidance pilot (6 images):** `benchmarks/phase9c/README.md`. Pose LoRA 0.4/0.6 on refs 02/06/13: camera angle fixed (02, 06), pose only partly, 13 shoulder turn still missing; 0.6 gave an extra hand in 02 → 0.4 safer; identity more REVIEW than 9B. Private HF `eval/phase9c_pose_pilot/`. 7C add-on restored on 67700466 (`restore_phase7c.sh`).

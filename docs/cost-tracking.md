@@ -62,3 +62,4 @@ Preparation itself (software restore, metadata, editor checks): GPU idle, well u
 | **Phase 9B pilot 2026-12-24** | 3 images, ~2 min generation; instance ≈ 0.4 h with review and backup | ≈ $0.08 |
 | **Phase 9C pose pilot 2026-12-24** | 7C restore + 3 skeletons + 6 images (mean 37.8 s); instance ≈ 0.4 h | ≈ $0.08 |
 | **Phase 9D 2026-12-24** | 13 skeletons + 13 images (8.5 min generation); instance ≈ 0.6 h with inspection, QC and backup | ≈ $0.12 |
+| **Instance 67700466 total 2026-12-24** | 9A, 9A ext, ext-2, 9B, 9C, 9D; ≈ 5.3 h (estimate) | ≈ $1.10 |
