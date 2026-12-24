@@ -62,5 +62,7 @@ Prompts: `configs/phase9a_benchmark_prompts.json` (built by `scripts/eval/build_
 - **GitHub:** text only. Config, scripts, this report and the checksums.
 
 ## Time and cost
-- **Instance:** about 1.6 h from rental to verified backup (restore about 25 min, mostly the 18.6 GB model download at about 18 MB/s; generation 39 min; QC and backup).
-- **Cost:** ≈ $0.204 × 1.6 h ≈ **$0.33** (estimate; the exact rental start is not visible on the box).
+- **Instance:** about 2.2 h from rental to verified backup. Restore took about 25 min (mostly the 18.6 GB model download at about 18 MB/s), generation 39 min, then QC, and the backup verification about 30 min (616 files re-downloaded one by one).
+- **Cost:** ≈ $0.204 × 2.2 h ≈ **$0.45** (estimate; the exact rental start is not visible on the box).
+
+**Backup:** private HF `eval/phase9a_realism_bench/`: **HF_OK 616 verified, 0 bad**.
