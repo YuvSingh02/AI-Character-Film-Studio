@@ -9,6 +9,7 @@ Starts from workflows/original/260713_MICKMUMPITZ_KREA-2-IMG_1-0.json (sha256 ch
   #20 SaveImage            filename_prefix     -> phase7a/<id>_s<seed>
 A structural diff asserts that nothing else differs. Writes plan.json for run_ui_batch.py.
 7D: an image with "character": false also gets #28 mode 4 (LoRA bypassed), and "pilot": true images go to plan_pilot.json.
+9A: an image may set "steps" (arm A8 = 8, the official Turbo count); that is the only extra field allowed.
 7B reuse: --config configs/phase7b_instagram_prompts.json --tag phase7b (per-image width/height; same 8 fields)."""
 import argparse, copy, hashlib, json, pathlib
 
@@ -46,11 +47,14 @@ for it in cfg["images"]:
     N[4]["widgets_values"][0] = it["prompt"]
     N[6]["widgets_values"][0], N[6]["widgets_values"][1] = it.get("width", cfg["width"]), it.get("height", cfg["height"])  # 7B: per-image portrait/landscape
     N[7]["widgets_values"][0], N[7]["widgets_values"][1] = it["seed"], "fixed"
+    if it.get("steps") is not None and it["steps"] != N[7]["widgets_values"][2]:  # 9A arm A8 only: official Turbo step count
+        N[7]["widgets_values"][2] = it["steps"]
     prefix = f"{a.tag}/{it['id']}_s{it['seed']}"; N[20]["widgets_values"][0] = prefix
     lora_on = it.get("character", True)
     if not lora_on:
         N[28]["mode"] = 4  # bypass: UNET goes straight to the KSampler
     ok = allowed if lora_on else allowed | {f"/nodes/{idx[28]}/mode"}
+    if it.get("steps") is not None: ok = ok | {f"/nodes/{idx[7]}/widgets_values/2"}
     d = set(diff(orig, w)); assert d <= ok, sorted(d - ok)
     f = out / f"{a.tag.replace('phase', '')}_{it['id']}.json"; f.write_text(json.dumps(w, indent=2))
     plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": it["id"], "seed": it["seed"], "prefix": prefix, "changed": sorted(d), "pilot": it.get("pilot", False)})

@@ -147,7 +147,7 @@ All are Krea 2 LoRAs trained on Krea 2 **Raw**, which is the officially supporte
 | **A** current | 7D/8B settings: 10 steps er_sde/simple, ~1.3 MP, FP8, our prompts | 24 |
 | A8 (control) | Official 8 steps instead of 10, everything else = A | 24 |
 | **B** prompts | Camera-roll language, concrete action, real light source; drop "hyperrealistic/8k/CGI" tokens; resolution = A | 24 |
-| **C** resolution | B at ≈2 MP in Krea buckets (4:5 → 1264×1580, 9:16 → 1072×1904; multiples of 16) | 24 |
+| **C** resolution | B at ≈2 MP in Krea buckets (4:5 → 1264×1584, 9:16 → 1072×1904; multiples of 16) | 24 |
 | **D** photo LoRA | Best of B/C + one style LoRA. Screening: Elusarca 1.0 / 1.5 (+ Color Correct, sat −15) and Realism 0.7 / 1.0 on 8 shots × 1 seed, then the top 2 on 3 seeds | 32 + 48 |
 | **E** refine/upscale | Best of B–D, then E1 Krea 2-pass (latent ×1.5, denoise 0.40) vs E2 SeedVR2 7B (sharp) to 2160 px short side vs E3 E1+E2 | 72 |
 | (V, Q optional) | qwen_image_vae vs wan_2.1_vae; BF16 / INT8 ConvRot vs FP8 | 24 each |
