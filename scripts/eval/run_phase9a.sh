@@ -9,7 +9,7 @@ REPO=${REPO:-/workspace/acfs}; COMFY=${COMFY:-/workspace/acfs-env/ComfyUI}; PY=$
 CFG=configs/phase9a_benchmark_prompts.json; P=$REPO/benchmarks/phase9a; E=$P/run; W=$P/wf; mkdir -p "$E"; cd "$REPO"
 say() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$E/run_phase9a.log"; }
 mon_start() { nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format=csv -l 2 >> "$E/vram_$1.csv" 2>&1 & echo $! > "$E/.mon_gpu"
-  ( while true; do echo "$(date -u +%H:%M:%S),$(free -m | awk '/Mem:/{print $3","$7}'),$(free -m | awk '/Swap:/{print $3}'),$(ps -o rss= -p "$(pgrep -f 'ComfyUI/main.py' | head -1)" 2>/dev/null | awk '{print int($1/1024)}')" >> "$E/ram_$1.csv"; sleep 2; done ) & echo $! > "$E/.mon_ram"; }
+  ( while true; do echo "$(date -u +%H:%M:%S),$(free -m | awk '/Mem:/{print $3","$7}'),$(free -m | awk '/Swap:/{print $3}'),$(ps -o rss= -p "$(pgrep -f 'main.py --listen 127.0.0.1 --port 8388' | head -1)" 2>/dev/null | awk '{print int($1/1024)}')" >> "$E/ram_$1.csv"; sleep 2; done ) & echo $! > "$E/.mon_ram"; }
 mon_stop() { kill "$(cat "$E/.mon_gpu")" "$(cat "$E/.mon_ram")" 2>/dev/null || true
   say "$1 peak VRAM MiB $(awk -F', ' 'NR>1{gsub(/ MiB/,"",$2); if($2+0>m)m=$2+0}END{print m}' "$E/vram_$1.csv") | peak RAM used MiB $(awk -F, '{if($2+0>m)m=$2+0}END{print m}' "$E/ram_$1.csv") | min RAM available MiB $(awk -F, 'NR==1{m=$3}{if($3+0<m)m=$3+0}END{print m}' "$E/ram_$1.csv") | peak swap MiB $(awk -F, '{if($4+0>m)m=$4+0}END{print m}' "$E/ram_$1.csv") | peak ComfyUI RSS MiB $(awk -F, '{if($5+0>m)m=$5+0}END{print m}' "$E/ram_$1.csv")"; }
 case "${1:-}" in
