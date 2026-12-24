@@ -15,7 +15,15 @@ while read -r h f; do echo "$h  $f" | sha256sum -c - | tee -a "$E/run.log" | gre
 EOS
 "$PY" scripts/eval/make_krea_9c_workflows.py --repo "$REPO" --upstream benchmarks/phase7c/upstream/krea2_controlnet_pose.json --out "$W" | tee -a "$E/run.log" || exit 1
 "$PW" scripts/validation/editor_prompt_check.py --workflow "$W/9c_P9C_02_p040.json" --out "$P/preflight" | tail -1 | tee -a "$E/run.log"
-grep -q PROBLEM "$E/run.log" && { say "STOP: editor check"; exit 1; }
+# Accept exactly one known editor note: LoadImage's dropdown lists top-level input files only, so the skeleton in input/acfs/
+# shows "not in combo"; the editor still sends that exact path (checked in prompt_editor_would_send.json). Anything else stops.
+"$PY" - "$P/preflight" <<'PYC' | tee -a "$E/run.log" | grep -q EDITOR_OK || { say "STOP: editor check"; exit 1; }
+import json, sys
+d = sys.argv[1]; pr = json.load(open(f"{d}/editor_prompt_check.json"))["problems"]; sent = json.load(open(f"{d}/prompt_editor_would_send.json"))
+ok = all(p[0] == "102" and "not in combo" in p[2] for p in pr) and sent["102"]["inputs"]["image"] == "acfs/p9c_pose_ref02.png" \
+     and sent["7"]["inputs"]["model"] == ["101", 0] and sent["101"]["inputs"]["model"] == ["105", 0] and sent["105"]["inputs"]["model"] == ["28", 0]
+print("EDITOR_OK (only the known skeleton-path combo note)" if ok else f"EDITOR_BAD {pr}")
+PYC
 L0=$(grep -c "lora key not loaded" "$LOG"); O0=$(grep -ciE "out of memory" "$LOG")
 nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format=csv -l 2 >> "$E/vram.csv" 2>&1 & G=$!
 ( while true; do echo "$(date -u +%H:%M:%S),$(free -m | awk '/Mem:/{print $3","$7}'),$(free -m | awk '/Swap:/{print $3}')" >> "$E/ram.csv"; sleep 2; done ) & M=$!
