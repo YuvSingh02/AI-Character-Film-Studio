@@ -61,6 +61,7 @@
   - `faces/`;
   - `evidence/`: sheets `shots/S1,S2,S5,S8.jpg` with columns B | B8 | E1.0 | E1.5 | R0.7 | R1.0 and rows seed 1 / seed 2, `faces/S*.jpg` with the F05 master first, `stats.json`, run log, VRAM/RAM CSVs, editor jobs, and `run/lora_keys_not_loaded.log`.
 - **GitHub:** config `configs/phase9a_ext_prompts.json`, scripts, this report, checksums.
+- **Backup:** private HF `eval/phase9a_ext_loras/`: **HF_OK 283 verified, 0 bad**.
 - **Not copied to HF:** the two LoRA files. They are public, pinned by commit and sha256, and re-downloadable with `scripts/setup/fetch_phase9a_loras.py`.
 
 ## Time and cost
