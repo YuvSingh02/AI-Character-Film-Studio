@@ -60,3 +60,4 @@ Preparation itself (software restore, metadata, editor checks): GPU idle, well u
 | **Phase 9A extended 2026-12-24** | 40 images in 21 min, peak VRAM 15.9 GB, RAM 27.6 GB; instance ≈ 0.7 h | ≈ $0.15 |
 | **Phase 9A extended-2 2026-12-24** | 24 images in 11 min, peak VRAM 15.9 GB, RAM 27.3 GB; instance ≈ 0.6 h | ≈ $0.12 |
 | **Phase 9B pilot 2026-12-24** | 3 images, ~2 min generation; instance ≈ 0.4 h with review and backup | ≈ $0.08 |
+| **Phase 9C pose pilot 2026-12-24** | 7C restore + 3 skeletons + 6 images (mean 37.8 s); instance ≈ 0.4 h | ≈ $0.08 |

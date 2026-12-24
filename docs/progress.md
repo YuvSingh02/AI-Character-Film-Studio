@@ -265,3 +265,4 @@ Main failures: small faces in wide shots, hairstyle changes, harsh light + strai
 - 2026-12-24 Phase 9A extended: 40 images. B8 ok; Elusarca 1.0 best phone look; Realism LoRA keys not loaded (PEFT format). `benchmarks/phase9a_ext/README.md`.
 - 2026-12-24 Phase 9A extended-2: 24 images, Elusarca 0.6/0.8/1.0 at 8 steps. 0.6 best balance; 0.8 upper limit; 1.0 too strong. `benchmarks/phase9a_ext2/README.md`.
 - 2026-12-24 Phase 9B pilot: 3 images (02, 06, 13). F05 identity held; requested poses/camera angles not reached (0/3), stopped at the gate. `benchmarks/phase9b/README.md`.
+- 2026-12-24 Phase 9C pose pilot: 6 images. Camera angle improved, pose partly; 0.4 safer than 0.6 (extra hand at 0.6 in 02). `benchmarks/phase9c/README.md`.
