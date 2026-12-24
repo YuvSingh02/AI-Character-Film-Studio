@@ -9,7 +9,9 @@ Starts from workflows/original/260713_MICKMUMPITZ_KREA-2-IMG_1-0.json (sha256 ch
   #20 SaveImage            filename_prefix     -> phase7a/<id>_s<seed>
 A structural diff asserts that nothing else differs. Writes plan.json for run_ui_batch.py.
 7D: an image with "character": false also gets #28 mode 4 (LoRA bypassed), and "pilot": true images go to plan_pilot.json.
-9A: an image may set "steps" (arm A8 = 8, the official Turbo count); that is the only extra field allowed.
+9A: an image may set "steps" (arm A8 = 8) and "extra_lora" {name, strength}: one LoraLoaderModelOnly copied from #28,
+chained #28 -> new -> #7 (checked after the 8-field diff; nothing else changes).
+9A (old note): an image may set "steps" (arm A8 = 8, the official Turbo count); that is the only extra field allowed.
 7B reuse: --config configs/phase7b_instagram_prompts.json --tag phase7b (per-image width/height; same 8 fields)."""
 import argparse, copy, hashlib, json, pathlib
 
@@ -56,6 +58,17 @@ for it in cfg["images"]:
     ok = allowed if lora_on else allowed | {f"/nodes/{idx[28]}/mode"}
     if it.get("steps") is not None: ok = ok | {f"/nodes/{idx[7]}/widgets_values/2"}
     d = set(diff(orig, w)); assert d <= ok, sorted(d - ok)
+    if it.get("extra_lora"):  # 9A extended: one style LoRA chained AFTER the character LoRA (#28 -> new -> KSampler #7)
+        assert lora_on, "extra LoRA needs the character LoRA"
+        ex = it["extra_lora"]; nid = w["last_node_id"] + 1; lid = w["last_link_id"] + 1
+        old = next(l for l in w["links"] if l[1] == 28 and l[3] == 7)  # [id, from, slot, to, slot, type]
+        new = copy.deepcopy(N[28]); new["id"] = nid; new["widgets_values"] = [ex["name"], ex["strength"]]; new["pos"] = [N[28]["pos"][0], N[28]["pos"][1] + 160]
+        new["inputs"][0]["link"] = old[0]; new["outputs"][0]["links"] = [lid]; new.pop("order", None)
+        N[28]["outputs"][0]["links"] = [old[0]]; old[3], old[4] = nid, 0
+        N[7]["inputs"][[i for i, x in enumerate(N[7]["inputs"]) if x["name"] == "model"][0]]["link"] = lid
+        w["links"].append([lid, nid, 0, 7, [i for i, x in enumerate(N[7]["inputs"]) if x["name"] == "model"][0], "MODEL"])
+        w["nodes"].append(new); w["last_node_id"], w["last_link_id"] = nid, lid
+        assert [n["id"] for n in w["nodes"]].count(nid) == 1 and sum(1 for l in w["links"] if l[3] == 7 and l[5] == "MODEL") == 1
     f = out / f"{a.tag.replace('phase', '')}_{it['id']}.json"; f.write_text(json.dumps(w, indent=2))
     plan.append({"file": str(f.resolve()), "step": cfg["checkpoint"], "prompt_id": it["id"], "seed": it["seed"], "prefix": prefix, "changed": sorted(d), "pilot": it.get("pilot", False)})
 (out / "plan.json").write_text(json.dumps(plan, indent=1))

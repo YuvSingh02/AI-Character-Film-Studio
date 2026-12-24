@@ -70,6 +70,14 @@ for r in rows:
         for k, v in want.items():
             if nid == "7" and k == "steps" and it.get("steps") is not None: v = it["steps"]  # 9A arm A8: 8 steps on purpose
             if n.get("inputs", {}).get(k) != v: probs.append(f"{cls}.{k}={n.get('inputs', {}).get(k)!r} want {v!r}")
+    if it.get("extra_lora"):  # 9A extended: style LoRA chained #28 -> X -> KSampler, at the configured strength
+        ex = it["extra_lora"]; xs = [k for k, v in sent.items() if v.get("class_type") == "LoraLoaderModelOnly" and v["inputs"].get("lora_name") == ex["name"]]
+        if len(xs) != 1: probs.append(f"style LoRA {ex['name']} sent {len(xs)}x")
+        else:
+            xv = sent[xs[0]]["inputs"]
+            if xv.get("strength_model") != ex["strength"]: probs.append(f"style LoRA strength {xv.get('strength_model')} want {ex['strength']}")
+            if xv.get("model") != ["28", 0] or sent.get("7", {}).get("inputs", {}).get("model") != [xs[0], 0]: probs.append("style LoRA not chained 28 -> X -> 7")
+    elif it.get("character", True) and sent.get("7", {}).get("inputs", {}).get("model") != ["28", 0]: probs.append("KSampler model is not the character LoRA")
     W, H = it.get("width", cfg["width"]), it.get("height", cfg["height"])
     if (sent.get("6", {}).get("inputs", {}).get("width"), sent.get("6", {}).get("inputs", {}).get("height")) != (W, H): probs.append("latent size")
     if sent.get("7", {}).get("inputs", {}).get("seed") != it["seed"]: probs.append("seed")
